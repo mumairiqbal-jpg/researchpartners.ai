@@ -8,6 +8,16 @@
   <link rel="icon" type="image/png" href="favicon.png?v=2" />
 <link rel="shortcut icon" type="image/png" href="favicon.png?v=2" />
 <link rel="apple-touch-icon" href="favicon.png?v=2" />
+  <!-- WhatsApp & Social Link Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://c-suitetraining.com/" />
+  <meta property="og:title" content="Muhammad Umair’s Educator Portfolio" />
+  <meta property="og:description" content="Secondary Mathematics, Physics, Business &amp; Economics — 12+ Years · IGCSE, A-Level, IBDP &amp; BTEC Resource Archive" />
+  <meta property="og:image" content="https://c-suitetraining.com/images/profile.jpg" />
+  <meta property="og:image:secure_url" content="https://c-suitetraining.com/images/profile.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Muhammad Umair Iqbal — Secondary Educator" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -2081,6 +2091,115 @@
       .timeline-card, .cv-sidebar-card, .qts-banner {
         break-inside: avoid;
         box-shadow: none;
+      }
+    }
+    /* === MOBILE ABOUT PAGE FIX & NO HORIZONTAL OVERFLOW === */
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    @media (max-width: 820px) {
+      .cv-header-grid,
+      .cv-header,
+      .about-header-grid,
+      .profile-header-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-items: center !important;
+      }
+
+      .cv-header-grid > *,
+      .cv-header > *,
+      .about-header-grid > *,
+      .profile-header-grid > * {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .cv-header-grid > figure,
+      .cv-header-grid > .cv-photo,
+      .cv-header-grid > .cv-photo-wrap,
+      .cv-header-grid > .cv-portrait-wrap,
+      .cv-header-grid > .cv-photo-card {
+        max-width: 240px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+      }
+
+      .cv-photo-wrap img,
+      .cv-portrait-wrap img,
+      .cv-photo-card img,
+      .cv-header-grid figure img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+
+      .cv-contact-row,
+      .cv-meta-row,
+      .cv-actions,
+      .cv-btn-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+      }
+
+      .cv-header-grid a,
+      .cv-header-grid p,
+      .cv-header-grid h1,
+      .cv-header-grid h2,
+      .cv-header a,
+      .cv-header p {
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+    }
+
+    /* === UNIVERSAL BACK-TO-TOP BUTTON (ALL PAGES) === */
+    .global-btt {
+      position: fixed !important;
+      right: 18px !important;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+      width: 46px !important;
+      height: 46px !important;
+      border-radius: 999px !important;
+      border: 1.5px solid #D4AF37 !important;
+      background: #0F2537 !important;
+      color: #FFFFFF !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      box-shadow: 0 8px 20px rgba(9, 24, 38, 0.25) !important;
+      z-index: 900 !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateY(12px) !important;
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease, visibility 0.22s !important;
+    }
+
+    .global-btt.is-visible {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translateY(0) !important;
+    }
+
+    .global-btt:hover {
+      background: #1F5E6D !important;
+    }
+
+    @media print {
+      .global-btt {
+        display: none !important;
       }
     }
   </style>
@@ -4683,5 +4802,44 @@
       init();
     }
   </script>
+  <script>
+  (function () {
+    var existing =
+      document.getElementById('backToTop') ||
+      document.getElementById('back-to-top') ||
+      document.querySelector('button.back-to-top, button.back-to-top-btn, button.btt-btn, button#scrollToTop, button[aria-label="Back to top" i]');
+
+    var btn = existing || document.createElement('button');
+    if (!existing) {
+      btn.id = 'globalBackToTop';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Back to top');
+      btn.title = 'Back to top';
+      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+    }
+
+    // Attach directly to <body> so it shows on Home, Subject pages, and About/CV
+    if (btn.parentElement !== document.body) {
+      document.body.appendChild(btn);
+    }
+    btn.hidden = false;
+    btn.classList.add('global-btt');
+
+    function updateBtt() {
+      var y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      btn.classList.toggle('is-visible', y > 260);
+    }
+
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', updateBtt, { passive: true });
+    window.addEventListener('resize', updateBtt, { passive: true });
+    window.addEventListener('hashchange', function () { setTimeout(updateBtt, 80); });
+    document.addEventListener('click', function () { setTimeout(updateBtt, 120); });
+    updateBtt();
+  })();
+</script>
 </body>
 </html>
