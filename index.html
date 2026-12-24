@@ -33,6 +33,8 @@
   <!-- D3.js & TopoJSON for the interactive Global Teaching Footprint map -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+  <!-- PDF.js (v3 UMD build) for cross-device inline diploma view & clickable verify link -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
   <style>
     :root {
       --navy: #0F2537;
@@ -2062,7 +2064,156 @@
         font-size: 10px;
       }
     }
+/* ================= IE UNIVERSITY DIPLOMA VIEWER ================= */
+    .ie-cert-section {
+      margin: 28px auto 0;
+      max-width: 780px;
+      width: 100%;
+    }
 
+    .ie-cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .ie-cert-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      padding: 11px 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .ie-cert-head strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .ie-cert-head span {
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    .ie-cert-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #FFFFFF;
+      line-height: 0;
+      min-height: 180px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .ie-cert-canvas-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ie-cert-link-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ie-cert-link-hotspot {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      display: block;
+      border-radius: 3px;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+    }
+
+    .ie-cert-link-hotspot:hover,
+    .ie-cert-link-hotspot:focus-visible {
+      background-color: rgba(255, 255, 255, 0.18);
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 1px;
+    }
+
+    .ie-cert-status {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      background: var(--bg);
+    }
+
+    .ie-cert-fallback-frame {
+      width: 100%;
+      height: 460px;
+      border: 0;
+      display: block;
+    }
+
+    /* ================= MOBILE MAP & LAYOUT FIXES ================= */
+    @media (max-width: 820px) {
+      .map-card {
+        padding: 16px 14px;
+      }
+      .map-stage {
+        min-height: 0;
+      }
+      .map-back-bar {
+        position: static;
+        padding: 9px 10px 8px;
+        background: rgba(255, 255, 255, 0.92);
+        border-bottom: 1px solid var(--border);
+      }
+      .map-back-btn {
+        font-size: 11.5px;
+        padding: 6px 11px;
+        box-shadow: none;
+      }
+      .map-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .country-detail-card,
+      .family-card {
+        justify-content: flex-start;
+        padding: 16px 18px;
+      }
+      .ie-cert-section {
+        margin-top: 22px;
+      }
+      .ie-cert-fallback-frame {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      #global-footprint-section .container {
+        padding: 0 12px;
+      }
+      .pin-label {
+        font-size: 19px;
+        stroke-width: 4.5px;
+      }
+      .city-label {
+        font-size: 22px;
+        stroke-width: 5.5px;
+      }
+      .city-sublabel {
+        font-size: 16px;
+        stroke-width: 4.2px;
+      }
+    }
     /* ================= PRINT CV STYLES ================= */
     @media print {
       body {
@@ -2359,7 +2510,7 @@
           <div class="map-card-head">
             <div class="map-legend">
               <span class="legend-item"><span class="legend-swatch home" aria-hidden="true"></span> Home Base &amp; Full-Time Schools</span>
-              <span class="legend-item"><span class="legend-swatch work" aria-hidden="true"></span> Teaching, Tutoring &amp; Research Hubs</span>
+              <span class="legend-item"><span class="legend-swatch work" aria-hidden="true"></span> Teaching, Tutoring, Research &amp; Exec Ed Hubs</span>
             </div>
             <div class="map-toggle-group" role="group" aria-label="Map zoom view">
               <button type="button" class="map-toggle-btn active" id="mapBtnWorld" onclick="setMapMode('world')">World View</button>
@@ -2497,9 +2648,23 @@
             </div>
           </div>
         </div>
+
+        <div class="ie-cert-section no-print" aria-label="IE University Diploma Certificate">
+          <div class="ie-cert-card">
+            <div class="ie-cert-head">
+              <strong>IE University &mdash; High Impact Leadership Program Diploma (Dec 3, 2025)</strong>
+              <span>Click &ldquo;by clicking here&rdquo; on the certificate to verify online</span>
+            </div>
+            <div class="ie-cert-canvas-wrap" id="ieCertWrap" oncontextmenu="return false;">
+              <div class="ie-cert-status" id="ieCertStatus">Loading diploma preview&hellip;</div>
+              <canvas id="ieCertCanvas" aria-label="High Impact Leadership Program Diploma issued to Muhammad Umair Iqbal by IE University"></canvas>
+              <div class="ie-cert-link-layer" id="ieCertLinkLayer"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-
+    
     <section class="section">
       <div class="container">
         <div class="qts-banner">
@@ -3925,6 +4090,30 @@
             offset: { dx: -12, dy: -5, subDy: 10, anchor: 'end' }
           }
         ]
+      },
+      {
+        id: 'spain',
+        iso: '724',
+        name: 'Spain',
+        shortLabel: 'Spain',
+        coords: [-3.7038, 40.4168],
+        zoomBox: [[-10.2, 44.3], [4.8, 35.6]],
+        role: 'Executive Education · IE University Diploma',
+        years: 'December 2025',
+        cities: 'Madrid',
+        detail: 'Completed the High Impact Leadership Program (HILP) Executive Education Diploma at IE University / IE Business School in Madrid, Spain (December 2025 Edition). View the verified diploma certificate on the About & CV page.',
+        isHome: false,
+        labelOffset: { dx: 0, dy: -12, anchor: 'middle' },
+        cityPins: [
+          {
+            name: 'Madrid',
+            sublabel: 'IE University · HILP Diploma (Dec 2025)',
+            coords: [-3.7038, 40.4168],
+            note: 'Completed High Impact Leadership Program (HILP) Executive Diploma (Dec 3, 2025)',
+            primary: true,
+            offset: { dx: 0, dy: -15, subDy: 24, anchor: 'middle' }
+          }
+        ]
       }
     ];
 
@@ -3941,7 +4130,10 @@
     let mapViewportG = null;
     let mapPinLayerG = null;
     let mapCurrentView = null;
-    const MAP_VIEWBOX = { W: 960, H: 460 };
+    function getMapViewBox() {
+      return window.innerWidth <= 680 ? { W: 640, H: 380 } : { W: 960, H: 460 };
+    }
+    let lastMapIsMobile = window.innerWidth <= 680;
 
     function safeEncodePath(filePath) {
       return filePath.split('/').map(segment => encodeURIComponent(segment)).join('/');
@@ -3964,6 +4156,122 @@
       const navMap = { home: 'nav-home', about: 'nav-about', library: 'libraryDropdownBtn' };
       const activeNav = document.getElementById(navMap[viewName]);
       if (activeNav) activeNav.classList.add('active');
+
+      if (viewName === 'about') {
+        requestAnimationFrame(function () {
+          renderIeCertificate(false);
+        });
+      }
+    }
+
+    /* ================= IE UNIVERSITY DIPLOMA (PDF.js INLINE) ================= */
+    const IE_CERT_PDF_URL = './certificates/ie-hilp-diploma-2025.pdf';
+    let ieCertPdfDoc = null;
+    let ieCertRenderedWidth = 0;
+    let ieCertRenderTask = null;
+    let ieCertResizeTimer = null;
+    let ieCertFallbackActive = false;
+
+    function renderIeCertFallback() {
+      if (ieCertFallbackActive) return;
+      ieCertFallbackActive = true;
+      const wrap = document.getElementById('ieCertWrap');
+      if (!wrap) return;
+      wrap.innerHTML = `<iframe class="ie-cert-fallback-frame" src="${IE_CERT_PDF_URL}#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="IE University High Impact Leadership Program Diploma"></iframe>`;
+    }
+
+    function drawIeCertPage(page, wrap, canvas, linkLayer, status) {
+      const targetWidth = Math.max(wrap.clientWidth || 320, 260);
+      if (ieCertRenderedWidth && Math.abs(targetWidth - ieCertRenderedWidth) < 20) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const baseVp = page.getViewport({ scale: 1 });
+      const cssScale = targetWidth / baseVp.width;
+      const renderVp = page.getViewport({ scale: cssScale * dpr });
+
+      if (ieCertRenderTask) {
+        try { ieCertRenderTask.cancel(); } catch (e) {}
+      }
+
+      canvas.width = Math.floor(renderVp.width);
+      canvas.height = Math.floor(renderVp.height);
+      const ctx = canvas.getContext('2d');
+
+      ieCertRenderTask = page.render({ canvasContext: ctx, viewport: renderVp });
+      ieCertRenderTask.promise.then(function () {
+        ieCertRenderTask = null;
+        ieCertRenderedWidth = targetWidth;
+        wrap.style.minHeight = '0';
+        if (status) status.style.display = 'none';
+        return page.getAnnotations({ intent: 'display' });
+      }).then(function (annotations) {
+        if (!annotations || !linkLayer) return;
+        linkLayer.innerHTML = '';
+        annotations.forEach(function (annot) {
+          const url = annot.url || annot.unsafeUrl || '';
+          if (annot.subtype === 'Link' && /^https?:\/\//i.test(url)) {
+            const rect = renderVp.convertToViewportRectangle(annot.rect);
+            const left = Math.min(rect[0], rect[2]);
+            const top = Math.min(rect[1], rect[3]);
+            const width = Math.abs(rect[2] - rect[0]);
+            const height = Math.abs(rect[3] - rect[1]);
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'ie-cert-link-hotspot';
+            a.setAttribute('aria-label', 'Verify IE University Diploma Certificate');
+            a.title = 'Click to verify certificate';
+            a.style.left = (left / renderVp.width * 100) + '%';
+            a.style.top = (top / renderVp.height * 100) + '%';
+            a.style.width = (width / renderVp.width * 100) + '%';
+            a.style.height = (height / renderVp.height * 100) + '%';
+            linkLayer.appendChild(a);
+          }
+        });
+      }).catch(function (err) {
+        if (err && err.name === 'RenderingCancelledException') return;
+        renderIeCertFallback();
+      });
+    }
+
+    function renderIeCertificate(isResize) {
+      const wrap = document.getElementById('ieCertWrap');
+      const canvas = document.getElementById('ieCertCanvas');
+      const linkLayer = document.getElementById('ieCertLinkLayer');
+      const status = document.getElementById('ieCertStatus');
+      if (!wrap || !canvas || ieCertFallbackActive) return;
+
+      if (typeof pdfjsLib === 'undefined') {
+        if (!isResize) {
+          window.addEventListener('load', function () {
+            if (typeof pdfjsLib === 'undefined') {
+              renderIeCertFallback();
+            } else {
+              renderIeCertificate(false);
+            }
+          }, { once: true });
+        }
+        return;
+      }
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+      if (ieCertPdfDoc) {
+        ieCertPdfDoc.getPage(1).then(function (page) {
+          drawIeCertPage(page, wrap, canvas, linkLayer, status);
+        });
+        return;
+      }
+
+      pdfjsLib.getDocument(IE_CERT_PDF_URL).promise.then(function (pdf) {
+        ieCertPdfDoc = pdf;
+        return pdf.getPage(1);
+      }).then(function (page) {
+        drawIeCertPage(page, wrap, canvas, linkLayer, status);
+      }).catch(function () {
+        renderIeCertFallback();
+      });
     }
 
     function navigate(route, fromHash) {
@@ -4470,18 +4778,19 @@
     }
 
     function getTargetView() {
-      const { W, H } = MAP_VIEWBOX;
+      const { W, H } = getMapViewBox();
       if (activeMapMode === 'world') {
         return [W / 2, H / 2, W];
       }
-      let boxCoords = [[21, 46], [123, -6]];
-      let padX = 68;
-      let padY = 56;
+      const isMob = window.innerWidth <= 680;
+      let boxCoords = [[-10, 46], [123, -6]];
+      let padX = isMob ? 34 : 68;
+      let padY = isMob ? 48 : 56;
       if (activeMapMode === 'country') {
         const p = GLOBAL_PLACES.find(x => x.id === activePlaceId) || GLOBAL_PLACES[0];
         boxCoords = p.zoomBox;
-        padX = 110;
-        padY = 92;
+        padX = isMob ? 115 : 110;
+        padY = isMob ? 100 : 92;
       }
       const b = mapBasePath.bounds({ type: 'MultiPoint', coordinates: boxCoords });
       const bw = Math.max(b[1][0] - b[0][0], 0.5);
@@ -4494,7 +4803,7 @@
 
     function applyMapView(view) {
       mapCurrentView = view;
-      const { W, H } = MAP_VIEWBOX;
+      const { W, H } = getMapViewBox();
       const k = W / view[2];
       const tx = W / 2 - k * view[0];
       const ty = H / 2 - k * view[1];
@@ -4542,7 +4851,7 @@
         const oldSvg = stage.querySelector('svg');
         if (oldSvg) oldSvg.remove();
 
-        const { W, H } = MAP_VIEWBOX;
+        const { W, H } = getMapViewBox();
         const countriesGeo = topojson.feature(worldTopoData, worldTopoData.objects.countries);
         // Filter out Antarctica (ISO 010) for balanced visual framing
         countriesGeo.features = countriesGeo.features.filter(f => String(f.id).padStart(3, '0') !== '010');
@@ -4557,7 +4866,7 @@
           .insert('svg', '#mapTooltip')
           .attr('viewBox', `0 0 ${W} ${H}`)
           .attr('role', 'img')
-          .attr('aria-label', 'Interactive world map showing Pakistan, Turkey, Saudi Arabia, UAE, Malaysia, Singapore, and Brunei');
+          .attr('aria-label', 'Interactive world map showing Pakistan, Turkey, Saudi Arabia, UAE, Malaysia, Singapore, Brunei, and Spain');
 
         mapViewportG = svg.append('g').attr('class', 'map-viewport');
 
@@ -4639,10 +4948,18 @@
             .attr('stroke', '#FFFFFF')
             .attr('stroke-width', 2.4);
 
+          const isMobPin = window.innerWidth <= 680;
+          const labelDy = isMobPin
+            ? (city.offset.anchor === 'middle' ? city.offset.dy - 2 : city.offset.dy - 3)
+            : city.offset.dy;
+          const subLabelDy = isMobPin
+            ? (city.offset.anchor === 'middle' ? city.offset.subDy + 6 : city.offset.subDy + 6)
+            : city.offset.subDy;
+
           g.append('text')
             .attr('class', 'city-label')
             .attr('x', city.offset.dx)
-            .attr('y', city.offset.dy)
+            .attr('y', labelDy)
             .attr('text-anchor', city.offset.anchor)
             .text(city.name);
 
@@ -4650,7 +4967,7 @@
             g.append('text')
               .attr('class', 'city-sublabel')
               .attr('x', city.offset.dx)
-              .attr('y', city.offset.subDy)
+              .attr('y', subLabelDy)
               .attr('text-anchor', city.offset.anchor)
               .text(city.sublabel);
           }
@@ -4739,7 +5056,7 @@
     function renderFallbackMap() {
       const loadingNote = document.getElementById('mapLoadingNote');
       if (loadingNote) {
-        loadingNote.innerHTML = 'Interactive map tiles could not load offline &mdash; use the 7 country buttons below to explore each teaching &amp; research location.';
+        loadingNote.innerHTML = 'Interactive map tiles could not load offline &mdash; use the 8 country buttons below to explore each teaching &amp; research location.';
       }
     }
 
@@ -4778,6 +5095,22 @@
         // Floating Back to Top & Mobile Hamburger scroll listener
         window.addEventListener('scroll', updateFloatingControls, { passive: true });
         updateFloatingControls();
+
+        // Rebuild map viewBox on mobile/desktop switch & rescale diploma on resize
+        window.addEventListener('resize', function () {
+          const isMobNow = window.innerWidth <= 680;
+          if (isMobNow !== lastMapIsMobile) {
+            lastMapIsMobile = isMobNow;
+            if (worldTopoData) buildWorldMap();
+          }
+          const aboutView = document.getElementById('view-about');
+          if (aboutView && aboutView.classList.contains('active')) {
+            clearTimeout(ieCertResizeTimer);
+            ieCertResizeTimer = setTimeout(function () {
+              renderIeCertificate(true);
+            }, 180);
+          }
+        }, { passive: true });
 
         // Escape key closes modals, dropdowns, and mobile menu
         document.addEventListener('keydown', function (e) {
