@@ -2031,7 +2031,7 @@
       }
     }
 
-    @media (max-width: 820px) {
+    @media screen and (max-width: 820px) {
       .nav-links {
         display: none;
       }
@@ -2162,7 +2162,7 @@
     }
 
     /* ================= MOBILE MAP & LAYOUT FIXES ================= */
-    @media (max-width: 820px) {
+    @media screen and (max-width: 820px) {
       .map-card {
         padding: 16px 14px;
       }
@@ -2215,6 +2215,34 @@
       }
     }
     /* ================= PRINT CV STYLES ================= */
+    /* ================= PRINT CV STYLES ================= */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 16mm 12mm;
+
+      @top-left { content: ""; }
+      @top-center { content: ""; }
+      @top-right { content: ""; }
+
+      @bottom-left {
+        content: "Muhammad Umair Iqbal — CV";
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 8.5pt;
+        color: #64748B;
+        vertical-align: middle;
+      }
+
+      @bottom-center { content: ""; }
+
+      @bottom-right {
+        content: counter(page) " of " counter(pages);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 8.5pt;
+        font-weight: 500;
+        color: #475569;
+        vertical-align: middle;
+      }
+    }
     @media print {
       body {
         background: #fff;
@@ -2259,7 +2287,7 @@
       max-width: 100%;
     }
 
-    @media (max-width: 820px) {
+    @media screen and (max-width: 820px) {
       .cv-header-grid,
       .cv-header,
       .about-header-grid,
