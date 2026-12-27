@@ -1070,6 +1070,80 @@
       max-width: 760px;
     }
 
+    /* ================= FEATURED 3D INTERACTIVE LAB CARD ================= */
+    .lab-feature-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F2F7F9 100%);
+      border: 1px solid #BCD5DC;
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      margin-top: 28px;
+    }
+
+    .lab-feature-card--hub {
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+
+    .lab-feature-art {
+      display: block;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(15, 37, 55, 0.14);
+      aspect-ratio: 16 / 9;
+      background: #0C2132;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lab-feature-art:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-feature-art svg,
+    .lab-feature-art img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .lab-feature-body h3 {
+      font-size: 22px;
+      margin: 10px 0 8px;
+    }
+
+    .lab-feature-body p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.58;
+    }
+
+    .lab-feature-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .lab-feature-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 18px;
+      }
+      .lab-feature-body h3 {
+        font-size: 19.5px;
+      }
+    }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -2494,6 +2568,61 @@
           </p>
         </div>
         <div class="cards-grid" id="subjectsGrid"></div>
+        <!-- Featured Live 3D Interactive Lab -->
+        <div class="lab-feature-card" aria-label="Featured 3D Physics Interactive">
+          <a class="lab-feature-art" href="./interactives/physics/motor-generator.html" target="_blank" rel="noopener noreferrer" aria-label="Launch DC Motor vs. AC Generator 3D Interactive Lab">
+            <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Preview illustration of 3D DC Motor vs AC Generator lab with N and S magnets, rotating loop, and sine wave">
+              <defs>
+                <linearGradient id="labBgHome" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0B1D2C"/>
+                  <stop offset="100%" stop-color="#173D4D"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#labBgHome)"/>
+              <g stroke="rgba(124,203,216,0.12)" stroke-width="1">
+                <line x1="0" y1="185" x2="480" y2="185"/><line x1="0" y1="215" x2="480" y2="215"/><line x1="0" y1="245" x2="480" y2="245"/>
+                <line x1="60" y1="155" x2="10" y2="270"/><line x1="160" y1="155" x2="135" y2="270"/>
+                <line x1="260" y1="155" x2="265" y2="270"/><line x1="360" y1="155" x2="410" y2="270"/>
+              </g>
+              <rect x="46" y="72" width="76" height="106" rx="7" fill="#C9413B" stroke="#F49A95" stroke-width="1.5"/>
+              <text x="84" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">N</text>
+              <rect x="268" y="72" width="76" height="106" rx="7" fill="#23659E" stroke="#85B8E6" stroke-width="1.5"/>
+              <text x="306" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">S</text>
+              <g stroke="rgba(124,203,216,0.45)" stroke-width="1.5" stroke-dasharray="4 4">
+                <line x1="126" y1="98" x2="264" y2="98"/>
+                <line x1="126" y1="125" x2="264" y2="125"/>
+                <line x1="126" y1="152" x2="264" y2="152"/>
+              </g>
+              <path d="M 176 176 L 176 135 L 154 88 L 210 74" fill="none" stroke="#E09F3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 210 74 L 236 112 L 214 135 L 214 176" fill="none" stroke="#4FB0C6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="195" cy="186" rx="22" ry="8" fill="none" stroke="#E7CE98" stroke-width="3.5"/>
+              <ellipse cx="195" cy="200" rx="22" ry="8" fill="none" stroke="#7CCBD8" stroke-width="3.5"/>
+              <rect x="364" y="42" width="96" height="106" rx="8" fill="rgba(9,24,38,0.78)" stroke="rgba(231,206,152,0.4)" stroke-width="1"/>
+              <line x1="376" y1="95" x2="448" y2="95" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M 376 95 Q 394 41, 412 95 T 448 95" fill="none" stroke="#E7CE98" stroke-width="2.5"/>
+              <path d="M 376 68 C 388 68, 400 122, 412 122 C 424 122, 436 68, 448 68" fill="none" stroke="#7CCBD8" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <text x="412" y="138" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600">EMF &amp; FLUX</text>
+              <rect x="16" y="16" width="136" height="24" rx="12" fill="rgba(231,206,152,0.18)" stroke="rgba(231,206,152,0.55)" stroke-width="1"/>
+              <text x="84" y="32" text-anchor="middle" fill="#F4E4BC" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">NEW · INTERACTIVE 3D</text>
+            </svg>
+          </a>
+
+          <div class="lab-feature-body">
+            <div class="card-meta-row" style="justify-content: flex-start; margin-bottom: 4px;">
+              <span class="badge badge-live">Live 3D Lab</span>
+              <span class="badge badge-core">Physics</span>
+              <span class="card-count">IGCSE &middot; IBDP</span>
+            </div>
+            <h3>DC Motor vs. AC Generator &mdash; 3D Electromagnetism Lab</h3>
+            <p>
+              Interactive browser simulation comparing split-ring commutators and slip rings with 360&deg; coil rotation, Fleming&rsquo;s Rule overlays, pole &amp; crank reversal, preset exam camera views, and a live EMF &amp; flux graph.
+            </p>
+            <div class="lab-feature-actions">
+              <a href="./interactives/physics/motor-generator.html" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">Launch 3D Lab &#8599;</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openSubject('physics')">View Physics Archive &rarr;</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3069,7 +3198,7 @@
         shortTitle: 'Physics (Core)',
         badge: 'Core Subject',
         badgeClass: 'badge-core',
-        archiveLabel: '7 Archived Packs',
+        archiveLabel: '7 Packs + 1 3D Lab',
         era: 'Curated 2013–2026',
         summary: 'Mechanics, Waves, Electricity & Magnetism, Thermal & Modern Physics. Practical uncertainty, worked diagnostics & exam prep.',
         philosophy: 'Built around engineering intuition, clear free-body diagrams, and mathematical modeling of physical systems — drawing on NUST engineering foundations and Bilkent quantitative coursework so students reason from first principles rather than memorizing formulas.',
@@ -3359,6 +3488,29 @@
       },
 
       /* ----- PHYSICS (CORE) ----- */
+      {
+        id: 'phys-lab-01',
+        subject: 'physics',
+        featuredUnit: 'interactive-3d',
+        isInteractive: true,
+        code: 'PHYS-LAB-01 · 3D Lab',
+        title: 'DC Motor vs. AC Generator — Interactive 3D Electromagnetism Lab',
+        format: 'Interactive 3D Lab',
+        era: '2026 · Live Simulation',
+        curricula: ['IGCSE', 'AS & A-Level', 'IBDP'],
+        audience: ['Student Prep', 'Teacher Support'],
+        live: true,
+        path: './interactives/physics/motor-generator.html',
+        summary: 'Interactive browser lab comparing split-ring DC motors and slip-ring AC generators with 360° coil rotation, pole & crank reversal, Fleming’s rule overlays, and live EMF/flux graphs.',
+        contents: [
+          'Toggle between DC Motor (split-ring commutator) and AC Generator (slip rings)',
+          'Play/pause rotation, step ±15°, scrub coil angle (0°–360°), and adjust angular speed',
+          'Swap N–S magnetic poles and reverse input crank direction to inspect polarity changes',
+          'Preset views: 3D Lab View, Front Exam View, Top View, and Rings Close-Up',
+          'Color-coded Side AB / Side CD tracking, B-field, current (I), motion (v), and EMF vs. Flux plot'
+        ],
+        notes: 'Runs directly in modern desktop and mobile browsers. Opens in a new tab for fullscreen classroom display.'
+      },
       {
         id: 'phys-01',
         subject: 'physics',
@@ -4552,9 +4704,11 @@
     }
 
     function renderResourceCardHTML(r) {
-      const statusBadge = r.live
-        ? `<span class="badge badge-live">PDF Ready</span>`
-        : `<span class="pill" style="font-size:10.5px;">PDF in Prep</span>`;
+      const statusBadge = r.isInteractive
+        ? `<span class="badge badge-live">Live 3D Lab</span>`
+        : r.live
+          ? `<span class="badge badge-live">PDF Ready</span>`
+          : `<span class="pill" style="font-size:10.5px;">PDF in Prep</span>`;
       return `
         <button type="button" class="resource-card" onclick="openResourceModal('${r.id}')">
           <div>
@@ -4572,7 +4726,7 @@
             </div>
             <div class="res-footer">
               <span>${r.era}</span>
-              <span class="res-action">${r.live ? 'Inspect &amp; Open PDF &rarr;' : 'View Outline &rarr;'}</span>
+              <span class="res-action">${r.isInteractive ? 'Inspect &amp; Launch &rarr;' : r.live ? 'Inspect &amp; Open PDF &rarr;' : 'View Outline &rarr;'}</span>
             </div>
           </div>
         </button>
@@ -4622,6 +4776,70 @@
         `;
 
         grid.innerHTML = otherFiles.map(renderResourceCardHTML).join('');
+      } else if (activeSubjectId === 'physics' && activeHubFilter === 'All' && !query) {
+        const labItem = subjectResources.find(r => r.featuredUnit === 'interactive-3d');
+        const otherFiles = subjectResources.filter(r => r.featuredUnit !== 'interactive-3d');
+
+        featuredBox.innerHTML = labItem ? `
+          <div class="lab-feature-card lab-feature-card--hub">
+            <a class="lab-feature-art" href="${safeEncodePath(labItem.path)}" target="_blank" rel="noopener noreferrer" aria-label="Launch ${labItem.title}">
+              <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Preview illustration of 3D DC Motor vs AC Generator lab">
+                <defs>
+                  <linearGradient id="labBgHub" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0B1D2C"/>
+                    <stop offset="100%" stop-color="#173D4D"/>
+                  </linearGradient>
+                </defs>
+                <rect width="480" height="270" fill="url(#labBgHub)"/>
+                <g stroke="rgba(124,203,216,0.12)" stroke-width="1">
+                  <line x1="0" y1="185" x2="480" y2="185"/><line x1="0" y1="215" x2="480" y2="215"/><line x1="0" y1="245" x2="480" y2="245"/>
+                  <line x1="60" y1="155" x2="10" y2="270"/><line x1="160" y1="155" x2="135" y2="270"/>
+                  <line x1="260" y1="155" x2="265" y2="270"/><line x1="360" y1="155" x2="410" y2="270"/>
+                </g>
+                <rect x="46" y="72" width="76" height="106" rx="7" fill="#C9413B" stroke="#F49A95" stroke-width="1.5"/>
+                <text x="84" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">N</text>
+                <rect x="268" y="72" width="76" height="106" rx="7" fill="#23659E" stroke="#85B8E6" stroke-width="1.5"/>
+                <text x="306" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">S</text>
+                <g stroke="rgba(124,203,216,0.45)" stroke-width="1.5" stroke-dasharray="4 4">
+                  <line x1="126" y1="98" x2="264" y2="98"/>
+                  <line x1="126" y1="125" x2="264" y2="125"/>
+                  <line x1="126" y1="152" x2="264" y2="152"/>
+                </g>
+                <path d="M 176 176 L 176 135 L 154 88 L 210 74" fill="none" stroke="#E09F3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 210 74 L 236 112 L 214 135 L 214 176" fill="none" stroke="#4FB0C6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="195" cy="186" rx="22" ry="8" fill="none" stroke="#E7CE98" stroke-width="3.5"/>
+                <ellipse cx="195" cy="200" rx="22" ry="8" fill="none" stroke="#7CCBD8" stroke-width="3.5"/>
+                <rect x="364" y="42" width="96" height="106" rx="8" fill="rgba(9,24,38,0.78)" stroke="rgba(231,206,152,0.4)" stroke-width="1"/>
+                <line x1="376" y1="95" x2="448" y2="95" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                <path d="M 376 95 Q 394 41, 412 95 T 448 95" fill="none" stroke="#E7CE98" stroke-width="2.5"/>
+                <path d="M 376 68 C 388 68, 400 122, 412 122 C 424 122, 436 68, 448 68" fill="none" stroke="#7CCBD8" stroke-width="1.6" stroke-dasharray="3 3"/>
+                <text x="412" y="138" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600">EMF &amp; FLUX</text>
+                <rect x="16" y="16" width="136" height="24" rx="12" fill="rgba(231,206,152,0.18)" stroke="rgba(231,206,152,0.55)" stroke-width="1"/>
+                <text x="84" y="32" text-anchor="middle" fill="#F4E4BC" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">NEW · INTERACTIVE 3D</text>
+              </svg>
+            </a>
+            <div class="lab-feature-body">
+              <div class="card-meta-row" style="justify-content: flex-start; margin-bottom: 4px;">
+                <span class="badge badge-live">Featured Interactive &middot; Live 3D Lab</span>
+                <span class="card-count">${labItem.code}</span>
+              </div>
+              <h3>${labItem.title}</h3>
+              <p>${labItem.summary}</p>
+              <div class="pills-row" style="margin-bottom: 14px;">
+                ${labItem.curricula.map(c => `<span class="pill">${c}</span>`).join('')}
+                <span class="pill">Fleming&rsquo;s Rules</span>
+                <span class="pill">Live EMF Graph</span>
+              </div>
+              <div class="lab-feature-actions">
+                <a href="${safeEncodePath(labItem.path)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">Launch 3D Lab &#8599;</a>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openResourceModal('${labItem.id}')">Lab Guide &amp; Features</button>
+              </div>
+            </div>
+          </div>
+          <h3 style="font-size: 20px; margin-bottom: 14px;">Physics PDF Archive &amp; Teaching Packs</h3>
+        ` : '';
+
+        grid.innerHTML = otherFiles.map(renderResourceCardHTML).join('');
       } else {
         featuredBox.innerHTML = '';
         const filtered = subjectResources.filter(matchesFilter);
@@ -4644,7 +4862,11 @@
       if (!r) return;
 
       const badge = document.getElementById('resModalBadge');
-      badge.textContent = r.live ? 'Live PDF Resource · ' + r.format : 'Planned Archive Entry · ' + r.format;
+      badge.textContent = r.isInteractive
+        ? 'Live Interactive · ' + r.format
+        : r.live
+          ? 'Live PDF Resource · ' + r.format
+          : 'Planned Archive Entry · ' + r.format;
       badge.className = 'badge ' + (r.live ? 'badge-live' : 'badge-school');
 
       document.getElementById('resModalTitle').textContent = r.title;
@@ -4668,11 +4890,11 @@
         ${fileMetaHTML}
       `;
 
-      const footer = document.getElementById('resModalFooter');
       if (r.live) {
+        const openLabel = r.isInteractive ? 'Launch 3D Lab &#8599;' : 'Open PDF &#8599;';
         footer.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('resourceModal')">Close</button>
-          <a href="${safeEncodePath(r.path)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">Open PDF &#8599;</a>
+          <a href="${safeEncodePath(r.path)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">${openLabel}</a>
         `;
       } else {
         footer.innerHTML = `
