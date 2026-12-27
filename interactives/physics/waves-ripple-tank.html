@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3D Wavefronts &amp; Ripple Tank Lab | Muhammad Umair Iqbal</title>
+  <meta name="description" content="Interactive 3D Ripple Tank Lab for Cambridge IGCSE, O/A-Level &amp; IBDP Physics: propagation, reflection, refraction, diffraction, and two-source interference." />
+  <meta property="og:title" content="3D Wavefronts &amp; Ripple Tank Lab — c-suitetraining.com" />
+  <meta property="og:description" content="Explore plane waves, reflection, refraction, Huygens diffraction &amp; interference in interactive 3D with live Snell's Law readouts, λ calipers, and Hide &amp; Predict mode." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2537' stroke='%23D4AF37' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23D4AF37'%3EMU%3C/text%3E%3C/svg%3E" />
+
+  <!-- Safe GA4 loader: runs only on HTTP/HTTPS so offline file:// has zero console errors -->
+  <script>
+    (function () {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-65273VQSD5';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-65273VQSD5');
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --navy: #0F2537;
+      --navy-deep: #091824;
+      --navy-mid: #132c42;
+      --panel-bg: rgba(11, 27, 41, 0.94);
+      --gold: #D4AF37;
+      --gold-soft: #ead078;
+      --cyan: #38BDF8;
+      --aqua: #5CE1E6;
+      --coral: #FB7185;
+      --emerald: #34D399;
+      --text: #EEF4FA;
+      --muted: #9DB2C6;
+      --border: rgba(212, 175, 55, 0.28);
+      --border-soft: rgba(148, 184, 218, 0.22);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* ================= HEADER ================= */
+    header.site-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 20px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+      background: linear-gradient(180deg, #122c42 0%, var(--navy) 100%);
+      border-bottom: 1.5px solid var(--border);
+      z-index: 30;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .mu-badge {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--navy);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.15) inset, 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .brand:hover .mu-badge {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.92;
+    }
+
+    nav.header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    nav.header-nav a.nav-link {
+      color: #DCE8F4;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav.header-nav a.nav-link:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: rgba(212, 175, 55, 0.35);
+      color: var(--gold-soft);
+    }
+
+    .nav-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 4px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(212, 175, 55, 0.26);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .btn-header.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+    }
+
+    /* ================= MAIN WORKSPACE ================= */
+    main.workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      overflow: hidden;
+      background: radial-gradient(circle at 46% 36%, #183650 0%, #0d2133 58%, #07121c 100%);
+    }
+
+    .stage {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    canvas#glCanvas, canvas#hudCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    canvas#glCanvas {
+      cursor: grab;
+    }
+
+    canvas#glCanvas:active {
+      cursor: grabbing;
+    }
+
+    canvas#hudCanvas {
+      pointer-events: none;
+    }
+
+    /* Top overlay bars inside .stage */
+    .stage-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 12;
+      flex-wrap: wrap;
+    }
+
+    .mode-pills, .cam-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      pointer-events: auto;
+      background: rgba(9, 24, 36, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .pill-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #D2E2F0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, #D4AF37 0%, #B89020 100%);
+      color: #091824;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.32);
+    }
+
+    .cam-pills .pill-btn.active {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.75);
+      color: #E0F5FF;
+      box-shadow: none;
+    }
+
+    /* Bottom exam-trap & drag hint bar inside .stage */
+    .stage-bottom-bar {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .exam-trap {
+      pointer-events: auto;
+      max-width: 680px;
+      background: rgba(9, 24, 36, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      line-height: 1.38;
+      color: #E8F1F8;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .exam-trap .trap-tag {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 6px;
+    }
+
+    .orbit-hint {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: rgba(214, 229, 243, 0.78);
+      background: rgba(9, 24, 36, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 5px 9px;
+      white-space: nowrap;
+    }
+
+    /* Hide & Predict interactive prompt card */
+    .predict-card {
+      position: absolute;
+      top: 64px;
+      right: 14px;
+      width: min(330px, calc(100% - 28px));
+      background: rgba(11, 27, 41, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      z-index: 16;
+      display: none;
+    }
+
+    .predict-card.visible {
+      display: block;
+    }
+
+    .predict-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .predict-q {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #F2F7FC;
+      margin: 0 0 10px 0;
+    }
+
+    .predict-answer {
+      display: none;
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      font-size: 12.2px;
+      line-height: 1.45;
+      color: #DDFBEE;
+    }
+
+    .predict-answer.visible {
+      display: block;
+    }
+
+    .predict-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    /* Engine status chip */
+    .fallback-banner {
+      display: none;
+      position: absolute;
+      bottom: 62px;
+      left: 14px;
+      background: rgba(15, 37, 55, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #CFE9FA;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      z-index: 14;
+    }
+
+    .fallback-banner.visible {
+      display: block;
+    }
+
+    /* ================= RIGHT CONTROL PANEL ================= */
+    aside.panel {
+      flex: 0 0 304px;
+      width: 304px;
+      background: var(--panel-bg);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 13px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 22;
+      transition: transform 0.22s ease, margin-right 0.22s ease;
+    }
+
+    aside.panel.collapsed {
+      display: none;
+    }
+
+    .panel-section {
+      background: rgba(18, 40, 58, 0.62);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 10px 11px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold-soft);
+      margin: 0 0 8px 0;
+    }
+
+    .playback-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #D4AF37 0%, #BA9224 100%);
+      color: #091824;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: #E3EEF8;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-ghost.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .segmented.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seg-btn {
+      background: rgba(9, 24, 36, 0.55);
+      color: #C7D9E9;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      color: #EAF7FF;
+    }
+
+    .control-row {
+      margin-bottom: 9px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: #DCE9F5;
+      margin-bottom: 4px;
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--aqua);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #091824;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #091824;
+      cursor: pointer;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    label.chk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.6px;
+      color: #D7E5F2;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 5px;
+      border-radius: 6px;
+      background: rgba(9, 24, 36, 0.42);
+      border: 1px solid rgba(148, 184, 218, 0.14);
+    }
+
+    label.chk:hover {
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    label.chk input[type="checkbox"] {
+      accent-color: var(--gold);
+      margin: 0;
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Readouts */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .metric-box {
+      background: rgba(9, 24, 36, 0.72);
+      border: 1px solid rgba(148, 184, 218, 0.2);
+      border-radius: 8px;
+      padding: 6px 5px;
+      text-align: center;
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .metric-val.masked {
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .equation-line {
+      font-family: var(--font-mono);
+      font-size: 11.4px;
+      line-height: 1.48;
+      color: #DCEAF7;
+      background: rgba(9, 24, 36, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 8px;
+      padding: 7px 9px;
+      white-space: pre-line;
+    }
+
+    .mode-specific {
+      display: none;
+    }
+
+    .mode-specific.visible {
+      display: block;
+    }
+
+    .regime-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #BFE9FF;
+    }
+
+    .regime-pill.strong {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #C7F9E5;
+    }
+
+    .regime-pill.weak {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+    }
+
+    .kbd-row {
+      font-size: 10.6px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #EAF3FA;
+    }
+
+    /* ================= FOOTER ================= */
+    footer.site-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+      padding: 5px 20px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+      padding-bottom: max(5px, env(safe-area-inset-bottom));
+      background: #081520;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      z-index: 30;
+    }
+
+    .footer-brand {
+      color: #CBD9E6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer-brand strong {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .footer-links a {
+      color: #C7D9E9;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.14s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    /* Panel scrollbar */
+    aside.panel::-webkit-scrollbar { width: 6px; }
+    aside.panel::-webkit-scrollbar-track { background: transparent; }
+    aside.panel::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 3px; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      nav.header-nav a.nav-link.hide-md {
+        display: none;
+      }
+      aside.panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(304px, 88vw);
+        box-shadow: -12px 0 32px rgba(0, 0, 0, 0.55);
+      }
+      .orbit-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header.site-header {
+        padding: 7px 14px;
+        min-height: 50px;
+      }
+      .brand-sub, .nav-sep, nav.header-nav a.nav-link {
+        display: none;
+      }
+      .brand-title {
+        font-size: 14px;
+      }
+      .mu-badge {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        font-size: 13px;
+      }
+      .btn-header {
+        padding: 5px 9px;
+        font-size: 11.5px;
+      }
+      .stage-top-bar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 6px;
+      }
+      .pill-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+      .stage-bottom-bar {
+        bottom: 7px;
+        left: 8px;
+        right: 8px;
+      }
+      .exam-trap {
+        font-size: 11px;
+        padding: 6px 9px;
+      }
+      footer.site-footer {
+        padding: 5px 14px;
+        font-size: 10.5px;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .footer-links {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <a class="brand" href="https://c-suitetraining.com/" title="Muhammad Umair Iqbal — Educator Portfolio">
+      <div class="mu-badge" aria-label="MU Monogram">MU</div>
+      <div class="brand-text">
+        <span class="brand-title">3D Ripple Tank Lab</span>
+        <span class="brand-sub">Wavefronts · Reflection · Refraction · Diffraction · c-suitetraining.com</span>
+      </div>
+    </a>
+
+    <nav class="header-nav" aria-label="Portfolio navigation">
+      <a class="nav-link" href="https://c-suitetraining.com/">Home</a>
+      <a class="nav-link hide-md" href="https://c-suitetraining.com/#about">About / CV</a>
+      <a class="nav-link" href="https://c-suitetraining.com/#library/physics">Physics Library</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <button type="button" id="btnPredict" class="btn-header" title="Hide outcome and prompt prediction (H)">Hide &amp; Predict</button>
+      <button type="button" id="btnTogglePanel" class="btn-header active" aria-expanded="true" title="Toggle Controls Panel">Controls</button>
+    </nav>
+  </header>
+
+  <!-- ================= WORKSPACE ================= -->
+  <main class="workspace">
+    <section class="stage" aria-label="Interactive 3D ripple tank simulation">
+      <canvas id="glCanvas"></canvas>
+      <canvas id="hudCanvas"></canvas>
+
+      <div class="stage-top-bar">
+        <div class="mode-pills" role="tablist" aria-label="Wave mode">
+          <button type="button" class="pill-btn active" data-mode="plane">Propagation</button>
+          <button type="button" class="pill-btn" data-mode="reflection">Reflection</button>
+          <button type="button" class="pill-btn" data-mode="refraction">Refraction</button>
+          <button type="button" class="pill-btn" data-mode="diffraction">Diffraction</button>
+          <button type="button" class="pill-btn" data-mode="interference">Interference</button>
+        </div>
+
+        <div class="cam-pills" aria-label="Camera presets">
+          <button type="button" class="pill-btn active" data-cam="iso">Iso 3D</button>
+          <button type="button" class="pill-btn" data-cam="top">Top-Down</button>
+          <button type="button" class="pill-btn" data-cam="side">Side</button>
+          <button type="button" class="pill-btn" data-cam="low">Low 3D</button>
+        </div>
+      </div>
+
+      <!-- Hide & Predict floating card -->
+      <div class="predict-card" id="predictCard" role="dialog" aria-label="Prediction prompt">
+        <div class="predict-kicker">Active Retrieval · Hide &amp; Predict</div>
+        <p class="predict-q" id="predictQuestion"></p>
+        <div class="predict-actions">
+          <button type="button" class="btn-primary" id="btnRevealAnswer">Reveal Answer</button>
+          <button type="button" class="btn-ghost" id="btnClosePredict">Exit</button>
+        </div>
+        <div class="predict-answer" id="predictAnswer"></div>
+      </div>
+
+      <div class="fallback-banner" id="fallbackBanner">2D Canvas 3D-Projection Fallback Active (WebGL unavailable)</div>
+
+      <div class="stage-bottom-bar">
+        <div class="exam-trap" id="examTrapBar">
+          <span class="trap-tag">Exam Trap</span>
+          <span id="examTrapText"></span>
+        </div>
+        <div class="orbit-hint">Drag to orbit · Scroll / pinch to zoom · Shift-drag to pan · R reset</div>
+      </div>
+    </section>
+
+    <!-- ================= CONTROL PANEL ================= -->
+    <aside class="panel" id="controlPanel" aria-label="Wave controls and physics readouts">
+      <div class="panel-section">
+        <h2 class="section-title">
+          <span>Playback</span>
+          <span id="strobeLabel" style="font-family:var(--font-mono);color:var(--aqua);font-size:10.5px;">0.35× Slow-Mo</span>
+        </h2>
+        <div class="playback-row" style="margin-bottom:8px;">
+          <button type="button" class="btn-primary" id="btnPlayPause">Pause</button>
+          <button type="button" class="btn-ghost" id="btnStep" title="Step forward 1/8 cycle">Step</button>
+          <button type="button" class="btn-ghost" id="btnReset" title="Reset camera and defaults">Reset</button>
+        </div>
+        <div class="segmented" aria-label="Strobe speed">
+          <button type="button" class="seg-btn" data-speed="0.18">0.18×</button>
+          <button type="button" class="seg-btn active" data-speed="0.35">0.35×</button>
+          <button type="button" class="seg-btn" data-speed="0.80">0.80×</button>
+        </div>
+      </div>
+
+      <div class="panel-section" id="sourceSection">
+        <h2 class="section-title"><span>Wave Source</span></h2>
+        <div class="segmented" aria-label="Wave source type">
+          <button type="button" class="seg-btn active" data-source="plane">Plane Bar</button>
+          <button type="button" class="seg-btn" data-source="point">Point Dipper</button>
+          <button type="button" class="seg-btn" data-source="dual">2 Sources</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2 class="section-title"><span>Wave Parameters</span></h2>
+
+        <div class="control-row">
+          <div class="control-label">
+            <span>Frequency (<em>f</em>)</span>
+            <span class="control-val" id="valFreq">2.0 Hz</span>
+          </div>
+          <input type="range" id="slFreq" min="1.0" max="4.5" step="0.1" value="2.0" />
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            <span>Deep Wave Speed (<em>v</em>₁)</span>
+            <span class="control-val" id="valSpeed">3.2 cm/s</span>
+          </div>
+          <input type="range" id="slSpeed" min="1.6" max="4.4" step="0.1" value="3.2" />
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            <span>Amplitude (<em>A</em>)</span>
+            <span class="control-val" id="valAmp">0.26 u</span>
+          </div>
+          <input type="range" id="slAmp" min="0.08" max="0.40" step="0.02" value="0.26" />
+        </div>
+      </div>
+
+      <!-- Mode-specific controls -->
+      <div class="panel-section mode-specific" id="ctrlReflection">
+        <h2 class="section-title"><span>Reflection Barrier</span></h2>
+        <div class="control-row">
+          <div class="control-label">
+            <span>Angle of Incidence (<em>θ</em>ᵢ)</span>
+            <span class="control-val" id="valReflAngle">45°</span>
+          </div>
+          <input type="range" id="slReflAngle" min="15" max="60" step="1" value="45" />
+        </div>
+      </div>
+
+      <div class="panel-section mode-specific" id="ctrlRefraction">
+        <h2 class="section-title"><span>Shallow Glass Shelf</span></h2>
+        <div class="control-row">
+          <div class="control-label">
+            <span>Depth Index (<em>n</em> = <em>v</em>₁/<em>v</em>₂)</span>
+            <span class="control-val" id="valRefrN">1.65</span>
+          </div>
+          <input type="range" id="slRefrN" min="1.20" max="2.30" step="0.05" value="1.65" />
+        </div>
+        <div class="control-row">
+          <div class="control-label">
+            <span>Boundary Angle (<em>θ</em>₁)</span>
+            <span class="control-val" id="valRefrAngle">32°</span>
+          </div>
+          <input type="range" id="slRefrAngle" min="0" max="42" step="1" value="32" />
+        </div>
+      </div>
+
+      <div class="panel-section mode-specific" id="ctrlDiffraction">
+        <h2 class="section-title"><span>Single-Slit Aperture</span></h2>
+        <div class="control-row">
+          <div class="control-label">
+            <span>Gap Width (<em>a</em>)</span>
+            <span class="control-val" id="valGap">1.6 cm</span>
+          </div>
+          <input type="range" id="slGap" min="0.7" max="5.4" step="0.1" value="1.6" />
+        </div>
+        <label class="chk" style="margin-top:6px;">
+          <input type="checkbox" id="chkHuygens" checked />
+          <span>Show Huygens wavelets in gap</span>
+        </label>
+        <div class="regime-pill strong" id="diffRegime">Strong Diffraction (a ≈ λ)</div>
+      </div>
+
+      <div class="panel-section mode-specific" id="ctrlInterference">
+        <h2 class="section-title"><span>Two Coherent Sources</span></h2>
+        <div class="control-row">
+          <div class="control-label">
+            <span>Source Separation (<em>d</em>)</span>
+            <span class="control-val" id="valSrcSep">3.6 cm</span>
+          </div>
+          <input type="range" id="slSrcSep" min="1.6" max="6.2" step="0.2" value="3.6" />
+        </div>
+        <div class="control-row">
+          <div class="control-label">
+            <span>Phase Offset (Δ<em>φ</em>)</span>
+            <span class="control-val" id="valPhase">0°</span>
+          </div>
+          <input type="range" id="slPhase" min="0" max="180" step="15" value="0" />
+        </div>
+        <label class="chk" style="margin-top:6px;">
+          <input type="checkbox" id="chkNodal" checked />
+          <span>Highlight antinodal / nodal lines</span>
+        </label>
+      </div>
+
+      <div class="panel-section">
+        <h2 class="section-title"><span>Overlays &amp; Tank</span></h2>
+        <div class="toggle-grid">
+          <label class="chk"><input type="checkbox" id="chkCrests" checked /><span>Wavefront crests</span></label>
+          <label class="chk"><input type="checkbox" id="chkRays" checked /><span>Rays &amp; normals</span></label>
+          <label class="chk"><input type="checkbox" id="chkCaliper" checked /><span>λ caliper</span></label>
+          <label class="chk"><input type="checkbox" id="chkCaustics" checked /><span>Caustic screen</span></label>
+          <label class="chk"><input type="checkbox" id="chkLabels" checked /><span>Tank labels</span></label>
+          <label class="chk"><input type="checkbox" id="chkLamp" checked /><span>Lamp gantry</span></label>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2 class="section-title"><span>Live Physics Readout</span></h2>
+        <div class="readout-grid">
+          <div class="metric-box">
+            <div class="metric-lbl">Freq <em>f</em></div>
+            <div class="metric-val" id="roF">2.0 Hz</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Speed <em>v</em>₁</div>
+            <div class="metric-val" id="roV">3.2</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Deep <em>λ</em>₁</div>
+            <div class="metric-val" id="roLam">1.60 cm</div>
+          </div>
+        </div>
+        <div class="equation-line" id="roEq">v = f × λ
+3.2 = 2.0 × 1.60 cm/s</div>
+      </div>
+
+      <div class="panel-section kbd-row">
+        <kbd>Space</kbd> Play/Pause &nbsp;·&nbsp; <kbd>1–5</kbd> Mode &nbsp;·&nbsp; <kbd>H</kbd> Hide &amp; Predict &nbsp;·&nbsp; <kbd>R</kbd> Reset view<br />
+        Aligned with Cambridge IGCSE (0625), A-Level (9702) &amp; IBDP Physics.
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      Prepared by <strong>Muhammad Umair Iqbal</strong> · c-suitetraining.com · 2026
+    </div>
+    <div class="footer-links">
+      <a href="https://c-suitetraining.com/">Home</a>
+      <a href="https://c-suitetraining.com/#about">About / CV</a>
+      <a href="https://c-suitetraining.com/#library/physics">Physics Library</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==============================================================
+         1. CONSTANTS & SIMULATION STATE
+      ============================================================== */
+      var TANK_X = 12.0;        // x in [-6, +6]
+      var TANK_Z = 8.0;         // z in [-4, +4]
+      var HALF_X = TANK_X * 0.5;
+      var HALF_Z = TANK_Z * 0.5;
+      var FLOOR_Y = -1.25;
+      var SHELF_TOP_Y = -0.36;  // shallow Perspex block top
+      var SCREEN_Y = -3.15;     // projection viewing screen
+      var SOURCE_X = -5.15;     // plane dipper bar x position
+      var WALL_DIFF_X = -0.95;  // diffraction barrier x position
+      var REFL_PIVOT_X = 1.65;  // reflection barrier pivot x
+      var REFR_PIVOT_X = 0.0;   // refraction boundary pivot x
+      var INT_SRC_X = -3.30;    // two-source interference x position
+
+      var GRID_NX = 88;         // water mesh resolution X
+      var GRID_NZ = 58;         // water mesh resolution Z
+      var VERT_COUNT = GRID_NX * GRID_NZ;
+
+      var CAM_PRESETS = {
+        iso:  { yaw: -0.52, pitch: 0.66, dist: 18.8, tx: 0.0, ty: -0.55, tz: 0.0 },
+        top:  { yaw:  0.00, pitch: 1.552, dist: 16.4, tx: 0.0, ty:  0.0,  tz: 0.0 },
+        side: { yaw:  0.00, pitch: 0.14, dist: 16.2, tx: 0.0, ty: -0.45, tz: 0.0 },
+        low:  { yaw: -0.96, pitch: 0.27, dist: 15.6, tx: 0.2, ty: -0.28, tz: 0.0 }
+      };
+
+      var EXAM_TRAPS = {
+        plane: 'Wavefronts are always PERPENDICULAR (90°) to the direction of wave travel (rays). Water particles oscillate up and down — they do NOT travel along the tank with the wave.',
+        reflection: 'Always measure angles of incidence (θᵢ) and reflection (θᵣ) from the NORMAL (90° to the barrier), NEVER between the ray and the barrier surface itself!',
+        refraction: 'Frequency (f) is fixed by the vibrating dipper — it stays CONSTANT in both deep and shallow water. Moving into shallow water decreases wave speed (v) AND wavelength (λ).',
+        diffraction: 'Diffraction is strongest when the gap width (a) is roughly equal to the wavelength (a ≈ λ). Widening the gap produces straighter central waves with smaller edge curvature. Wavelength does NOT change through the gap!',
+        interference: 'Constructive antinodes occur where path difference = m·λ (whole wavelengths, in phase). Destructive nodes occur where path difference = (m + ½)·λ, cancelling to calm water.'
+      };
+
+      var PREDICT_PROMPTS = {
+        plane: {
+          q: 'If you double the vibrator frequency (f) while keeping water depth constant, what happens to wave speed (v) and wavelength (λ)?',
+          a: 'Wave speed v depends only on the medium (water depth), so v stays CONSTANT. Since v = f·λ, doubling f cuts the wavelength λ in HALF (crests pack closer together).'
+        },
+        reflection: {
+          q: 'The plane wave strikes the angled barrier. Predict the direction of the reflected wavefronts and compare θᵣ with θᵢ (measured from the normal).',
+          a: 'The reflected wave obeys the Law of Reflection: θᵣ = θᵢ, measured from the normal. Speed v, frequency f, and wavelength λ are all unchanged after reflection.'
+        },
+        refraction: {
+          q: 'As plane waves pass from DEEP into SHALLOW water over the glass block, predict what happens to speed v, frequency f, wavelength λ, and wave direction relative to the normal.',
+          a: 'Shallow water slows the wave (v₂ < v₁), so wavelength shortens (λ₂ < λ₁) and waves bend TOWARD the normal (θ₂ < θ₁). Frequency f remains CONSTANT because it is controlled by the dipper!'
+        },
+        diffraction: {
+          q: 'Predict how the shape and wavelength of waves passing through the gap change compared to the incoming straight waves. When is curving strongest?',
+          a: 'Waves spread into curved (semicircular) wavefronts strongest when gap width a ≈ λ. Notice wavelength λ and speed v stay IDENTICAL on both sides of the barrier!'
+        },
+        interference: {
+          q: 'Where do the two coherent circular waves reinforce each other (bright/tall oscillating crests) versus cancel out (calm nodal tracks)?',
+          a: 'With 0° phase offset, crests meet crests along the central line (Δx = 0) and wherever path difference |r₂ − r₁| = m·λ. Calm nodal lines sit along |r₂ − r₁| = (m + ½)·λ.'
+        }
+      };
+
+      var state = {
+        mode: 'plane',
+        source: 'plane',
+        camPreset: 'iso',
+        playing: true,
+        speedScale: 0.35,
+        time: 0.0,
+        f: 2.0,
+        v1: 3.2,
+        amp: 0.26,
+        reflAngleDeg: 45,
+        refrN: 1.65,
+        refrAngleDeg: 32,
+        gapWidth: 1.6,
+        showHuygens: true,
+        srcSep: 3.6,
+        phaseDeg: 0,
+        showNodal: true,
+        showCrests: true,
+        showRays: true,
+        showCaliper: true,
+        showCaustics: true,
+        showLabels: true,
+        showLamp: true,
+        predictMode: false,
+        predictRevealed: false,
+        panelOpen: window.innerWidth > 960
+      };
+
+      // Active camera & lerp target
+      var cam = {
+        yaw: CAM_PRESETS.iso.yaw,
+        pitch: CAM_PRESETS.iso.pitch,
+        dist: CAM_PRESETS.iso.dist,
+        tx: CAM_PRESETS.iso.tx,
+        ty: CAM_PRESETS.iso.ty,
+        tz: CAM_PRESETS.iso.tz
+      };
+      var camTarget = {
+        yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist,
+        tx: cam.tx, ty: cam.ty, tz: cam.tz,
+        lerping: false
+      };
+
+      // Precomputed static monochromatic field buffers (60 fps zero-lag!)
+      var fieldS = new Float32Array(VERT_COUNT);      // sin(spatialPhase) * ampEnvelope
+      var fieldC = new Float32Array(VERT_COUNT);      // cos(spatialPhase) * ampEnvelope
+      var fieldEnv = new Float32Array(VERT_COUNT);    // sqrt(S^2 + C^2)
+      var fieldZone = new Float32Array(VERT_COUNT);   // 0=deep, 1=shallow, 2=wall/shadow
+      var heightBuf = new Float32Array(VERT_COUNT);   // instantaneous h(x,z,t)
+      var gradXBuf = new Float32Array(VERT_COUNT);
+      var gradZBuf = new Float32Array(VERT_COUNT);
+      var gridX = new Float32Array(VERT_COUNT);
+      var gridZ = new Float32Array(VERT_COUNT);
+
+      for (var iz = 0; iz < GRID_NZ; iz++) {
+        var vz = -HALF_Z + 0.06 + (TANK_Z - 0.12) * (iz / (GRID_NZ - 1));
+        for (var ix = 0; ix < GRID_NX; ix++) {
+          var idx = iz * GRID_NX + ix;
+          gridX[idx] = -HALF_X + 0.06 + (TANK_X - 0.12) * (ix / (GRID_NX - 1));
+          gridZ[idx] = vz;
+        }
+      }
+
+      /* ==============================================================
+         2. MATH HELPERS & MATRIX LIBRARY (Zero External Deps)
+      ============================================================== */
+      function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+      function smoothstep(edge0, edge1, x) {
+        var t = clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
+        return t * t * (3.0 - 2.0 * t);
+      }
+
+      function mat4Perspective(fovRad, aspect, near, far) {
+        var f = 1.0 / Math.tan(fovRad * 0.5);
+        var nf = 1.0 / (near - far);
+        return new Float32Array([
+          f / aspect, 0, 0, 0,
+          0, f, 0, 0,
+          0, 0, (far + near) * nf, -1,
+          0, 0, 2 * far * near * nf, 0
+        ]);
+      }
+
+      function mat4LookAt(eye, target, up) {
+        var zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+        var zlen = Math.hypot(zx, zy, zz) || 1;
+        zx /= zlen; zy /= zlen; zz /= zlen;
+
+        var xx = up[1] * zz - up[2] * zy;
+        var xy = up[2] * zx - up[0] * zz;
+        var xz = up[0] * zy - up[1] * zx;
+        var xlen = Math.hypot(xx, xy, xz) || 1;
+        xx /= xlen; xy /= xlen; xz /= xlen;
+
+        var yx = zy * xz - zz * xy;
+        var yy = zz * xx - zx * xz;
+        var yz = zx * xy - zy * xx;
+
+        return new Float32Array([
+          xx, yx, zx, 0,
+          xy, yy, zy, 0,
+          xz, yz, zz, 0,
+          -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+          -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+          -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+          1
+        ]);
+      }
+
+      function mat4Multiply(a, b) {
+        var out = new Float32Array(16);
+        for (var col = 0; col < 4; col++) {
+          for (var row = 0; row < 4; row++) {
+            out[col * 4 + row] =
+              a[row]      * b[col * 4] +
+              a[4 + row]  * b[col * 4 + 1] +
+              a[8 + row]  * b[col * 4 + 2] +
+              a[12 + row] * b[col * 4 + 3];
+          }
+        }
+        return out;
+      }
+
+      function getEyePos() {
+        var cp = Math.cos(cam.pitch);
+        var sp = Math.sin(cam.pitch);
+        var sy = Math.sin(cam.yaw);
+        var cy = Math.cos(cam.yaw);
+        return [
+          cam.tx + cam.dist * cp * sy,
+          cam.ty + cam.dist * sp,
+          cam.tz + cam.dist * cp * cy
+        ];
+      }
+
+      var currentVP = new Float32Array(16);
+      var currentEye = [0, 10, 15];
+      var viewW = 800, viewH = 600;
+
+      function project3D(wx, wy, wz) {
+        var m = currentVP;
+        var cx = m[0] * wx + m[4] * wy + m[8]  * wz + m[12];
+        var cy = m[1] * wx + m[5] * wy + m[9]  * wz + m[13];
+        var cw = m[3] * wx + m[7] * wy + m[11] * wz + m[15];
+        if (cw <= 0.05) return null;
+        return {
+          x: (cx / cw * 0.5 + 0.5) * viewW,
+          y: (0.5 - cy / cw * 0.5) * viewH,
+          w: cw
+        };
+      }
+
+      /* ==============================================================
+         3. PHYSICS SOLVER — PRECOMPUTE SPATIAL COMPLEX FIELD (S, C)
+         h(x,z,t) = A * (S * cos(wt) - C * sin(wt))
+      ============================================================== */
+      function getRefractionAngles() {
+        var th1 = state.refrAngleDeg * Math.PI / 180;
+        var sin2 = Math.sin(th1) / state.refrN;
+        var th2 = Math.asin(clamp(sin2, -0.999, 0.999));
+        return { th1: th1, th2: th2 };
+      }
+
+      function recomputeField() {
+        var lam1 = state.v1 / state.f;
+        var k1 = 2.0 * Math.PI / lam1;
+        var mode = state.mode;
+        var src = (mode === 'interference') ? 'dual' : (mode === 'plane' ? state.source : 'plane');
+
+        var i, x, z, S, C, zone;
+
+        if (mode === 'plane' && src === 'plane') {
+          for (i = 0; i < VERT_COUNT; i++) {
+            x = gridX[i];
+            var beach = 1.0 - 0.16 * smoothstep(HALF_X - 0.9, HALF_X, x);
+            var rampIn = smoothstep(SOURCE_X - 0.15, SOURCE_X + 0.18, x);
+            var env = beach * (0.25 + 0.75 * rampIn);
+            var ph = k1 * (x - SOURCE_X);
+            fieldS[i] = env * Math.sin(ph);
+            fieldC[i] = env * Math.cos(ph);
+            fieldEnv[i] = env;
+            fieldZone[i] = 0.0;
+          }
+        } else if (mode === 'plane' && src === 'point') {
+          var px = -3.6, pz = 0.0;
+          for (i = 0; i < VERT_COUNT; i++) {
+            x = gridX[i]; z = gridZ[i];
+            var r = Math.hypot(x - px, z - pz);
+            var envP = clamp(1.38 / Math.sqrt(r + 0.65), 0.15, 1.35);
+            var phP = k1 * r;
+            fieldS[i] = envP * Math.sin(phP);
+            fieldC[i] = envP * Math.cos(phP);
+            fieldEnv[i] = envP;
+            fieldZone[i] = 0.0;
+          }
+        } else if (mode === 'interference' || (mode === 'plane' && src === 'dual')) {
+          var dHalf = state.srcSep * 0.5;
+          var dPhi = state.phaseDeg * Math.PI / 180.0;
+          var sx = INT_SRC_X;
+          for (i = 0; i < VERT_COUNT; i++) {
+            x = gridX[i]; z = gridZ[i];
+            var r1 = Math.hypot(x - sx, z + dHalf);
+            var r2 = Math.hypot(x - sx, z - dHalf);
+            var e1 = clamp(1.02 / Math.sqrt(r1 + 0.62), 0.10, 1.0);
+            var e2 = clamp(1.02 / Math.sqrt(r2 + 0.62), 0.10, 1.0);
+            var p1 = k1 * r1;
+            var p2 = k1 * r2 + dPhi;
+            S = e1 * Math.sin(p1) + e2 * Math.sin(p2);
+            C = e1 * Math.cos(p1) + e2 * Math.cos(p2);
+            // Soft limiter keeps nearby dipper peaks clean
+            var mag = Math.hypot(S, C);
+            if (mag > 1.35) {
+              var scale = 1.35 / mag;
+              S *= scale; C *= scale; mag = 1.35;
+            }
+            fieldS[i] = S;
+            fieldC[i] = C;
+            fieldEnv[i] = mag;
+            fieldZone[i] = 0.0;
+          }
+        } else if (mode === 'reflection') {
+          var thi = state.reflAngleDeg * Math.PI / 180.0;
+          var nx = -Math.cos(thi), nz = Math.sin(thi);
+          var tx =  Math.sin(thi), tz = Math.cos(thi);
+          var drx = -Math.cos(2.0 * thi), drz = Math.sin(2.0 * thi);
+          var halfLen = 2.95;
+
+          for (i = 0; i < VERT_COUNT; i++) {
+            x = gridX[i]; z = gridZ[i];
+            var rx = x - REFL_PIVOT_X;
+            var rz = z;
+            var s = rx * nx + rz * nz;  // >0 on incident side
+            var u = rx * tx + rz * tz;  // coordinate along barrier tangent
+
+            // Finite barrier shadow mask behind the plate
+            var behind = (s < 0.0 && Math.abs(u) < halfLen);
+            var frontMask = smoothstep(-0.08, 0.12, s);
+            var outsideSide = smoothstep(halfLen - 0.18, halfLen + 0.35, Math.abs(u));
+            var incEnv = Math.max(frontMask, outsideSide * 0.92);
+            if (behind) incEnv = 0.06;
+
+            // Phase relative to pivot ensures crest continuity right at the mirror
+            var phiInc = k1 * (rx); // di = (1,0)
+            S = incEnv * Math.sin(phiInc);
+            C = incEnv * Math.cos(phiInc);
+
+            // Specular reflected beam region traced back along -dr to barrier segment
+            var hitU = 999.0;
+            if (s > -0.04) {
+              var dotRN = drx * nx + drz * nz; // = cos(thi) > 0
+              if (Math.abs(dotRN) > 1e-4) {
+                var distBack = s / dotRN;
+                var hx = rx - distBack * drx;
+                var hz = rz - distBack * drz;
+                hitU = Math.abs(hx * tx + hz * tz);
+              }
+            }
+            var reflMask = smoothstep(-0.05, 0.10, s) * (1.0 - smoothstep(halfLen - 0.25, halfLen + 0.30, hitU));
+            if (reflMask > 0.001) {
+              var phiRefl = k1 * (rx * drx + rz * drz);
+              // Slight attenuation keeps reflected diamond interference super legible
+              var refA = 0.86 * reflMask;
+              S += refA * Math.sin(phiRefl);
+              C += refA * Math.cos(phiRefl);
+            }
+            var mR = Math.hypot(S, C);
+            if (mR > 1.48) {
+              var scR = 1.48 / mR;
+              S *= scR; C *= scR; mR = 1.48;
+            }
+            fieldS[i] = S;
+            fieldC[i] = C;
+            fieldEnv[i] = mR;
+            fieldZone[i] = (s < 0.0 && Math.abs(u) < halfLen) ? 2.0 : 0.0;
+          }
+        } else if (mode === 'refraction') {
+          var ang = getRefractionAngles();
+          var th1 = ang.th1, th2 = ang.th2;
+          var rnx = -Math.cos(th1), rnz = Math.sin(th1);
+          var rtx =  Math.sin(th1), rtz = Math.cos(th1);
+          var k2 = k1 * state.refrN;
+          var k2x = k2 * (Math.cos(th2) * (-rnx) + Math.sin(th2) * rtx);
+          var k2z = k2 * (Math.cos(th2) * (-rnz) + Math.sin(th2) * rtz);
+
+          for (i = 0; i < VERT_COUNT; i++) {
+            x = gridX[i]; z = gridZ[i];
+            var dx = x - REFR_PIVOT_X;
+            var dz = z;
+            var sd = dx * rnx + dz * rnz; // >0 deep, <0 shallow
+            var blendShallow = 1.0 - smoothstep(-0.08, 0.08, sd);
+
+            var ph1 = k1 * dx;
+            var ph2 = k2x * dx + k2z * dz;
+
+            var s1 = Math.sin(ph1), c1 = Math.cos(ph1);
+            var s2 = 0.94 * Math.sin(ph2), c2 = 0.94 * Math.cos(ph2);
+
+            S = s1 * (1.0 - blendShallow) + s2 * blendShallow;
+            C = c1 * (1.0 - blendShallow) + c2 * blendShallow;
+            fieldS[i] = S;
+            fieldC[i] = C;
+            fieldEnv[i] = Math.hypot(S, C);
+            fieldZone[i] = blendShallow;
+          }
+        } else if (mode === 'diffraction') {
+          var a = state.gapWidth;
+          var aHalf = a * 0.5;
+          var N = 45;
+          var zs = new Float32Array(N);
+          for (var j = 0; j < N; j++) {
+            zs[j] = (N > 1) ? (-aHalf + a * j / (N - 1)) : 0.0;
+          }
+          // Compute exact centerline peak normalizer so amplitude is balanced for all a/lambda
+          var peak = 0.0;
+          for (var tIdx = 0; tIdx < 16; tIdx++) {
+            var testDx = 0.45 + 5.2 * (tIdx / 15);
+            var reT = 0.0, imT = 0.0;
+            for (var jj = 0; jj < N; jj++) {
+              var rt = Math.hypot(testDx, zs[jj]);
+              var wt = 0.5 * (testDx / rt + 1.0) / Math.sqrt(rt + 0.55);
+              reT += wt * Math.cos(k1 * rt);
+              imT += wt * Math.sin(k1 * rt);
+            }
+            var mt = Math.hypot(reT, imT);
+            if (mt > peak) peak = mt;
+          }
+          var norm = 1.02 / (peak || 1.0);
+          var phiB = k1 * (WALL_DIFF_X - SOURCE_X);
+
+          for (i = 0; i < VERT_COUNT; i++) {
+            x = gridX[i]; z = gridZ[i];
+            if (x < WALL_DIFF_X) {
+              var pInc = k1 * (x - SOURCE_X);
+              S = Math.sin(pInc);
+              C = Math.cos(pInc);
+              // Gentle reflected standing ripple off solid barrier wings
+              var distW = WALL_DIFF_X - x;
+              var wingMask = smoothstep(aHalf - 0.15, aHalf + 0.45, Math.abs(z)) * (1.0 - smoothstep(1.2, 4.0, distW));
+              if (wingMask > 0.001) {
+                var pRef = phiB + k1 * distW;
+                S += 0.36 * wingMask * Math.sin(pRef);
+                C += 0.36 * wingMask * Math.cos(pRef);
+              }
+              var magPre = Math.hypot(S, C);
+              if (magPre > 1.38) {
+                var scPre = 1.38 / magPre;
+                S *= scPre; C *= scPre; magPre = 1.38;
+              }
+              fieldS[i] = S;
+              fieldC[i] = C;
+              fieldEnv[i] = magPre;
+              fieldZone[i] = 0.0;
+            } else {
+              var dxD = x - WALL_DIFF_X;
+              var sumS = 0.0, sumC = 0.0;
+              for (var q = 0; q < N; q++) {
+                var dzD = z - zs[q];
+                var rr = Math.hypot(dxD, dzD);
+                var w = 0.5 * (dxD / (rr + 1e-4) + 1.0) / Math.sqrt(rr + 0.55);
+                var phD = phiB + k1 * rr;
+                sumS += w * Math.sin(phD);
+                sumC += w * Math.cos(phD);
+              }
+              S = sumS * norm;
+              C = sumC * norm;
+              var magD = Math.hypot(S, C);
+              // Boost slight visibility in wide-spread far field of narrow slits
+              if (a < 1.2) {
+                var boost = 1.0 + 0.25 * (1.2 - a);
+                S *= boost; C *= boost; magD *= boost;
+              }
+              fieldS[i] = S;
+              fieldC[i] = C;
+              fieldEnv[i] = magD;
+              fieldZone[i] = 0.0;
+            }
+          }
+        }
+      }
+
+      function evaluateHeights() {
+        var omega = 2.0 * Math.PI * state.f;
+        var wt = omega * state.time;
+        var cosWT = Math.cos(wt);
+        var sinWT = Math.sin(wt);
+        var A = state.amp;
+
+        for (var i = 0; i < VERT_COUNT; i++) {
+          heightBuf[i] = A * (fieldS[i] * cosWT - fieldC[i] * sinWT);
+        }
+
+        // Smooth finite-difference gradients for crisp WebGL normals & caustics
+        var invDx = 0.5 * (GRID_NX - 1) / (TANK_X - 0.12);
+        var invDz = 0.5 * (GRID_NZ - 1) / (TANK_Z - 0.12);
+        for (var iz = 0; iz < GRID_NZ; iz++) {
+          var z0 = Math.max(0, iz - 1);
+          var z1 = Math.min(GRID_NZ - 1, iz + 1);
+          var scaleZ = (iz === 0 || iz === GRID_NZ - 1) ? invDz * 2.0 : invDz;
+          for (var ix = 0; ix < GRID_NX; ix++) {
+            var x0 = Math.max(0, ix - 1);
+            var x1 = Math.min(GRID_NX - 1, ix + 1);
+            var scaleX = (ix === 0 || ix === GRID_NX - 1) ? invDx * 2.0 : invDx;
+            var idx = iz * GRID_NX + ix;
+            gradXBuf[idx] = (heightBuf[iz * GRID_NX + x1] - heightBuf[iz * GRID_NX + x0]) * scaleX;
+            gradZBuf[idx] = (heightBuf[z1 * GRID_NX + ix] - heightBuf[z0 * GRID_NX + ix]) * scaleZ;
+          }
+        }
+      }
+
+      /* ==============================================================
+         4. GEOMETRY BUILDER HELPERS (Pure WebGL)
+      ============================================================== */
+      function GeoBuilder() {
+        this.pos = [];
+        this.norm = [];
+        this.col = [];
+      }
+
+      GeoBuilder.prototype.pushTri = function (ax, ay, az, bx, by, bz, cx, cy, cz, nx, ny, nz, r, g, b) {
+        this.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+        this.norm.push(nx, ny, nz, nx, ny, nz, nx, ny, nz);
+        this.col.push(r, g, b, r, g, b, r, g, b);
+      };
+
+      GeoBuilder.prototype.pushQuad = function (ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, ny, nz, r, g, b) {
+        this.pushTri(ax, ay, az, bx, by, bz, cx, cy, cz, nx, ny, nz, r, g, b);
+        this.pushTri(ax, ay, az, cx, cy, cz, dx, dy, dz, nx, ny, nz, r, g, b);
+      };
+
+      GeoBuilder.prototype.addBox = function (cx, cy, cz, sx, sy, sz, rgb, yawRad) {
+        var hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+        var ca = Math.cos(yawRad || 0), sa = Math.sin(yawRad || 0);
+        function tf(lx, ly, lz) {
+          return [cx + lx * ca - lz * sa, cy + ly, cz + lx * sa + lz * ca];
+        }
+        function tfn(lx, ly, lz) {
+          return [lx * ca - lz * sa, ly, lx * sa + lz * ca];
+        }
+        var r = rgb[0], g = rgb[1], b = rgb[2];
+        var faces = [
+          { n: [ 0,  1,  0], v: [[-hx, hy,-hz],[-hx, hy, hz],[ hx, hy, hz],[ hx, hy,-hz]] },
+          { n: [ 0, -1,  0], v: [[-hx,-hy, hz],[-hx,-hy,-hz],[ hx,-hy,-hz],[ hx,-hy, hz]] },
+          { n: [ 1,  0,  0], v: [[ hx,-hy,-hz],[ hx, hy,-hz],[ hx, hy, hz],[ hx,-hy, hz]] },
+          { n: [-1,  0,  0], v: [[-hx,-hy, hz],[-hx, hy, hz],[-hx, hy,-hz],[-hx,-hy,-hz]] },
+          { n: [ 0,  0,  1], v: [[-hx,-hy, hz],[ hx,-hy, hz],[ hx, hy, hz],[-hx, hy, hz]] },
+          { n: [ 0,  0, -1], v: [[ hx,-hy,-hz],[-hx,-hy,-hz],[-hx, hy,-hz],[ hx, hy,-hz]] }
+        ];
+        for (var i = 0; i < faces.length; i++) {
+          var fc = faces[i];
+          var p0 = tf(fc.v[0][0], fc.v[0][1], fc.v[0][2]);
+          var p1 = tf(fc.v[1][0], fc.v[1][1], fc.v[1][2]);
+          var p2 = tf(fc.v[2][0], fc.v[2][1], fc.v[2][2]);
+          var p3 = tf(fc.v[3][0], fc.v[3][1], fc.v[3][2]);
+          var nn = tfn(fc.n[0], fc.n[1], fc.n[2]);
+          this.pushQuad(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], p2[0], p2[1], p2[2], p3[0], p3[1], p3[2], nn[0], nn[1], nn[2], r, g, b);
+        }
+      };
+
+      GeoBuilder.prototype.addCylinder = function (x0, y0, z0, x1, y1, z1, rad, segs, rgb) {
+        var dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
+        var len = Math.hypot(dx, dy, dz) || 1;
+        var ax = dx / len, ay = dy / len, az = dz / len;
+        var ux = 0, uy = 1, uz = 0;
+        if (Math.abs(ay) > 0.92) { ux = 1; uy = 0; uz = 0; }
+        var bx = ay * uz - az * uy, by = az * ux - ax * uz, bz = ax * uy - ay * ux;
+        var bl = Math.hypot(bx, by, bz) || 1;
+        bx /= bl; by /= bl; bz /= bl;
+        var cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
+        var r = rgb[0], g = rgb[1], b = rgb[2];
+        for (var i = 0; i < segs; i++) {
+          var t0 = i / segs * Math.PI * 2;
+          var t1 = (i + 1) / segs * Math.PI * 2;
+          var ct0 = Math.cos(t0), st0 = Math.sin(t0);
+          var ct1 = Math.cos(t1), st1 = Math.sin(t1);
+          var n0x = bx * ct0 + cx * st0, n0y = by * ct0 + cy * st0, n0z = bz * ct0 + cz * st0;
+          var n1x = bx * ct1 + cx * st1, n1y = by * ct1 + cy * st1, n1z = bz * ct1 + cz * st1;
+          var v00x = x0 + rad * n0x, v00y = y0 + rad * n0y, v00z = z0 + rad * n0z;
+          var v01x = x0 + rad * n1x, v01y = y0 + rad * n1y, v01z = z0 + rad * n1z;
+          var v10x = x1 + rad * n0x, v10y = y1 + rad * n0y, v10z = z1 + rad * n0z;
+          var v11x = x1 + rad * n1x, v11y = y1 + rad * n1y, v11z = z1 + rad * n1z;
+          var nmx = (n0x + n1x) * 0.5, nmy = (n0y + n1y) * 0.5, nmz = (n0z + n1z) * 0.5;
+          var nl = Math.hypot(nmx, nmy, nmz) || 1;
+          this.pushQuad(v00x, v00y, v00z, v10x, v10y, v10z, v11x, v11y, v11z, v01x, v01y, v01z, nmx / nl, nmy / nl, nmz / nl, r, g, b);
+          // Caps
+          this.pushTri(x1, y1, z1, v10x, v10y, v10z, v11x, v11y, v11z, ax, ay, az, r, g, b);
+          this.pushTri(x0, y0, z0, v01x, v01y, v01z, v00x, v00y, v00z, -ax, -ay, -az, r, g, b);
+        }
+      };
+
+      GeoBuilder.prototype.addSphere = function (ox, oy, oz, rad, lat, lon, rgb) {
+        var r = rgb[0], g = rgb[1], b = rgb[2];
+        for (var i = 0; i < lat; i++) {
+          var p0 = -Math.PI * 0.5 + Math.PI * (i / lat);
+          var p1 = -Math.PI * 0.5 + Math.PI * ((i + 1) / lat);
+          var cp0 = Math.cos(p0), sp0 = Math.sin(p0);
+          var cp1 = Math.cos(p1), sp1 = Math.sin(p1);
+          for (var j = 0; j < lon; j++) {
+            var t0 = Math.PI * 2 * (j / lon);
+            var t1 = Math.PI * 2 * ((j + 1) / lon);
+            var n00 = [cp0 * Math.cos(t0), sp0, cp0 * Math.sin(t0)];
+            var n10 = [cp1 * Math.cos(t0), sp1, cp1 * Math.sin(t0)];
+            var n11 = [cp1 * Math.cos(t1), sp1, cp1 * Math.sin(t1)];
+            var n01 = [cp0 * Math.cos(t1), sp0, cp0 * Math.sin(t1)];
+            var nm = [
+              (n00[0] + n10[0] + n11[0] + n01[0]) * 0.25,
+              (n00[1] + n10[1] + n11[1] + n01[1]) * 0.25,
+              (n00[2] + n10[2] + n11[2] + n01[2]) * 0.25
+            ];
+            var nl = Math.hypot(nm[0], nm[1], nm[2]) || 1;
+            this.pushQuad(
+              ox + rad * n00[0], oy + rad * n00[1], oz + rad * n00[2],
+              ox + rad * n10[0], oy + rad * n10[1], oz + rad * n10[2],
+              ox + rad * n11[0], oy + rad * n11[1], oz + rad * n11[2],
+              ox + rad * n01[0], oy + rad * n01[1], oz + rad * n01[2],
+              nm[0] / nl, nm[1] / nl, nm[2] / nl, r, g, b
+            );
+          }
+        }
+      };
+
+      // Polygon extruded vertically (used for exact angled Perspex shallow glass block!)
+      GeoBuilder.prototype.addPolyPrism = function (pts2D, yBot, yTop, rgb) {
+        if (pts2D.length < 3) return;
+        var r = rgb[0], g = rgb[1], b = rgb[2];
+        var n = pts2D.length;
+        // Fan top & bottom (assuming convex CCW or signed area test)
+        var area = 0;
+        for (var k = 0; k < n; k++) {
+          var a = pts2D[k], bPt = pts2D[(k + 1) % n];
+          area += a[0] * bPt[1] - bPt[0] * a[1];
+        }
+        var pts = (area < 0) ? pts2D.slice().reverse() : pts2D;
+        for (var i = 1; i < n - 1; i++) {
+          this.pushTri(pts[0][0], yTop, pts[0][1], pts[i + 1][0], yTop, pts[i + 1][1], pts[i][0], yTop, pts[i][1], 0, 1, 0, r, g, b);
+          this.pushTri(pts[0][0], yBot, pts[0][1], pts[i][0], yBot, pts[i][1], pts[i + 1][0], yBot, pts[i + 1][1], 0, -1, 0, r, g, b);
+        }
+        for (var e = 0; e < n; e++) {
+          var p0 = pts[e], p1 = pts[(e + 1) % n];
+          var edx = p1[0] - p0[0], edz = p1[1] - p0[1];
+          var elen = Math.hypot(edx, edz) || 1;
+          // Outward normal for CCW in (x, z)
+          var nx = edz / elen, nz = -edx / elen;
+          this.pushQuad(p0[0], yBot, p0[1], p0[0], yTop, p0[1], p1[0], yTop, p1[1], p1[0], yBot, p1[1], nx, 0, nz, r, g, b);
+        }
+      };
+
+      // Sutherland-Hodgman clip tank rect by half-plane dx*nx + dz*nz <= 0 (shallow side)
+      function getShallowPolygon() {
+        var ang = getRefractionAngles();
+        var nx = -Math.cos(ang.th1), nz = Math.sin(ang.th1);
+        var rect = [
+          [-HALF_X + 0.08, -HALF_Z + 0.08],
+          [ HALF_X - 0.08, -HALF_Z + 0.08],
+          [ HALF_X - 0.08,  HALF_Z - 0.08],
+          [-HALF_X + 0.08,  HALF_Z - 0.08]
+        ];
+        function signed(p) { return (p[0] - REFR_PIVOT_X) * nx + p[1] * nz; }
+        var out = [];
+        for (var i = 0; i < rect.length; i++) {
+          var cur = rect[i], nxt = rect[(i + 1) % rect.length];
+          var dc = signed(cur), dn = signed(nxt);
+          var ic = dc <= 0, inn = dn <= 0;
+          if (ic && inn) {
+            out.push(nxt);
+          } else if (ic && !inn) {
+            var t1 = dc / (dc - dn);
+            out.push([cur[0] + t1 * (nxt[0] - cur[0]), cur[1] + t1 * (nxt[1] - cur[1])]);
+          } else if (!ic && inn) {
+            var t2 = dc / (dc - dn);
+            out.push([cur[0] + t2 * (nxt[0] - cur[0]), cur[1] + t2 * (nxt[1] - cur[1])]);
+            out.push(nxt);
+          }
+        }
+        return out;
+      }
+
+      /* ==============================================================
+         5. WEBGL INITIALIZATION & SHADERS
+      ============================================================== */
+      var glCanvas = document.getElementById('glCanvas');
+      var hudCanvas = document.getElementById('hudCanvas');
+      var hudCtx = hudCanvas.getContext('2d');
+      var gl = null;
+      var useFallback = false;
+
+      try {
+        gl = glCanvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false }) ||
+             glCanvas.getContext('experimental-webgl', { antialias: true, alpha: true });
+      } catch (e) {
+        gl = null;
+      }
+      if (!gl) {
+        useFallback = true;
+        document.getElementById('fallbackBanner').classList.add('visible');
+      }
+
+      function compileShader(type, src) {
+        var sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          throw new Error('Shader compile error: ' + gl.getShaderInfoLog(sh));
+        }
+        return sh;
+      }
+
+      function makeProgram(vsSrc, fsSrc) {
+        var p = gl.createProgram();
+        gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+          throw new Error('Program link error: ' + gl.getProgramInfoLog(p));
+        }
+        return p;
+      }
+
+      var solidProg, waterProg, causticProg;
+      var waterIndexBuf, waterIndexCount = 0;
+      var waterPosBuf, waterNormBuf, waterInfoBuf;
+      var causticPosBuf, causticValBuf;
+      var staticFrameBufs, lampBufs, wallBufs;
+
+      var waterInterleavedPos = new Float32Array(VERT_COUNT * 3);
+      var waterInterleavedNorm = new Float32Array(VERT_COUNT * 3);
+      var waterInfoArr = new Float32Array(VERT_COUNT * 3); // (zone, env, heightNorm)
+      var causticValArr = new Float32Array(VERT_COUNT);
+
+      function uploadGeo(builder) {
+        var pBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, pBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(builder.pos), gl.STATIC_DRAW);
+
+        var nBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, nBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(builder.norm), gl.STATIC_DRAW);
+
+        var cBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, cBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(builder.col), gl.STATIC_DRAW);
+
+        return { pBuf: pBuf, nBuf: nBuf, cBuf: cBuf, count: builder.pos.length / 3 };
+      }
+
+      function drawGeo(bufs, alpha) {
+        gl.useProgram(solidProg);
+        gl.uniformMatrix4fv(solidProg.uVP, false, currentVP);
+        gl.uniform3fv(solidProg.uEye, currentEye);
+        gl.uniform1f(solidProg.uAlpha, alpha);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.pBuf);
+        gl.enableVertexAttribArray(solidProg.aPos);
+        gl.vertexAttribPointer(solidProg.aPos, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.nBuf);
+        gl.enableVertexAttribArray(solidProg.aNorm);
+        gl.vertexAttribPointer(solidProg.aNorm, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.cBuf);
+        gl.enableVertexAttribArray(solidProg.aCol);
+        gl.vertexAttribPointer(solidProg.aCol, 3, gl.FLOAT, false, 0, 0);
+
+        gl.drawArrays(gl.TRIANGLES, 0, bufs.count);
+      }
+
+      function buildStaticRig() {
+        var alu = [0.68, 0.75, 0.82];
+        var darkAlu = [0.16, 0.22, 0.29];
+        var brass = [0.83, 0.69, 0.22];
+        var rubber = [0.09, 0.11, 0.14];
+        var frame = new GeoBuilder();
+
+        // Dark anodized perimeter frame supporting the acrylic tank
+        var fY = FLOOR_Y - 0.10;
+        frame.addBox(0, fY, -HALF_Z - 0.14, TANK_X + 0.56, 0.26, 0.28, darkAlu, 0);
+        frame.addBox(0, fY,  HALF_Z + 0.14, TANK_X + 0.56, 0.26, 0.28, darkAlu, 0);
+        frame.addBox(-HALF_X - 0.14, fY, 0, 0.28, 0.26, TANK_Z + 0.04, darkAlu, 0);
+        frame.addBox( HALF_X + 0.14, fY, 0, 0.28, 0.26, TANK_Z + 0.04, darkAlu, 0);
+
+        // Brushed gold corner brackets on the tank base
+        var cxSign = [-1, 1];
+        for (var i = 0; i < 2; i++) {
+          for (var j = 0; j < 2; j++) {
+            var px = cxSign[i] * (HALF_X + 0.18);
+            var pz = cxSign[j] * (HALF_Z + 0.18);
+            // Corner metallic vertical rails
+            frame.addCylinder(px, FLOOR_Y - 0.18, pz, px, 0.58, pz, 0.08, 10, alu);
+            // Corner brass cap
+            frame.addBox(px, 0.61, pz, 0.20, 0.07, 0.20, brass, 0);
+            // Support leg down past viewing screen
+            frame.addCylinder(px, FLOOR_Y - 0.20, pz, px * 1.04, SCREEN_Y - 0.18, pz * 1.05, 0.10, 10, alu);
+            frame.addCylinder(px * 1.04, SCREEN_Y - 0.24, pz * 1.05, px * 1.04, SCREEN_Y - 0.12, pz * 1.05, 0.16, 10, rubber);
+          }
+        }
+        // Subtle table slab under screen
+        frame.addBox(0, SCREEN_Y - 0.14, 0, TANK_X + 1.2, 0.10, TANK_Z + 1.2, [0.10, 0.17, 0.25], 0);
+        // Subtle ruler edge ticks on near frame
+        for (var cm = -5; cm <= 5; cm++) {
+          var tickH = (cm % 2 === 0) ? 0.10 : 0.05;
+          frame.addBox(cm, fY + 0.14, HALF_Z + 0.22, 0.03, tickH, 0.06, brass, 0);
+        }
+        staticFrameBufs = uploadGeo(frame);
+
+        // Overhead halogen lamp gantry (toggled automatically in top-down view)
+        var lamp = new GeoBuilder();
+        lamp.addCylinder(-0.5, FLOOR_Y - 0.18, -HALF_Z - 0.28, -0.5, 4.95, -HALF_Z - 0.28, 0.09, 10, darkAlu);
+        lamp.addCylinder(-0.5, 4.95, -HALF_Z - 0.28, -0.5, 5.10, 0.0, 0.08, 10, alu);
+        lamp.addCylinder(-0.5, 5.10, 0.0, -0.5, 4.78, 0.0, 0.07, 10, alu);
+        lamp.addCylinder(-0.5, 4.78, 0.0, -0.5, 4.52, 0.0, 0.36, 14, darkAlu);
+        // Glowing warm halogen bulb disc underneath hood
+        lamp.addCylinder(-0.5, 4.53, 0.0, -0.5, 4.46, 0.0, 0.26, 14, [1.0, 0.94, 0.72]);
+        lampBufs = uploadGeo(lamp);
+
+        // Transparent acrylic tank walls (drawn after water)
+        var walls = new GeoBuilder();
+        var wCol = [0.76, 0.91, 0.99];
+        var wH = 1.78, wCy = -0.34, t = 0.09;
+        walls.addBox(0, wCy, -HALF_Z - 0.02, TANK_X + 0.14, wH, t, wCol, 0);
+        walls.addBox(0, wCy,  HALF_Z + 0.02, TANK_X + 0.14, wH, t, wCol, 0);
+        walls.addBox(-HALF_X - 0.02, wCy, 0, t, wH, TANK_Z + 0.14, wCol, 0);
+        walls.addBox( HALF_X + 0.02, wCy, 0, t, wH, TANK_Z + 0.14, wCol, 0);
+        wallBufs = uploadGeo(walls);
+      }
+
+      function initWebGL() {
+        if (useFallback) return;
+        try {
+          var solidVS = [
+            'attribute vec3 aPos;',
+            'attribute vec3 aNorm;',
+            'attribute vec3 aCol;',
+            'uniform mat4 uVP;',
+            'varying vec3 vNorm;',
+            'varying vec3 vCol;',
+            'varying vec3 vWorld;',
+            'void main() {',
+            '  vWorld = aPos;',
+            '  vNorm = aNorm;',
+            '  vCol = aCol;',
+            '  gl_Position = uVP * vec4(aPos, 1.0);',
+            '}'
+          ].join('\n');
+
+          var solidFS = [
+            'precision mediump float;',
+            'varying vec3 vNorm;',
+            'varying vec3 vCol;',
+            'varying vec3 vWorld;',
+            'uniform vec3 uEye;',
+            'uniform float uAlpha;',
+            'void main() {',
+            '  vec3 N = normalize(vNorm);',
+            '  vec3 L = normalize(vec3(-0.5, 5.2, 2.5) - vWorld);',
+            '  vec3 L2 = normalize(vec3(6.0, 4.0, -5.0));',
+            '  vec3 V = normalize(uEye - vWorld);',
+            '  vec3 H = normalize(L + V);',
+            '  float diff = max(dot(N, L), 0.0);',
+            '  float fill = max(dot(N, L2), 0.0) * 0.28;',
+            '  float spec = pow(max(dot(N, H), 0.0), 42.0) * 0.42;',
+            '  float amb = 0.34;',
+            '  vec3 col = vCol * (amb + diff * 0.68 + fill) + vec3(1.0, 0.96, 0.88) * spec;',
+            '  gl_FragColor = vec4(col, uAlpha);',
+            '}'
+          ].join('\n');
+
+          solidProg = makeProgram(solidVS, solidFS);
+          solidProg.aPos  = gl.getAttribLocation(solidProg, 'aPos');
+          solidProg.aNorm = gl.getAttribLocation(solidProg, 'aNorm');
+          solidProg.aCol  = gl.getAttribLocation(solidProg, 'aCol');
+          solidProg.uVP   = gl.getUniformLocation(solidProg, 'uVP');
+          solidProg.uEye  = gl.getUniformLocation(solidProg, 'uEye');
+          solidProg.uAlpha = gl.getUniformLocation(solidProg, 'uAlpha');
+
+          var waterVS = [
+            'attribute vec3 aPos;',
+            'attribute vec3 aNorm;',
+            'attribute vec3 aInfo;',
+            'uniform mat4 uVP;',
+            'varying vec3 vWorld;',
+            'varying vec3 vNorm;',
+            'varying vec3 vInfo;',
+            'void main() {',
+            '  vWorld = aPos;',
+            '  vNorm = aNorm;',
+            '  vInfo = aInfo;',
+            '  gl_Position = uVP * vec4(aPos, 1.0);',
+            '}'
+          ].join('\n');
+
+          var waterFS = [
+            'precision mediump float;',
+            'varying vec3 vWorld;',
+            'varying vec3 vNorm;',
+            'varying vec3 vInfo;',
+            'uniform vec3 uEye;',
+            'uniform float uShowCrests;',
+            'void main() {',
+            '  vec3 N = normalize(vNorm);',
+            '  vec3 L = normalize(vec3(-0.6, 5.5, 1.6) - vWorld);',
+            '  vec3 L2 = normalize(vec3(5.0, 4.0, -4.0));',
+            '  vec3 V = normalize(uEye - vWorld);',
+            '  vec3 H = normalize(L + V);',
+            '  float diff = max(dot(N, L), 0.0);',
+            '  float fill = max(dot(N, L2), 0.0);',
+            '  float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);',
+            '  float spec = pow(max(dot(N, H), 0.0), 58.0);',
+            '  float hNorm = clamp(vInfo.z * 0.5 + 0.5, 0.0, 1.0);',
+            '  float shallow = clamp(vInfo.x, 0.0, 1.0);',
+            '  float isShadow = step(1.5, vInfo.x);',
+            '  vec3 deepTrough  = vec3(0.03, 0.20, 0.36);',
+            '  vec3 deepCrest   = vec3(0.18, 0.65, 0.90);',
+            '  vec3 shalTrough  = vec3(0.07, 0.42, 0.54);',
+            '  vec3 shalCrest   = vec3(0.45, 0.90, 0.95);',
+            '  vec3 baseDeep = mix(deepTrough, deepCrest, hNorm);',
+            '  vec3 baseShal = mix(shalTrough, shalCrest, hNorm);',
+            '  vec3 baseCol = mix(baseDeep, baseShal, shallow);',
+            '  if (isShadow > 0.5) baseCol = mix(baseCol, vec3(0.06, 0.16, 0.25), 0.55);',
+            '  vec3 col = baseCol * (0.45 + 0.58 * diff + 0.18 * fill);',
+            '  col = mix(col, vec3(0.75, 0.92, 1.0), fres * 0.34);',
+            '  col += vec3(1.0, 0.97, 0.88) * spec * 0.85;',
+            '  if (uShowCrests > 0.5) {',
+            '    float crestBand = smoothstep(0.68, 0.90, vInfo.z) * smoothstep(0.18, 0.42, vInfo.y);',
+            '    col = mix(col, vec3(0.95, 0.89, 0.62), crestBand * 0.58);',
+            '  }',
+            '  gl_FragColor = vec4(col, 0.78);',
+            '}'
+          ].join('\n');
+
+          waterProg = makeProgram(waterVS, waterFS);
+          waterProg.aPos  = gl.getAttribLocation(waterProg, 'aPos');
+          waterProg.aNorm = gl.getAttribLocation(waterProg, 'aNorm');
+          waterProg.aInfo = gl.getAttribLocation(waterProg, 'aInfo');
+          waterProg.uVP   = gl.getUniformLocation(waterProg, 'uVP');
+          waterProg.uEye  = gl.getUniformLocation(waterProg, 'uEye');
+          waterProg.uShowCrests = gl.getUniformLocation(waterProg, 'uShowCrests');
+
+          var causticVS = [
+            'attribute vec3 aPos;',
+            'attribute float aVal;',
+            'uniform mat4 uVP;',
+            'varying float vVal;',
+            'void main() {',
+            '  vVal = aVal;',
+            '  gl_Position = uVP * vec4(aPos, 1.0);',
+            '}'
+          ].join('\n');
+
+          var causticFS = [
+            'precision mediump float;',
+            'varying float vVal;',
+            'void main() {',
+            '  float b = clamp(0.62 + 0.36 * vVal, 0.18, 1.0);',
+            '  vec3 col = mix(vec3(0.32, 0.44, 0.56), vec3(0.97, 0.98, 0.95), b);',
+            '  gl_FragColor = vec4(col, 1.0);',
+            '}'
+          ].join('\n');
+
+          causticProg = makeProgram(causticVS, causticFS);
+          causticProg.aPos = gl.getAttribLocation(causticProg, 'aPos');
+          causticProg.aVal = gl.getAttribLocation(causticProg, 'aVal');
+          causticProg.uVP  = gl.getUniformLocation(causticProg, 'uVP');
+
+          // Build shared water / caustic triangle index list
+          var indices = [];
+          for (var iz = 0; iz < GRID_NZ - 1; iz++) {
+            for (var ix = 0; ix < GRID_NX - 1; ix++) {
+              var a = iz * GRID_NX + ix;
+              var b = a + 1;
+              var c = (iz + 1) * GRID_NX + ix;
+              var d = c + 1;
+              indices.push(a, c, b, b, c, d);
+            }
+          }
+          waterIndexCount = indices.length;
+          waterIndexBuf = gl.createBuffer();
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, waterIndexBuf);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+          waterPosBuf  = gl.createBuffer();
+          waterNormBuf = gl.createBuffer();
+          waterInfoBuf = gl.createBuffer();
+
+          var causticPosArr = new Float32Array(VERT_COUNT * 3);
+          for (var i = 0; i < VERT_COUNT; i++) {
+            causticPosArr[i * 3]     = gridX[i];
+            causticPosArr[i * 3 + 1] = SCREEN_Y - 0.04;
+            causticPosArr[i * 3 + 2] = gridZ[i];
+          }
+          causticPosBuf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, causticPosBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, causticPosArr, gl.STATIC_DRAW);
+          causticValBuf = gl.createBuffer();
+
+          buildStaticRig();
+        } catch (err) {
+          useFallback = true;
+          document.getElementById('fallbackBanner').classList.add('visible');
+        }
+      }
+
+      /* Build dynamic apparatus (dipper bar / styluses / barriers / glass shelf) each frame */
+      function buildDynamicApparatus() {
+        var brass = [0.85, 0.70, 0.24];
+        var darkPlate = [0.18, 0.25, 0.33];
+        var alu = [0.72, 0.78, 0.85];
+        var shelfCol = [0.22, 0.76, 0.86];
+        var solid = new GeoBuilder();
+        var glass = new GeoBuilder();
+
+        var oscPhase = 2.0 * Math.PI * state.f * state.time;
+        var dipY = 0.02 + state.amp * 0.65 * Math.sin(oscPhase);
+        var mode = state.mode;
+        var src = (mode === 'interference') ? 'dual' : (mode === 'plane' ? state.source : 'plane');
+
+        if (src === 'plane') {
+          // Horizontal vibrating wooden/brass dipper bar with twin eccentric rods
+          solid.addBox(SOURCE_X, dipY + 0.08, 0, 0.22, 0.24, TANK_Z - 0.45, brass, 0);
+          solid.addBox(SOURCE_X, 0.78, 0, 0.16, 0.14, TANK_Z + 0.55, darkPlate, 0);
+          solid.addCylinder(SOURCE_X, dipY + 0.18, -2.5, SOURCE_X, 0.76, -2.5, 0.045, 8, alu);
+          solid.addCylinder(SOURCE_X, dipY + 0.18,  2.5, SOURCE_X, 0.76,  2.5, 0.045, 8, alu);
+          // Motor pod
+          solid.addBox(SOURCE_X, 0.96, -2.5, 0.36, 0.28, 0.36, [0.22, 0.30, 0.39], 0);
+        } else if (src === 'point') {
+          var py = 0.02 + state.amp * 0.75 * Math.sin(oscPhase);
+          solid.addBox(-3.6, 0.88, -HALF_Z + 1.8, 0.18, 0.14, HALF_Z + 0.5, darkPlate, 0);
+          solid.addCylinder(-3.6, py + 0.08, 0.0, -3.6, 0.86, 0.0, 0.045, 8, alu);
+          solid.addSphere(-3.6, py, 0.0, 0.19, 10, 12, brass);
+        } else {
+          // Two coherent oscillating spherical dippers
+          var dHalf = state.srcSep * 0.5;
+          var dPhi = state.phaseDeg * Math.PI / 180.0;
+          var y1 = 0.02 + state.amp * 0.75 * Math.sin(oscPhase);
+          var y2 = 0.02 + state.amp * 0.75 * Math.sin(oscPhase + dPhi);
+          solid.addBox(INT_SRC_X, 0.86, 0, 0.20, 0.14, TANK_Z + 0.55, darkPlate, 0);
+          solid.addCylinder(INT_SRC_X, y1 + 0.08, -dHalf, INT_SRC_X, 0.84, -dHalf, 0.045, 8, alu);
+          solid.addCylinder(INT_SRC_X, y2 + 0.08,  dHalf, INT_SRC_X, 0.84,  dHalf, 0.045, 8, alu);
+          solid.addSphere(INT_SRC_X, y1, -dHalf, 0.19, 10, 12, brass);
+          solid.addSphere(INT_SRC_X, y2,  dHalf, 0.19, 10, 12, brass);
+        }
+
+        if (mode === 'reflection') {
+          var thi = state.reflAngleDeg * Math.PI / 180.0;
+          // Tangent vector is (sin(thi), cos(thi)) -> yaw around Y matching box length along Z
+          var yaw = -thi; // addBox rotates (0,0,1) -> (-sin(yaw), cos(yaw)) = (+sin(thi), +cos(thi))
+          solid.addBox(REFL_PIVOT_X, -0.35, 0, 0.22, 1.55, 5.9, darkPlate, yaw);
+          solid.addBox(REFL_PIVOT_X,  0.46, 0, 0.25, 0.08, 5.94, brass, yaw);
+        } else if (mode === 'refraction') {
+          var poly = getShallowPolygon();
+          glass.addPolyPrism(poly, FLOOR_Y + 0.02, SHELF_TOP_Y, shelfCol);
+        } else if (mode === 'diffraction') {
+          var aHalf = state.gapWidth * 0.5;
+          var topLen = Math.max(0.1, HALF_Z - aHalf);
+          var cTop = aHalf + topLen * 0.5;
+          solid.addBox(WALL_DIFF_X, -0.36, -cTop, 0.24, 1.52, topLen, darkPlate, 0);
+          solid.addBox(WALL_DIFF_X,  0.44, -cTop, 0.27, 0.08, topLen + 0.02, brass, 0);
+          solid.addBox(WALL_DIFF_X, -0.36,  cTop, 0.24, 1.52, topLen, darkPlate, 0);
+          solid.addBox(WALL_DIFF_X,  0.44,  cTop, 0.27, 0.08, topLen + 0.02, brass, 0);
+        }
+
+        return { solid: solid, glass: glass };
+      }
+
+      /* Draw one temporary dynamic mesh safely & immediately delete buffers (no leaks!) */
+      function drawTempGeo(builder, alpha) {
+        if (builder.pos.length === 0) return;
+        var bufs = uploadGeo(builder);
+        drawGeo(bufs, alpha);
+        gl.deleteBuffer(bufs.pBuf);
+        gl.deleteBuffer(bufs.nBuf);
+        gl.deleteBuffer(bufs.cBuf);
+      }
+
+      function renderWebGL() {
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        gl.enable(gl.DEPTH_TEST);
+        gl.disable(gl.CULL_FACE);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+        // 1. Update water & caustic dynamic GPU buffers
+        var invAmp = 1.0 / (state.amp || 0.2);
+        for (var i = 0; i < VERT_COUNT; i++) {
+          var i3 = i * 3;
+          waterInterleavedPos[i3]     = gridX[i];
+          waterInterleavedPos[i3 + 1] = heightBuf[i];
+          waterInterleavedPos[i3 + 2] = gridZ[i];
+
+          var nx = -gradXBuf[i], ny = 1.0, nz = -gradZBuf[i];
+          var nl = Math.hypot(nx, ny, nz) || 1.0;
+          waterInterleavedNorm[i3]     = nx / nl;
+          waterInterleavedNorm[i3 + 1] = ny / nl;
+          waterInterleavedNorm[i3 + 2] = nz / nl;
+
+          waterInfoArr[i3]     = fieldZone[i];
+          waterInfoArr[i3 + 1] = fieldEnv[i];
+          waterInfoArr[i3 + 2] = clamp(heightBuf[i] * invAmp, -1.25, 1.25);
+
+          causticValArr[i] = state.showCaustics ? clamp(heightBuf[i] * invAmp * 1.15, -1.0, 1.0) : 0.72;
+        }
+
+        // 2. Projection screen caustics underneath the tank
+        gl.useProgram(causticProg);
+        gl.uniformMatrix4fv(causticProg.uVP, false, currentVP);
+        gl.bindBuffer(gl.ARRAY_BUFFER, causticPosBuf);
+        gl.enableVertexAttribArray(causticProg.aPos);
+        gl.vertexAttribPointer(causticProg.aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, causticValBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, causticValArr, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(causticProg.aVal);
+        gl.vertexAttribPointer(causticProg.aVal, 1, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, waterIndexBuf);
+        gl.drawElements(gl.TRIANGLES, waterIndexCount, gl.UNSIGNED_SHORT, 0);
+
+        // 3. Solid frame & apparatus
+        drawGeo(staticFrameBufs, 1.0);
+        var dyn = buildDynamicApparatus();
+        drawTempGeo(dyn.solid, 1.0);
+
+        // Hide lamp gantry automatically in Top-Down preset so waves are 100% unobstructed
+        if (state.showLamp && cam.pitch < 1.38) {
+          drawGeo(lampBufs, 1.0);
+        }
+
+        // 4. Submerged Perspex glass shelf (under water surface!)
+        if (dyn.glass.pos.length > 0) {
+          drawTempGeo(dyn.glass, 0.56);
+        }
+
+        // 5. Semi-transparent dynamic water surface
+        gl.depthMask(false);
+        gl.useProgram(waterProg);
+        gl.uniformMatrix4fv(waterProg.uVP, false, currentVP);
+        gl.uniform3fv(waterProg.uEye, currentEye);
+        gl.uniform1f(waterProg.uShowCrests, state.showCrests ? 1.0 : 0.0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, waterPosBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, waterInterleavedPos, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(waterProg.aPos);
+        gl.vertexAttribPointer(waterProg.aPos, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, waterNormBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, waterInterleavedNorm, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(waterProg.aNorm);
+        gl.vertexAttribPointer(waterProg.aNorm, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, waterInfoBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, waterInfoArr, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(waterProg.aInfo);
+        gl.vertexAttribPointer(waterProg.aInfo, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, waterIndexBuf);
+        gl.drawElements(gl.TRIANGLES, waterIndexCount, gl.UNSIGNED_SHORT, 0);
+
+        // 6. Translucent acrylic tank outer walls
+        drawGeo(wallBufs, 0.16);
+        gl.depthMask(true);
+      }
+
+      /* Graceful Canvas 2D Fallback Renderer (only if WebGL is unavailable) */
+      function renderFallback2D() {
+        var ctx = hudCtx;
+        var g = ctx.createLinearGradient(0, 0, 0, viewH);
+        g.addColorStop(0, '#16334c');
+        g.addColorStop(1, '#081520');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        // Draw wireframe/filled wave rows back-to-front
+        var invAmp = 1.0 / (state.amp || 0.2);
+        for (var iz = 0; iz < GRID_NZ - 1; iz += 2) {
+          ctx.beginPath();
+          for (var ix = 0; ix < GRID_NX; ix++) {
+            var idx = iz * GRID_NX + ix;
+            var p = project3D(gridX[idx], heightBuf[idx], gridZ[idx]);
+            if (!p) continue;
+            if (ix === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          var avgH = heightBuf[iz * GRID_NX + Math.floor(GRID_NX / 2)] * invAmp;
+          ctx.strokeStyle = 'rgba(' + Math.round(56 + 60 * Math.max(0, avgH)) + ',195,245,0.82)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+      }
+
+      /* ==============================================================
+         6. 2D HUD OVERLAY (Rays, Normals, Angles, Calipers, Predict Mask)
+      ============================================================== */
+      function drawArrow3D(ctx, p0, p1, color, width, dashed) {
+        var a = project3D(p0[0], p0[1], p0[2]);
+        var b = project3D(p1[0], p1[1], p1[2]);
+        if (!a || !b) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width || 2.2;
+        if (dashed) ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        var ang = Math.atan2(b.y - a.y, b.x - a.x);
+        var head = 9;
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y);
+        ctx.lineTo(b.x - head * Math.cos(ang - 0.42), b.y - head * Math.sin(ang - 0.42));
+        ctx.lineTo(b.x - head * Math.cos(ang + 0.42), b.y - head * Math.sin(ang + 0.42));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawLine3D(ctx, p0, p1, color, width, dash) {
+        var a = project3D(p0[0], p0[1], p0[2]);
+        var b = project3D(p1[0], p1[1], p1[2]);
+        if (!a || !b) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width || 1.8;
+        if (dash) ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawPillLabel(ctx, worldPos, text, borderColor, textColor) {
+        var p = project3D(worldPos[0], worldPos[1], worldPos[2]);
+        if (!p) return;
+        ctx.save();
+        ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        var padX = 7;
+        var w = ctx.measureText(text).width + padX * 2;
+        var h = 21;
+        var x = p.x - w * 0.5;
+        var y = p.y - h * 0.5;
+        ctx.fillStyle = 'rgba(9, 24, 36, 0.88)';
+        ctx.strokeStyle = borderColor || 'rgba(212, 175, 55, 0.65)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        var rad = 6;
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = textColor || '#F4F8FC';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, p.x, p.y + 0.5);
+        ctx.restore();
+      }
+
+      function drawCaliper3D(ctx, p0, p1, label, color) {
+        var a = project3D(p0[0], p0[1], p0[2]);
+        var b = project3D(p1[0], p1[1], p1[2]);
+        if (!a || !b) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        // End ticks perpendicular to screen segment
+        var ang = Math.atan2(b.y - a.y, b.x - a.x);
+        var px = -Math.sin(ang) * 6, py = Math.cos(ang) * 6;
+        ctx.beginPath();
+        ctx.moveTo(a.x - px, a.y - py); ctx.lineTo(a.x + px, a.y + py);
+        ctx.moveTo(b.x - px, b.y - py); ctx.lineTo(b.x + px, b.y + py);
+        ctx.stroke();
+        ctx.restore();
+        var mx = (p0[0] + p1[0]) * 0.5;
+        var my = (p0[1] + p1[1]) * 0.5 + 0.35;
+        var mz = (p0[2] + p1[2]) * 0.5;
+        drawPillLabel(ctx, [mx, my, mz], label, color, color);
+      }
+
+      function drawAngleArc3D(ctx, origin, dirA, dirB, radius, label, color) {
+        var steps = 18;
+        var a0 = Math.atan2(dirA[1], dirA[0]);
+        var a1 = Math.atan2(dirB[1], dirB[0]);
+        var diff = a1 - a0;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        while (diff < -Math.PI) diff += 2 * Math.PI;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        var started = false;
+        for (var i = 0; i <= steps; i++) {
+          var th = a0 + diff * (i / steps);
+          var p = project3D(origin[0] + radius * Math.cos(th), origin[1], origin[2] + radius * Math.sin(th));
+          if (!p) continue;
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+        var mid = a0 + diff * 0.5;
+        drawPillLabel(ctx, [origin[0] + (radius + 0.55) * Math.cos(mid), origin[1] + 0.08, origin[2] + (radius + 0.55) * Math.sin(mid)], label, color, '#FFFFFF');
+      }
+
+      function drawPredictMask(ctx) {
+        if (!state.predictMode || state.predictRevealed) return;
+        var poly2D;
+        var cx = 0, cz = 0;
+        if (state.mode === 'refraction') {
+          poly2D = getShallowPolygon();
+          if (poly2D.length < 3) return;
+          for (var pi = 0; pi < poly2D.length; pi++) { cx += poly2D[pi][0]; cz += poly2D[pi][1]; }
+          cx /= poly2D.length; cz /= poly2D.length;
+        } else {
+          var xStart = -0.2;
+          if (state.mode === 'reflection') xStart = 0.0;
+          else if (state.mode === 'diffraction') xStart = WALL_DIFF_X + 0.05;
+          else if (state.mode === 'interference') xStart = -2.2;
+          poly2D = [
+            [xStart, -HALF_Z + 0.08],
+            [HALF_X - 0.06, -HALF_Z + 0.08],
+            [HALF_X - 0.06,  HALF_Z - 0.08],
+            [xStart,  HALF_Z - 0.08]
+          ];
+          cx = (xStart + HALF_X) * 0.5;
+          cz = 0;
+        }
+
+        var corners = poly2D.map(function (pt) { return project3D(pt[0], 0.35, pt[1]); });
+        if (corners.some(function (c) { return !c; })) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(corners[0].x, corners[0].y);
+        for (var ci = 1; ci < corners.length; ci++) ctx.lineTo(corners[ci].x, corners[ci].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(11, 27, 41, 0.90)';
+        ctx.fill();
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([8, 6]);
+        ctx.stroke();
+        ctx.restore();
+        drawPillLabel(ctx, [cx, 0.42, cz], '?  HIDDEN — PREDICT RESULT  ?', '#D4AF37', '#EAD078');
+      }
+
+      function renderHUD() {
+        var ctx = hudCtx;
+        if (!useFallback) {
+          ctx.clearRect(0, 0, viewW, viewH);
+        }
+        var yTop = 0.34;
+        var lam1 = state.v1 / state.f;
+        var mode = state.mode;
+        var src = (mode === 'interference') ? 'dual' : (mode === 'plane' ? state.source : 'plane');
+
+        // Hide overlays inside masked area while predicting
+        var revealOutcome = !(state.predictMode && !state.predictRevealed);
+
+        if (state.showCaliper) {
+          if (mode === 'diffraction') {
+            drawCaliper3D(ctx, [WALL_DIFF_X, yTop + 0.25, -state.gapWidth * 0.5], [WALL_DIFF_X, yTop + 0.25, state.gapWidth * 0.5], 'a = ' + state.gapWidth.toFixed(1) + ' cm', '#D4AF37');
+            drawCaliper3D(ctx, [-4.3, yTop + 0.08, 2.5], [-4.3 + lam1, yTop + 0.08, 2.5], 'λ = ' + lam1.toFixed(2) + ' cm', '#5CE1E6');
+          } else if (mode === 'refraction') {
+            drawCaliper3D(ctx, [-4.5, yTop + 0.08, -2.5], [-4.5 + lam1, yTop + 0.08, -2.5], 'λ₁ = ' + lam1.toFixed(2) + ' cm', '#5CE1E6');
+            if (revealOutcome) {
+              var angR = getRefractionAngles();
+              var lam2 = lam1 / state.refrN;
+              var k2dirX = Math.cos(angR.th1 - angR.th2);
+              var k2dirZ = -Math.sin(angR.th1 - angR.th2);
+              var bx = 1.65, bz = -0.35;
+              drawCaliper3D(ctx, [bx, yTop + 0.08, bz], [bx + lam2 * k2dirX, yTop + 0.08, bz + lam2 * k2dirZ], 'λ₂ = ' + lam2.toFixed(2) + ' cm', '#34D399');
+            }
+          } else {
+            drawCaliper3D(ctx, [-4.1, yTop + 0.08, 2.7], [-4.1 + lam1, yTop + 0.08, 2.7], 'λ = ' + lam1.toFixed(2) + ' cm', '#5CE1E6');
+          }
+        }
+
+        if (state.showRays) {
+          if (mode === 'plane' && src === 'plane') {
+            drawArrow3D(ctx, [-4.4, yTop, -1.6], [4.6, yTop, -1.6], '#38BDF8', 2.4, false);
+            drawArrow3D(ctx, [-4.4, yTop,  1.2], [4.6, yTop,  1.2], '#38BDF8', 2.4, false);
+          } else if (mode === 'reflection') {
+            var thi = state.reflAngleDeg * Math.PI / 180.0;
+            var nx = -Math.cos(thi), nz = Math.sin(thi);
+            var drx = -Math.cos(2 * thi), drz = Math.sin(2 * thi);
+            drawArrow3D(ctx, [-3.0, yTop, 0.0], [REFL_PIVOT_X, yTop, 0.0], '#38BDF8', 2.6, false);
+            drawLine3D(ctx, [REFL_PIVOT_X, yTop, 0.0], [REFL_PIVOT_X + 3.0 * nx, yTop, 3.0 * nz], '#FDE047', 1.9, [6, 5]);
+            drawAngleArc3D(ctx, [REFL_PIVOT_X, yTop, 0.0], [-1, 0], [nx, nz], 1.35, 'θᵢ=' + state.reflAngleDeg + '°', '#38BDF8');
+            if (revealOutcome) {
+              drawArrow3D(ctx, [REFL_PIVOT_X, yTop, 0.0], [REFL_PIVOT_X + 3.6 * drx, yTop, 3.6 * drz], '#34D399', 2.6, false);
+              drawAngleArc3D(ctx, [REFL_PIVOT_X, yTop, 0.0], [nx, nz], [drx, drz], 1.75, 'θᵣ=' + state.reflAngleDeg + '°', '#34D399');
+            }
+          } else if (mode === 'refraction') {
+            var ang = getRefractionAngles();
+            var rnx = -Math.cos(ang.th1), rnz = Math.sin(ang.th1);
+            var rtx =  Math.sin(ang.th1), rtz = Math.cos(ang.th1);
+            var d2x = Math.cos(ang.th2) * (-rnx) + Math.sin(ang.th2) * rtx;
+            var d2z = Math.cos(ang.th2) * (-rnz) + Math.sin(ang.th2) * rtz;
+            drawArrow3D(ctx, [-3.6, yTop, 0.0], [REFR_PIVOT_X, yTop, 0.0], '#38BDF8', 2.6, false);
+            drawLine3D(ctx, [REFR_PIVOT_X - 2.6 * rnx, yTop, -2.6 * rnz], [REFR_PIVOT_X + 2.6 * rnx, yTop, 2.6 * rnz], '#FDE047', 1.8, [6, 5]);
+            if (state.refrAngleDeg > 2) {
+              drawAngleArc3D(ctx, [REFR_PIVOT_X, yTop, 0.0], [-1, 0], [rnx, rnz], 1.4, 'θ₁=' + state.refrAngleDeg + '°', '#38BDF8');
+            }
+            if (revealOutcome) {
+              drawArrow3D(ctx, [REFR_PIVOT_X, yTop, 0.0], [REFR_PIVOT_X + 3.8 * d2x, yTop, 3.8 * d2z], '#34D399', 2.6, false);
+              if (state.refrAngleDeg > 2) {
+                drawAngleArc3D(ctx, [REFR_PIVOT_X, yTop, 0.0], [-rnx, -rnz], [d2x, d2z], 1.7, 'θ₂=' + (ang.th2 * 180 / Math.PI).toFixed(1) + '°', '#34D399');
+              }
+            }
+          } else if (mode === 'diffraction') {
+            drawArrow3D(ctx, [-4.3, yTop, 0.0], [WALL_DIFF_X - 0.15, yTop, 0.0], '#38BDF8', 2.4, false);
+            if (revealOutcome && state.showHuygens) {
+              // Animated secondary Huygens wavelet circles radiating from gap
+              var nPts = state.gapWidth < 1.3 ? 3 : 5;
+              var cyc = (state.f * state.time) % 1.0;
+              var rWave = cyc * lam1 * 1.45;
+              for (var k = 0; k < nPts; k++) {
+                var zOff = (nPts > 1) ? (-state.gapWidth * 0.36 + state.gapWidth * 0.72 * (k / (nPts - 1))) : 0;
+                ctx.save();
+                ctx.strokeStyle = 'rgba(212, 175, 55, ' + (0.72 * (1 - cyc * 0.65)).toFixed(2) + ')';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                var sOK = false;
+                for (var sIdx = 0; sIdx <= 18; sIdx++) {
+                  var phi = -Math.PI * 0.5 + Math.PI * (sIdx / 18);
+                  var pr = project3D(WALL_DIFF_X + rWave * Math.cos(phi), yTop, zOff + rWave * Math.sin(phi));
+                  if (!pr) continue;
+                  if (!sOK) { ctx.moveTo(pr.x, pr.y); sOK = true; }
+                  else ctx.lineTo(pr.x, pr.y);
+                }
+                ctx.stroke();
+                ctx.restore();
+                var srcDot = project3D(WALL_DIFF_X, yTop, zOff);
+                if (srcDot) {
+                  ctx.fillStyle = '#D4AF37';
+                  ctx.beginPath();
+                  ctx.arc(srcDot.x, srcDot.y, 3.2, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+            }
+          }
+        }
+
+        // Nodal / antinodal loci in two-source interference
+        if ((mode === 'interference' || (mode === 'plane' && src === 'dual')) && state.showNodal && revealOutcome) {
+          var d = state.srcSep;
+          var dPhiRad = state.phaseDeg * Math.PI / 180.0;
+          var phaseShiftLam = -dPhiRad / (2 * Math.PI);
+          for (var m = -4; m <= 4; m += 0.5) {
+            var isMax = Math.abs(m - Math.round(m)) < 0.01;
+            var delta = (m - phaseShiftLam) * lam1;
+            if (Math.abs(delta) >= d * 0.96) continue;
+            ctx.save();
+            ctx.strokeStyle = isMax ? 'rgba(212, 175, 55, 0.72)' : 'rgba(251, 113, 133, 0.52)';
+            ctx.lineWidth = isMax ? 2.0 : 1.5;
+            ctx.setLineDash(isMax ? [7, 5] : [3, 5]);
+            ctx.beginPath();
+            var startedN = false;
+            var aHyp = delta * 0.5;
+            var cHyp = d * 0.5;
+            var bHypSq = cHyp * cHyp - aHyp * aHyp;
+            if (bHypSq <= 0.001) { ctx.restore(); continue; }
+            var bHyp = Math.sqrt(bHypSq);
+            // Sample hyperbola z = aHyp * sqrt(1 + (x-xs)^2 / bHyp^2)
+            for (var s = 0; s <= 28; s++) {
+              var xx = INT_SRC_X + (HALF_X - 0.15 - INT_SRC_X) * (s / 28);
+              var dxN = xx - INT_SRC_X;
+              var zz = aHyp * Math.sqrt(1.0 + (dxN * dxN) / bHypSq);
+              if (Math.abs(zz) > HALF_Z - 0.15) break;
+              var pp = project3D(xx, yTop + 0.04, zz);
+              if (!pp) continue;
+              if (!startedN) { ctx.moveTo(pp.x, pp.y); startedN = true; }
+              else ctx.lineTo(pp.x, pp.y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        if (state.showLabels) {
+          if (src === 'plane') {
+            drawPillLabel(ctx, [SOURCE_X, 1.25, 0], 'Dipper Bar', '#D4AF37', '#EAD078');
+          } else if (src === 'point') {
+            drawPillLabel(ctx, [-3.6, 1.2, 0], 'Point Source', '#D4AF37', '#EAD078');
+          } else {
+            drawPillLabel(ctx, [INT_SRC_X, 1.2, -state.srcSep * 0.5], 'S₁', '#D4AF37', '#EAD078');
+            drawPillLabel(ctx, [INT_SRC_X, 1.2,  state.srcSep * 0.5], 'S₂', '#D4AF37', '#EAD078');
+          }
+
+          if (mode === 'reflection') {
+            drawPillLabel(ctx, [REFL_PIVOT_X, 0.85, 0], 'Barrier', '#D4AF37', '#FFFFFF');
+          } else if (mode === 'refraction') {
+            drawPillLabel(ctx, [-3.2, 0.65, -2.9], 'DEEP WATER (faster)', '#38BDF8', '#E0F5FF');
+            if (revealOutcome) {
+              drawPillLabel(ctx, [3.1, 0.65, 2.8], 'SHALLOW WATER (slower)', '#34D399', '#D1FAE5');
+            }
+          } else if (mode === 'diffraction') {
+            drawPillLabel(ctx, [WALL_DIFF_X, 0.88, -2.85], 'Barrier', '#D4AF37', '#FFFFFF');
+          }
+        }
+
+        // Draw Hide & Predict opaque mask last so outcome is genuinely concealed
+        drawPredictMask(ctx);
+      }
+
+      /* ==============================================================
+         7. UI READOUTS & CONTROL SYNCHRONIZATION
+      ============================================================== */
+      function updateReadouts() {
+        var lam1 = state.v1 / state.f;
+        var maskValues = (state.predictMode && !state.predictRevealed);
+
+        document.getElementById('valFreq').textContent = state.f.toFixed(1) + ' Hz';
+        document.getElementById('valSpeed').textContent = state.v1.toFixed(1) + ' cm/s';
+        document.getElementById('valAmp').textContent = state.amp.toFixed(2) + ' u';
+        document.getElementById('valReflAngle').textContent = state.reflAngleDeg + '°';
+        document.getElementById('valRefrN').textContent = state.refrN.toFixed(2);
+        document.getElementById('valRefrAngle').textContent = state.refrAngleDeg + '°';
+        document.getElementById('valGap').textContent = state.gapWidth.toFixed(1) + ' cm';
+        document.getElementById('valSrcSep').textContent = state.srcSep.toFixed(1) + ' cm';
+        document.getElementById('valPhase').textContent = state.phaseDeg + '°';
+        document.getElementById('strobeLabel').textContent = state.speedScale.toFixed(2) + '× Slow-Mo';
+
+        document.getElementById('roF').textContent = state.f.toFixed(1) + ' Hz';
+        document.getElementById('roV').textContent = state.v1.toFixed(1);
+        document.getElementById('roLam').textContent = lam1.toFixed(2) + ' cm';
+        document.getElementById('roLam').classList.remove('masked');
+
+        var eq = 'v = f × λ\n' + state.v1.toFixed(1) + ' = ' + state.f.toFixed(1) + ' × ' + lam1.toFixed(2) + ' cm/s';
+
+        if (state.mode === 'reflection') {
+          eq += '\nθᵢ = ' + state.reflAngleDeg + '°   |   θᵣ = ' + (maskValues ? '?' : state.reflAngleDeg + '°');
+          eq += '\nv, f, λ unchanged';
+        } else if (state.mode === 'refraction') {
+          var v2 = state.v1 / state.refrN;
+          var lam2 = lam1 / state.refrN;
+          var th2Deg = getRefractionAngles().th2 * 180 / Math.PI;
+          eq = 'n = v₁/v₂ = λ₁/λ₂ = ' + state.refrN.toFixed(2) + '\n';
+          if (maskValues) {
+            eq += 'f₂ = ?   v₂ = ?   λ₂ = ?\nθ₁ = ' + state.refrAngleDeg + '°  →  θ₂ = ?';
+          } else {
+            eq += 'f₂ = ' + state.f.toFixed(1) + ' Hz (constant)\n';
+            eq += 'v₂ = ' + v2.toFixed(2) + ' cm/s   λ₂ = ' + lam2.toFixed(2) + ' cm\n';
+            eq += 'sin ' + state.refrAngleDeg + '° / sin ' + th2Deg.toFixed(1) + '° = ' + state.refrN.toFixed(2);
+          }
+        } else if (state.mode === 'diffraction') {
+          var ratio = state.gapWidth / lam1;
+          var rp = document.getElementById('diffRegime');
+          if (ratio <= 1.25) {
+            rp.textContent = 'Strong Diffraction (a/λ = ' + ratio.toFixed(2) + ')';
+            rp.className = 'regime-pill strong';
+          } else if (ratio <= 2.4) {
+            rp.textContent = 'Moderate Diffraction (a/λ = ' + ratio.toFixed(2) + ')';
+            rp.className = 'regime-pill';
+          } else {
+            rp.textContent = 'Weak Diffraction (a/λ = ' + ratio.toFixed(2) + ')';
+            rp.className = 'regime-pill weak';
+          }
+          eq += '\na / λ = ' + state.gapWidth.toFixed(1) + ' / ' + lam1.toFixed(2) + ' = ' + ratio.toFixed(2);
+          eq += maskValues ? '\nShape past gap: ?' : '\nλ unchanged through gap';
+        } else if (state.mode === 'interference' || (state.mode === 'plane' && state.source === 'dual')) {
+          eq += '\nConstructive: Δx = m·λ (' + lam1.toFixed(2) + ' cm)';
+          eq += '\nDestructive:  Δx = (m+½)·λ';
+          if (state.phaseDeg > 0) eq += '\nSource offset Δφ = ' + state.phaseDeg + '°';
+        }
+
+        document.getElementById('roEq').textContent = eq;
+        document.getElementById('examTrapText').textContent = EXAM_TRAPS[state.mode];
+
+        var prompt = PREDICT_PROMPTS[state.mode];
+        document.getElementById('predictQuestion').textContent = prompt.q;
+        document.getElementById('predictAnswer').textContent = prompt.a;
+        document.getElementById('predictCard').classList.toggle('visible', state.predictMode);
+        document.getElementById('predictAnswer').classList.toggle('visible', state.predictMode && state.predictRevealed);
+        document.getElementById('btnPredict').classList.toggle('active', state.predictMode);
+        document.getElementById('btnRevealAnswer').style.display = state.predictRevealed ? 'none' : 'inline-block';
+
+        // Toggle mode-specific sections
+        document.getElementById('sourceSection').style.display = (state.mode === 'plane') ? 'block' : 'none';
+        document.getElementById('ctrlReflection').classList.toggle('visible', state.mode === 'reflection');
+        document.getElementById('ctrlRefraction').classList.toggle('visible', state.mode === 'refraction');
+        document.getElementById('ctrlDiffraction').classList.toggle('visible', state.mode === 'diffraction');
+        document.getElementById('ctrlInterference').classList.toggle('visible', state.mode === 'interference' || (state.mode === 'plane' && state.source === 'dual'));
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        state.predictRevealed = false;
+        document.querySelectorAll('.mode-pills .pill-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+        recomputeField();
+        updateReadouts();
+      }
+
+      function setCamPreset(key) {
+        var p = CAM_PRESETS[key];
+        if (!p) return;
+        state.camPreset = key;
+        camTarget.yaw = p.yaw;
+        camTarget.pitch = p.pitch;
+        camTarget.dist = p.dist;
+        camTarget.tx = p.tx;
+        camTarget.ty = p.ty;
+        camTarget.tz = p.tz;
+        camTarget.lerping = true;
+        document.querySelectorAll('.cam-pills .pill-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.cam === key);
+        });
+      }
+
+      function resetAll() {
+        state.playing = true;
+        state.f = 2.0;
+        state.v1 = 3.2;
+        state.amp = 0.26;
+        state.reflAngleDeg = 45;
+        state.refrN = 1.65;
+        state.refrAngleDeg = 32;
+        state.gapWidth = 1.6;
+        state.srcSep = 3.6;
+        state.phaseDeg = 0;
+        state.source = 'plane';
+        state.predictMode = false;
+        state.predictRevealed = false;
+
+        document.getElementById('slFreq').value = 2.0;
+        document.getElementById('slSpeed').value = 3.2;
+        document.getElementById('slAmp').value = 0.26;
+        document.getElementById('slReflAngle').value = 45;
+        document.getElementById('slRefrN').value = 1.65;
+        document.getElementById('slRefrAngle').value = 32;
+        document.getElementById('slGap').value = 1.6;
+        document.getElementById('slSrcSep').value = 3.6;
+        document.getElementById('slPhase').value = 0;
+        document.getElementById('btnPlayPause').textContent = 'Pause';
+        document.querySelectorAll('#sourceSection .seg-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.source === 'plane');
+        });
+        setCamPreset('iso');
+        recomputeField();
+        updateReadouts();
+      }
+
+      /* ==============================================================
+         8. POINTER / TOUCH / WHEEL / KEYBOARD INTERACTION
+      ============================================================== */
+      var activePointers = new Map();
+      var lastPinchDist = null;
+      var lastMid = null;
+
+      function onPointerDown(e) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, btn: e.button, shift: e.shiftKey });
+        camTarget.lerping = false;
+        try { glCanvas.setPointerCapture(e.pointerId); } catch (_err) {}
+        if (activePointers.size === 2) {
+          var pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          lastMid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
+        }
+      }
+
+      function onPointerMove(e) {
+        if (!activePointers.has(e.pointerId)) return;
+        var prev = activePointers.get(e.pointerId);
+        var cur = { x: e.clientX, y: e.clientY, btn: prev.btn, shift: e.shiftKey };
+        activePointers.set(e.pointerId, cur);
+
+        if (activePointers.size === 1) {
+          var dx = cur.x - prev.x;
+          var dy = cur.y - prev.y;
+          if (cur.btn === 2 || cur.shift) {
+            // Pan in camera-local XZ-like plane
+            var panScale = cam.dist * 0.0014;
+            var rightX = Math.cos(cam.yaw), rightZ = -Math.sin(cam.yaw);
+            var fwdX = -Math.sin(cam.yaw), fwdZ = -Math.cos(cam.yaw);
+            cam.tx = clamp(cam.tx - dx * panScale * rightX - dy * panScale * fwdX, -6, 6);
+            cam.tz = clamp(cam.tz - dx * panScale * rightZ - dy * panScale * fwdZ, -5, 5);
+          } else {
+            cam.yaw   -= dx * 0.0068;
+            cam.pitch  = clamp(cam.pitch + dy * 0.0062, 0.08, 1.555);
+          }
+        } else if (activePointers.size === 2) {
+          var pts = Array.from(activePointers.values());
+          var dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          var mid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
+          if (lastPinchDist) {
+            cam.dist = clamp(cam.dist * (lastPinchDist / (dist || 1)), 7.2, 30.0);
+          }
+          if (lastMid) {
+            var pdx = mid.x - lastMid.x, pdy = mid.y - lastMid.y;
+            var psc = cam.dist * 0.0015;
+            cam.tx = clamp(cam.tx - pdx * psc * Math.cos(cam.yaw), -6, 6);
+            cam.tz = clamp(cam.tz - pdy * psc * Math.cos(cam.yaw), -5, 5);
+          }
+          lastPinchDist = dist;
+          lastMid = mid;
+        }
+      }
+
+      function onPointerUp(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) {
+          lastPinchDist = null;
+          lastMid = null;
+        }
+      }
+
+      glCanvas.addEventListener('pointerdown', onPointerDown);
+      glCanvas.addEventListener('pointermove', onPointerMove);
+      glCanvas.addEventListener('pointerup', onPointerUp);
+      glCanvas.addEventListener('pointercancel', onPointerUp);
+      glCanvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      glCanvas.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        camTarget.lerping = false;
+        cam.dist = clamp(cam.dist * (1.0 + e.deltaY * 0.0011), 7.2, 30.0);
+      }, { passive: false });
+
+      /* Wire buttons & sliders */
+      document.querySelectorAll('.mode-pills .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setMode(btn.dataset.mode); });
+      });
+
+      document.querySelectorAll('.cam-pills .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setCamPreset(btn.dataset.cam); });
+      });
+
+      document.querySelectorAll('[data-speed]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.speedScale = parseFloat(btn.dataset.speed);
+          document.querySelectorAll('[data-speed]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          updateReadouts();
+        });
+      });
+
+      document.querySelectorAll('#sourceSection .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.source = btn.dataset.source;
+          document.querySelectorAll('#sourceSection .seg-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          recomputeField();
+          updateReadouts();
+        });
+      });
+
+      document.getElementById('btnPlayPause').addEventListener('click', function () {
+        state.playing = !state.playing;
+        this.textContent = state.playing ? 'Pause' : 'Play';
+      });
+
+      document.getElementById('btnStep').addEventListener('click', function () {
+        state.playing = false;
+        document.getElementById('btnPlayPause').textContent = 'Play';
+        state.time += 1.0 / (state.f * 8.0);
+      });
+
+      document.getElementById('btnReset').addEventListener('click', resetAll);
+
+      document.getElementById('btnPredict').addEventListener('click', function () {
+        state.predictMode = !state.predictMode;
+        state.predictRevealed = false;
+        updateReadouts();
+      });
+
+      document.getElementById('btnRevealAnswer').addEventListener('click', function () {
+        state.predictRevealed = true;
+        updateReadouts();
+      });
+
+      document.getElementById('btnClosePredict').addEventListener('click', function () {
+        state.predictMode = false;
+        state.predictRevealed = false;
+        updateReadouts();
+      });
+
+      var panelEl = document.getElementById('controlPanel');
+      var btnPanel = document.getElementById('btnTogglePanel');
+      function applyPanelState() {
+        panelEl.classList.toggle('collapsed', !state.panelOpen);
+        btnPanel.classList.toggle('active', state.panelOpen);
+        btnPanel.setAttribute('aria-expanded', state.panelOpen ? 'true' : 'false');
+        resizeCanvases();
+      }
+      btnPanel.addEventListener('click', function () {
+        state.panelOpen = !state.panelOpen;
+        applyPanelState();
+      });
+
+      function bindSlider(id, prop, needsRecompute) {
+        document.getElementById(id).addEventListener('input', function () {
+          state[prop] = parseFloat(this.value);
+          if (needsRecompute) recomputeField();
+          updateReadouts();
+        });
+      }
+      bindSlider('slFreq', 'f', true);
+      bindSlider('slSpeed', 'v1', true);
+      bindSlider('slAmp', 'amp', false);
+      bindSlider('slReflAngle', 'reflAngleDeg', true);
+      bindSlider('slRefrN', 'refrN', true);
+      bindSlider('slRefrAngle', 'refrAngleDeg', true);
+      bindSlider('slGap', 'gapWidth', true);
+      bindSlider('slSrcSep', 'srcSep', true);
+      bindSlider('slPhase', 'phaseDeg', true);
+
+      function bindChk(id, prop) {
+        document.getElementById(id).addEventListener('change', function () {
+          state[prop] = this.checked;
+        });
+      }
+      bindChk('chkCrests', 'showCrests');
+      bindChk('chkRays', 'showRays');
+      bindChk('chkCaliper', 'showCaliper');
+      bindChk('chkCaustics', 'showCaustics');
+      bindChk('chkLabels', 'showLabels');
+      bindChk('chkLamp', 'showLamp');
+      bindChk('chkHuygens', 'showHuygens');
+      bindChk('chkNodal', 'showNodal');
+
+      window.addEventListener('keydown', function (e) {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          state.playing = !state.playing;
+          document.getElementById('btnPlayPause').textContent = state.playing ? 'Pause' : 'Play';
+        } else if (e.key === '1') setMode('plane');
+        else if (e.key === '2') setMode('reflection');
+        else if (e.key === '3') setMode('refraction');
+        else if (e.key === '4') setMode('diffraction');
+        else if (e.key === '5') setMode('interference');
+        else if (e.key === 'r' || e.key === 'R') setCamPreset('iso');
+        else if (e.key === 'h' || e.key === 'H') {
+          state.predictMode = !state.predictMode;
+          state.predictRevealed = false;
+          updateReadouts();
+        }
+      });
+
+      /* ==============================================================
+         9. RESIZE & ANIMATION LOOP
+      ============================================================== */
+      function resizeCanvases() {
+        var stage = glCanvas.parentElement;
+        var rect = stage.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewW = Math.max(100, Math.round(rect.width));
+        viewH = Math.max(100, Math.round(rect.height));
+
+        glCanvas.width  = Math.round(viewW * dpr);
+        glCanvas.height = Math.round(viewH * dpr);
+        hudCanvas.width  = Math.round(viewW * dpr);
+        hudCanvas.height = Math.round(viewH * dpr);
+        hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvases);
+
+      var lastTs = performance.now();
+      function tick(ts) {
+        var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) * 0.001));
+        lastTs = ts;
+
+        if (state.playing) {
+          state.time += dt * state.speedScale;
+        }
+
+        // Smooth camera preset easing
+        if (camTarget.lerping) {
+          var k = 1.0 - Math.exp(-8.5 * dt);
+          cam.yaw   += (camTarget.yaw   - cam.yaw)   * k;
+          cam.pitch += (camTarget.pitch - cam.pitch) * k;
+          cam.dist  += (camTarget.dist  - cam.dist)  * k;
+          cam.tx    += (camTarget.tx    - cam.tx)    * k;
+          cam.ty    += (camTarget.ty    - cam.ty)    * k;
+          cam.tz    += (camTarget.tz    - cam.tz)    * k;
+          if (
+            Math.abs(camTarget.yaw - cam.yaw) < 0.002 &&
+            Math.abs(camTarget.pitch - cam.pitch) < 0.002 &&
+            Math.abs(camTarget.dist - cam.dist) < 0.01
+          ) {
+            camTarget.lerping = false;
+          }
+        }
+
+        currentEye = getEyePos();
+        var aspect = viewW / Math.max(1, viewH);
+        var proj = mat4Perspective(42 * Math.PI / 180, aspect, 0.5, 90.0);
+        // Use stable up vector slightly tilted near zenith to avoid gimbal lock in Top-Down
+        var view = mat4LookAt(currentEye, [cam.tx, cam.ty, cam.tz], [0, 1, 0]);
+        currentVP = mat4Multiply(proj, view);
+
+        evaluateHeights();
+        if (!useFallback) {
+          renderWebGL();
+        } else {
+          renderFallback2D();
+        }
+        renderHUD();
+
+        requestAnimationFrame(tick);
+      }
+
+      glCanvas.addEventListener('webglcontextlost', function (e) {
+        e.preventDefault();
+        useFallback = true;
+        document.getElementById('fallbackBanner').classList.add('visible');
+      });
+
+      /* Bootstrap */
+      initWebGL();
+      applyPanelState();
+      recomputeField();
+      updateReadouts();
+      resizeCanvases();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
