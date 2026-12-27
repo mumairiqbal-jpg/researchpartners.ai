@@ -4887,9 +4887,10 @@
         </ul>
         <h4>Notes &amp; Context</h4>
         <p style="margin-bottom: 6px;">${r.notes}</p>
-        ${fileMetaHTML}
+       ${fileMetaHTML}
       `;
 
+      const footer = document.getElementById('resModalFooter');
       if (r.live) {
         const openLabel = r.isInteractive ? 'Launch 3D Lab &#8599;' : 'Open PDF &#8599;';
         footer.innerHTML = `
