@@ -176,6 +176,63 @@
       border-color: rgba(255, 255, 255, 0.35);
     }
 
+    /* ---------- PORTFOLIO NAVIGATION ---------- */
+    a.brand-group {
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.18s ease;
+    }
+
+    a.brand-group:hover {
+      opacity: 0.9;
+    }
+
+    .lab-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lab-nav .icon-btn.nav-primary {
+      background: rgba(182, 141, 64, 0.18);
+      border-color: rgba(228, 192, 110, 0.55);
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .lab-nav .icon-btn.nav-primary:hover {
+      background: rgba(182, 141, 64, 0.3);
+      border-color: var(--gold-bright);
+      color: #FFFFFF;
+    }
+
+    .lab-nav .icon-btn:focus-visible,
+    a.brand-group:focus-visible,
+    .footer-nav a:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    .footer-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav a {
+      color: #D7E3EE;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.16s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold-bright);
+      text-decoration: underline;
+    }
+    
     /* ---------- MAIN WORKSPACE ---------- */
     .workspace {
       flex: 1;
@@ -994,6 +1051,21 @@
       .lab-footer {
         justify-content: center;
       }
+      .lab-nav {
+        width: 100%;
+      }
+
+      .lab-nav .icon-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 7px 8px;
+        font-size: 0.72rem;
+      }
+
+      .footer-nav {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -1001,14 +1073,23 @@
 
   <!-- HEADER -->
   <header class="lab-header">
-    <div class="brand-group">
+    <!-- HEADER -->
+  <header class="lab-header">
+    <a class="brand-group" href="/#home" title="Back to Home — Muhammad Umair's Educator Portfolio">
       <div class="mu-badge" aria-hidden="true">MU</div>
       <div class="title-stack">
         <h1>DC Motor vs. AC Generator</h1>
         <p>Interactive 3D Electromagnetism Lab · IGCSE &amp; IBDP Physics</p>
       </div>
-    </div>
+    </a>
 
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+      <a class="icon-btn nav-primary" href="/#library/physics">← Physics</a>
+      <a class="icon-btn" href="/#home">Home</a>
+      <a class="icon-btn" href="/#about">About / CV</a>
+    </nav>
+
+    <div class="header-actions">
     <div class="header-actions">
       <div class="mode-switch" role="tablist" aria-label="Apparatus Mode">
         <button id="btnModeMotor" class="mode-btn active" role="tab" aria-selected="true" type="button">DC Motor</button>
@@ -1239,6 +1320,11 @@
   <!-- FOOTER -->
   <footer class="lab-footer">
     <span>Prepared by <strong>Muhammad Umair Iqbal</strong> · c-suitetraining.com · 2026</span>
+    <nav class="footer-nav" aria-label="Footer portfolio links">
+      <a href="/#library/physics">← Back to Physics</a>
+      <a href="/#home">Home</a>
+      <a href="/#about">About / CV</a>
+    </nav>
     <span class="kbd-hint">
       Shortcuts: <span class="kbd">Space</span> Play/Pause · <span class="kbd">←</span><span class="kbd">→</span> Step · <span class="kbd">M</span>/<span class="kbd">G</span> Mode · <span class="kbd">1</span>–<span class="kbd">4</span> Camera · <span class="kbd">R</span> Reset
     </span>
