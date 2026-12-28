@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3D Step-Up &amp; Step-Down Transformer Lab | c-suitetraining.com</title>
+  <meta name="description" content="Interactive 3D Physics Virtual Laboratory for Cambridge IGCSE 0625, O/A-Level &amp; IBDP: Step-Up and Step-Down Transformers, laminated soft-iron core flux, turns ratio (Vp/Vs = Np/Ns), AC vs DC induction, power losses &amp; live waveforms." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2537' stroke='%23B68D40' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3EMU%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="3D Step-Up &amp; Step-Down Transformer Lab — c-suitetraining.com" />
+  <meta property="og:description" content="Explore dynamic 3D primary/secondary coils, laminated soft-iron core flux, AC vs DC induction, turns ratio math, ideal vs real efficiency losses, and Hide &amp; Predict challenges." />
+
+  <!-- Protocol-safe GA4 loader: runs only on HTTP/HTTPS so offline file:// has zero console errors -->
+  <script>
+    (function () {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-65273VQSD5';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-65273VQSD5');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0F2537;
+      --navy-deep: #091826;
+      --navy-mid: #1A3A54;
+      --teal: #1F5E6D;
+      --teal-light: #2B7A8C;
+      --gold: #B68D40;
+      --gold-bright: #E4C06E;
+      --gold-border: rgba(182, 141, 64, 0.36);
+      --panel-bg: rgba(15, 37, 55, 0.96);
+      --card-bg: rgba(26, 58, 84, 0.52);
+      --border-soft: rgba(184, 200, 216, 0.16);
+      --text: #F1F5F9;
+      --muted: #A6B8C9;
+      --col-vp: #E4C06E;
+      --col-vs: #38BDF8;
+      --col-flux: #34D399;
+      --col-err: #FB7185;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ========== STANDARDIZED c-suitetraining.com HEADER ========== */
+    .mu-site-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 60px;
+      padding: 10px 18px;
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      background: linear-gradient(90deg, #091826, #0F2537 58%, #133648);
+      border-bottom: 1.5px solid rgba(182, 141, 64, 0.45);
+      color: #FFFFFF;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+    .mu-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .mu-brand:hover .mu-badge {
+      transform: translateY(-1px);
+      border-color: rgba(228, 192, 110, 0.9);
+      box-shadow: 0 4px 12px rgba(182, 141, 64, 0.28);
+    }
+    .mu-badge {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0F2537, #1F5E6D);
+      border: 1px solid rgba(182, 141, 64, 0.55);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mu-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.18; }
+    .mu-brand-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mu-brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #B8C8D8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .mu-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+    .mu-nav { display: flex; align-items: center; gap: 3px; }
+    .mu-nav a {
+      color: #D8E4EE;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .mu-nav a:hover { background: rgba(31, 94, 109, 0.44); color: #FFFFFF; }
+    .mu-nav-sep { width: 1px; height: 20px; background: rgba(182, 141, 64, 0.38); margin: 0 3px; flex-shrink: 0; }
+
+    .hdr-btn {
+      background: rgba(26, 58, 84, 0.72);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .hdr-btn:hover { background: var(--teal); border-color: rgba(182, 141, 64, 0.6); }
+    .hdr-btn.active { background: var(--teal); border-color: var(--gold); color: #FFFFFF; }
+    .hdr-btn.predict-btn { border-color: rgba(182, 141, 64, 0.55); background: rgba(182, 141, 64, 0.14); color: var(--gold-bright); }
+    .hdr-btn.predict-btn.active { background: var(--gold); color: var(--navy-deep); border-color: var(--gold-bright); }
+    .mobile-drawer-btn { display: none; }
+
+    /* ========== WORKSPACE ========== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 376px;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage-wrap {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 44%, #18364E 0%, #0D2031 58%, #07131E 100%);
+    }
+    #canvas-container { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #canvas-container:active { cursor: grabbing; }
+    #labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .lbl-3d {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(9, 24, 38, 0.88);
+      border: 1px solid rgba(182, 141, 64, 0.48);
+      font-size: 11px;
+      font-weight: 600;
+      color: #F1F5F9;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    .lbl-3d.prim { border-color: rgba(228, 192, 110, 0.72); color: var(--col-vp); }
+    .lbl-3d.sec { border-color: rgba(56, 189, 248, 0.72); color: var(--col-vs); }
+    .lbl-3d.flux { border-color: rgba(52, 211, 153, 0.72); color: var(--col-flux); }
+
+    .stage-top-hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .preset-btn {
+      background: rgba(9, 24, 38, 0.84);
+      border: 1px solid var(--border-soft);
+      color: #DCE7F2;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: all 0.16s ease;
+    }
+    .preset-btn:hover { border-color: var(--gold); color: #FFFFFF; }
+    .preset-btn.active { background: var(--teal); border-color: var(--gold); color: #FFFFFF; }
+
+    .type-pill {
+      pointer-events: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(9, 24, 38, 0.9);
+      border: 1px solid var(--gold);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    .type-pill.dc-warn {
+      border-color: var(--col-err);
+      color: #FECDD3;
+      background: rgba(136, 19, 55, 0.55);
+    }
+
+    .stage-bottom-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .cam-strip {
+      display: flex;
+      gap: 4px;
+      pointer-events: auto;
+      background: rgba(9, 24, 38, 0.82);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .cam-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #C7D7E6;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cam-btn:hover { color: #FFFFFF; background: rgba(31, 94, 109, 0.38); }
+    .cam-btn.active { background: var(--teal); color: #FFFFFF; border-color: rgba(182, 141, 64, 0.5); }
+    .stage-hint {
+      font-size: 11px;
+      color: rgba(215, 228, 240, 0.76);
+      background: rgba(9, 24, 38, 0.72);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .dc-banner {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(136, 19, 55, 0.88);
+      border: 1px solid var(--col-err);
+      color: #FFF1F2;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      text-align: center;
+      max-width: min(460px, 90%);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .dc-banner.show { display: block; }
+
+    /* ========== SIDEBAR ========== */
+    .sidebar {
+      background: var(--panel-bg);
+      border-left: 1px solid var(--gold-border);
+      overflow-y: auto;
+      padding: 13px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .seg-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: rgba(9, 24, 38, 0.72);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 8px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active { background: var(--teal); color: #FFFFFF; border-color: rgba(182, 141, 64, 0.55); }
+    .seg-btn.dc-active { background: #881337; color: #FFE4E6; border-color: var(--col-err); }
+
+    .eq-box {
+      background: rgba(9, 24, 38, 0.74);
+      border: 1px solid rgba(182, 141, 64, 0.4);
+      border-radius: 8px;
+      padding: 9px 10px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    .eq-main { font-size: 14px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.02em; }
+    .eq-sub { font-size: 12px; color: var(--gold-bright); margin-top: 4px; }
+    .eq-detail { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
+    .metric {
+      background: rgba(9, 24, 38, 0.58);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+    .metric-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; margin-top: 1px; color: #FFFFFF; }
+    .metric-val.vp { color: var(--col-vp); }
+    .metric-val.vs { color: var(--col-vs); }
+    .metric-val.flux { color: var(--col-flux); }
+    .metric-val.loss { color: var(--col-err); }
+
+    .scope-wrap {
+      background: #07131E;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 4px;
+    }
+    #scope-canvas { width: 100%; height: 126px; display: block; }
+    .scope-legend { display: flex; gap: 10px; justify-content: center; font-size: 10.5px; color: var(--muted); margin-top: 5px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+    .ctrl-row { margin-bottom: 9px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 3px; }
+    .ctrl-head span:first-child { color: #DCE7F2; font-weight: 500; }
+    .ctrl-val { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--gold-bright); }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; height: 5px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #DCE7F2;
+      padding: 5px 0;
+    }
+    .toggle-row input[type="checkbox"] { accent-color: var(--teal-light); width: 16px; height: 16px; cursor: pointer; }
+
+    .play-bar { display: grid; grid-template-columns: 1fr auto; gap: 7px; margin-bottom: 8px; }
+    .btn-primary {
+      background: var(--teal);
+      border: 1px solid rgba(182, 141, 64, 0.55);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--teal-light); }
+
+    .predict-card { border-color: var(--gold); background: rgba(182, 141, 64, 0.12); display: none; }
+    .predict-card.open { display: block; }
+    .predict-q { font-size: 12px; line-height: 1.45; color: #F8FAFC; margin-bottom: 8px; }
+    .predict-opts { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .pred-opt {
+      flex: 1 1 30%;
+      background: rgba(9, 24, 38, 0.78);
+      border: 1px solid var(--border-soft);
+      color: #DCE7F2;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .pred-opt.selected { border-color: var(--gold-bright); background: var(--teal); color: #FFFFFF; }
+    .pred-input-row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
+    .pred-input-row input {
+      flex: 1;
+      background: rgba(9, 24, 38, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 8px;
+    }
+    .pred-feedback { font-size: 11.5px; line-height: 1.45; color: #E2E8F0; margin-top: 6px; }
+    .syllabus-note { font-size: 11px; line-height: 1.48; color: var(--muted); }
+    .syllabus-note strong { color: #E2E8F0; }
+
+    /* ========== STANDARDIZED c-suitetraining.com FOOTER ========== */
+    .mu-site-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      min-height: 38px;
+      padding: 8px 18px;
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      background: #091826;
+      border-top: 1px solid rgba(182, 141, 64, 0.35);
+      color: rgba(238, 244, 250, 0.78);
+      font-size: 12px;
+      z-index: 30;
+    }
+    .mu-site-footer strong { color: #FFFFFF; font-weight: 600; }
+    .mu-footer-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+    .mu-footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .mu-footer-links a { color: #C6D5E3; text-decoration: none; font-size: 12px; transition: color 0.15s ease; }
+    .mu-footer-links a:hover { color: #E4C06E; }
+
+    @media (max-width: 1080px) {
+      .mu-nav a.hide-md, .mu-brand-sub { display: none; }
+    }
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+      .mu-nav, .mu-nav-sep { display: none; }
+      .mobile-drawer-btn { display: inline-flex; }
+      .sidebar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(352px, 92vw);
+        transform: translateX(100%);
+        transition: transform 0.24s ease;
+        z-index: 25;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .stage-hint { display: none; }
+      .mu-site-header { padding: 8px 12px; gap: 8px; min-height: 52px; }
+      .mu-badge { width: 34px; height: 34px; flex: 0 0 34px; font-size: 13px; border-radius: 8px; }
+      .mu-brand-title { font-size: 14px; }
+      .mu-site-footer { justify-content: center; text-align: center; padding: 7px 12px; font-size: 11px; }
+      .mu-footer-left { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ========== STANDARDIZED HEADER ========== -->
+    <header class="mu-site-header">
+      <a class="mu-brand" href="/" title="Muhammad Umair Iqbal — Educator Portfolio">
+        <div class="mu-badge" aria-hidden="true">MU</div>
+        <div class="mu-brand-text">
+          <span class="mu-brand-title">3D Transformer Lab</span>
+          <span class="mu-brand-sub">Step-Up &amp; Step-Down &middot; Flux &amp; Turns Ratio &middot; c-suitetraining.com</span>
+        </div>
+      </a>
+
+      <div class="mu-header-right">
+        <nav class="mu-nav" aria-label="Portfolio navigation">
+          <a href="/">Home</a>
+          <a href="/#about" class="hide-md">About / CV</a>
+          <a href="/#library/physics">Physics Library</a>
+        </nav>
+        <span class="mu-nav-sep" aria-hidden="true"></span>
+        <button id="btn-labels" class="hdr-btn active" type="button" title="Toggle 3D Labels (L)">Labels</button>
+        <button id="btn-predict" class="hdr-btn predict-btn" type="button" title="Hide &amp; Predict Quiz Mode (H)">Hide &amp; Predict</button>
+        <button id="btn-drawer" class="hdr-btn mobile-drawer-btn" type="button" aria-label="Toggle Controls">Controls</button>
+      </div>
+    </header>
+
+    <!-- ========== WORKSPACE ========== -->
+    <main class="workspace">
+      <section class="stage-wrap" aria-label="Interactive 3D Step-Up and Step-Down Transformer">
+        <div id="canvas-container"></div>
+        <div id="labels-layer"></div>
+
+        <div class="stage-top-hud">
+          <div class="preset-strip" role="group" aria-label="Transformer presets">
+            <button type="button" class="preset-btn active" data-preset="stepdown">Step-Down (240V &rarr; 12V)</button>
+            <button type="button" class="preset-btn" data-preset="stepup">Step-Up (240V &rarr; 720V)</button>
+            <button type="button" class="preset-btn" data-preset="isolate">Isolating (1:1)</button>
+            <button type="button" class="preset-btn" data-preset="grid">Grid Demo (25V &rarr; 400V)</button>
+          </div>
+          <div id="hud-type-badge" class="type-pill">STEP-DOWN &middot; 20 : 1</div>
+        </div>
+
+        <div id="dc-banner" class="dc-banner" role="alert">
+          Steady DC Input: Constant magnetic flux (d&Phi;/dt = 0) &rarr; Zero induced EMF (V<sub>s</sub> = 0 V)! Switch back to AC to restore electromagnetic induction.
+        </div>
+
+        <div class="stage-bottom-bar">
+          <div class="cam-strip" role="group" aria-label="Camera presets">
+            <button type="button" class="cam-btn active" data-cam="1">1 Lab</button>
+            <button type="button" class="cam-btn" data-cam="2">2 Front</button>
+            <button type="button" class="cam-btn" data-cam="3">3 Top</button>
+            <button type="button" class="cam-btn" data-cam="4">4 Flux</button>
+          </div>
+          <div class="stage-hint">Drag to orbit &middot; Scroll to zoom &middot; Space Play/Pause &middot; L Labels &middot; H Predict &middot; R Reset</div>
+        </div>
+      </section>
+
+      <!-- ========== CONTROLS & LIVE RATIO PANEL ========== -->
+      <aside id="sidebar" class="sidebar" aria-label="Transformer controls and readouts">
+
+        <!-- Hide & Predict Card -->
+        <div id="predict-panel" class="card predict-card">
+          <div class="card-title"><span>Hide &amp; Predict Challenge</span></div>
+          <p class="predict-q">
+            Outputs are hidden. Given the supply mode, <strong>V<sub>p</sub></strong>, <strong>N<sub>p</sub></strong>, and <strong>N<sub>s</sub></strong>, classify this transformer and estimate the ideal RMS secondary voltage <strong>V<sub>s</sub></strong>.
+          </p>
+          <div class="predict-opts">
+            <button type="button" class="pred-opt" data-guess="STEP-UP">Step-Up</button>
+            <button type="button" class="pred-opt" data-guess="STEP-DOWN">Step-Down</button>
+            <button type="button" class="pred-opt" data-guess="ISOLATING">Isolating 1:1</button>
+          </div>
+          <div class="pred-input-row">
+            <input id="predict-guess-vs" type="number" step="0.1" placeholder="Predicted Vs (V)" aria-label="Predicted secondary voltage in volts" />
+            <button id="predict-check" type="button" class="btn-primary">Check</button>
+          </div>
+          <div id="predict-feedback" class="pred-feedback"></div>
+        </div>
+
+        <!-- Live Transformation Ratio Panel -->
+        <div class="card">
+          <div class="card-title">
+            <span>Transformation Ratio Panel</span>
+            <span id="hud-mode-tag" style="color:var(--col-flux);font-family:var(--font-mono);">IDEAL (100%)</span>
+          </div>
+          <div class="eq-box">
+            <div class="eq-main">V<sub>p</sub> / V<sub>s</sub> = N<sub>p</sub> / N<sub>s</sub></div>
+            <div id="eq-sub" class="eq-sub">240 V / 12.0 V = 1000 / 50</div>
+            <div id="eq-detail" class="eq-detail">Ratio N<sub>s</sub> / N<sub>p</sub> = 0.050 &middot; V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub></div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-lbl">Primary V<sub>p</sub></div>
+              <div id="hud-vp" class="metric-val vp">240.0 V</div>
+            </div>
+            <div class="metric">
+              <div class="metric-lbl">Secondary V<sub>s</sub></div>
+              <div id="hud-vs" class="metric-val vs">12.0 V</div>
+            </div>
+            <div class="metric">
+              <div class="metric-lbl">Primary I<sub>p</sub></div>
+              <div id="hud-ip" class="metric-val vp">0.05 A</div>
+            </div>
+            <div class="metric">
+              <div class="metric-lbl">Secondary I<sub>s</sub></div>
+              <div id="hud-is" class="metric-val vs">1.00 A</div>
+            </div>
+            <div class="metric">
+              <div class="metric-lbl">Input Power P<sub>p</sub></div>
+              <div id="hud-pp" class="metric-val">12.0 W</div>
+            </div>
+            <div class="metric">
+              <div class="metric-lbl">Output / Loss</div>
+              <div id="hud-ps" class="metric-val flux">12.0 W</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Oscilloscope -->
+        <div class="card">
+          <div class="card-title"><span>Live Waveforms &amp; Core Flux (&Phi;)</span></div>
+          <div class="scope-wrap">
+            <canvas id="scope-canvas" aria-label="Oscilloscope plotting Vp, Vs, and magnetic flux"></canvas>
+          </div>
+          <div class="scope-legend">
+            <span><i class="dot" style="background:var(--col-vp)"></i>V<sub>p</sub>(t)</span>
+            <span><i class="dot" style="background:var(--col-vs)"></i>V<sub>s</sub>(t)</span>
+            <span><i class="dot" style="background:var(--col-flux)"></i>&Phi;(t) (90&deg; lag)</span>
+          </div>
+        </div>
+
+        <!-- Coils & Supply Controls -->
+        <div class="card">
+          <div class="card-title"><span>Coils &amp; Supply</span></div>
+          <div class="seg-switch" role="tablist" aria-label="Supply type">
+            <button id="btn-mode-ac" type="button" class="seg-btn active" role="tab" aria-selected="true">AC Supply (~)</button>
+            <button id="btn-mode-dc" type="button" class="seg-btn" role="tab" aria-selected="false">Steady DC (=)</button>
+          </div>
+
+          <div class="play-bar">
+            <button id="btn-play" type="button" class="btn-primary">&#9208; Pause Flux</button>
+            <button id="btn-reset" type="button" class="hdr-btn" title="Reset camera and defaults (R)">&#8634; Reset</button>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Primary Turns (N<sub>p</sub>)</span><span id="val-np" class="ctrl-val">1000</span></div>
+            <input id="input-np" type="range" min="50" max="1600" step="50" value="1000" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Secondary Turns (N<sub>s</sub>)</span><span id="val-ns" class="ctrl-val">50</span></div>
+            <input id="input-ns" type="range" min="50" max="1600" step="50" value="50" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Input Voltage (V<sub>p</sub>)</span><span id="val-vp" class="ctrl-val">240 V</span></div>
+            <input id="input-vp" type="range" min="10" max="500" step="5" value="240" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>AC Frequency (f)</span><span id="val-freq" class="ctrl-val">50 Hz</span></div>
+            <input id="input-freq" type="range" min="10" max="100" step="5" value="50" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Load Resistance (R<sub>L</sub>)</span><span id="val-load" class="ctrl-val">12 &Omega;</span></div>
+            <input id="input-load" type="range" min="4" max="200" step="2" value="12" />
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Animation Speed</span><span id="val-speed" class="ctrl-val">1.0&times;</span></div>
+            <input id="input-speed" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+          </div>
+
+          <div class="toggle-row">
+            <span>Ideal Transformer (100% &eta;)</span>
+            <input id="toggle-ideal" type="checkbox" checked />
+          </div>
+          <div id="eff-row" class="ctrl-row" style="display:none;margin-top:4px;">
+            <div class="ctrl-head"><span>Real Efficiency (&eta;)</span><span id="val-eff" class="ctrl-val">92%</span></div>
+            <input id="input-eff" type="range" min="60" max="99" step="1" value="92" />
+          </div>
+          <div class="toggle-row">
+            <span>Translucent Core Cutaway</span>
+            <input id="toggle-cutaway" type="checkbox" />
+          </div>
+          <div class="toggle-row">
+            <span>Show Flux Pulses (&Phi;)</span>
+            <input id="toggle-flux" type="checkbox" checked />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Syllabus Takeaways</span></div>
+          <p class="syllabus-note">
+            <strong>Why AC only?</strong> A steady DC input creates constant flux (d&Phi;/dt = 0), so no EMF is induced in the secondary coil.<br />
+            <strong>Why laminated soft iron?</strong> Soft iron channels magnetic flux efficiently and reverses magnetization easily; thin insulated laminations suppress eddy-current heating.<br />
+            <strong>Grid transmission:</strong> Stepping voltage up reduces current (I = P / V), cutting cable heat loss (P<sub>loss</sub> = I&sup2;R).
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ========== STANDARDIZED FOOTER ========== -->
+    <footer class="mu-site-footer">
+      <div class="mu-footer-left">
+        <span>Prepared by <strong>Muhammad Umair Iqbal</strong> &middot; c-suitetraining.com &middot; 2026</span>
+      </div>
+      <div class="mu-footer-links">
+        <a href="/">Home</a>
+        <a href="/#about">About / CV</a>
+        <a href="/#library/physics">Physics Library</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ---------- STATE ----------
+    const state = {
+      np: 1000,
+      ns: 50,
+      vp: 240,
+      freq: 50,
+      loadR: 12,
+      speed: 1.0,
+      ideal: true,
+      eff: 92,
+      acMode: true,
+      playing: true,
+      labels: true,
+      cutaway: false,
+      showFlux: true,
+      predictMode: false,
+      guessType: null,
+      phase: 0,
+    };
+
+    // ---------- SCENE SETUP ----------
+    const container = document.getElementById('canvas-container');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0B1D2C');
+    scene.fog = new THREE.Fog('#0B1D2C', 14, 30);
+
+    const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.1, 80);
+    camera.position.set(0.4, 3.6, 9.2);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.85, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 3.2;
+    controls.maxDistance = 18;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.update();
+
+    // Lighting
+    scene.add(new THREE.HemisphereLight('#DCEBFF', '#0F2537', 0.85));
+    const keyLight = new THREE.DirectionalLight('#FFF6E5', 1.85);
+    keyLight.position.set(6, 9, 7);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 2;
+    keyLight.shadow.camera.far = 25;
+    keyLight.shadow.camera.left = -7;
+    keyLight.shadow.camera.right = 7;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -7;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight('#53B8D8', 0.9);
+    rimLight.position.set(-7, 5, -6);
+    scene.add(rimLight);
+
+    // Lab bench & grid
+    const grid = new THREE.GridHelper(22, 22, '#24526A', '#133044');
+    grid.position.y = -0.02;
+    scene.add(grid);
+
+    const bench = new THREE.Mesh(
+      new THREE.BoxGeometry(10.6, 0.25, 3.6),
+      new THREE.MeshStandardMaterial({ color: '#102638', roughness: 0.72, metalness: 0.25 })
+    );
+    bench.position.set(0, 0.125, 0);
+    bench.receiveShadow = true;
+    scene.add(bench);
+
+    const trim = new THREE.Mesh(
+      new THREE.BoxGeometry(10.64, 0.03, 3.64),
+      new THREE.MeshStandardMaterial({ color: '#B68D40', roughness: 0.42, metalness: 0.75 })
+    );
+    trim.position.set(0, 0.25, 0);
+    scene.add(trim);
+
+    // ---------- PROCEDURAL LAMINATED IRON TEXTURE ----------
+    function makeLaminationTexture() {
+      const cv = document.createElement('canvas');
+      cv.width = 128;
+      cv.height = 128;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#4B5866';
+      ctx.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 128; i += 8) {
+        ctx.fillStyle = i % 16 === 0 ? '#5D6C7C' : '#3E4A56';
+        ctx.fillRect(0, i, 128, 6);
+        ctx.fillStyle = '#1B242E';
+        ctx.fillRect(0, i + 6, 128, 2);
+      }
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 2);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // ---------- LAMINATED SOFT-IRON CORE ----------
+    const coreMat = new THREE.MeshStandardMaterial({
+      map: makeLaminationTexture(),
+      color: '#9BA9B8',
+      roughness: 0.44,
+      metalness: 0.72,
+      transparent: false,
+      opacity: 1.0,
+    });
+    const coreGroup = new THREE.Group();
+    [
+      { w: 4.6, h: 0.72, d: 0.76, x: 0, y: 0.61 },
+      { w: 4.6, h: 0.72, d: 0.76, x: 0, y: 3.09 },
+      { w: 0.72, h: 1.76, d: 0.76, x: -1.94, y: 1.85 },
+      { w: 0.72, h: 1.76, d: 0.76, x: 1.94, y: 1.85 },
+    ].forEach((p) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(p.w, p.h, p.d), coreMat);
+      m.position.set(p.x, p.y, 0);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      coreGroup.add(m);
+    });
+    scene.add(coreGroup);
+
+    // Insulated bobbin flanges
+    const bobbinMat = new THREE.MeshStandardMaterial({ color: '#1E2E3E', roughness: 0.65, metalness: 0.15 });
+    [-1.94, 1.94].forEach((bx) => {
+      [1.06, 2.64].forEach((by) => {
+        const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.73, 0.73, 0.06, 36), bobbinMat);
+        fl.position.set(bx, by, 0);
+        coreGroup.add(fl);
+      });
+    });
+
+    // ---------- DYNAMIC HELICAL COILS ----------
+    const primGroup = new THREE.Group();
+    const secGroup = new THREE.Group();
+    scene.add(primGroup, secGroup);
+
+    const primMat = new THREE.MeshStandardMaterial({
+      color: '#D99A4E',
+      roughness: 0.28,
+      metalness: 0.85,
+      emissive: '#5C3B0C',
+      emissiveIntensity: 0.15,
+    });
+    const secMat = new THREE.MeshStandardMaterial({
+      color: '#3CA4CE',
+      roughness: 0.28,
+      metalness: 0.82,
+      emissive: '#0B3A54',
+      emissiveIntensity: 0.15,
+    });
+
+    function disposeGroup(grp) {
+      while (grp.children.length) {
+        const ch = grp.children.pop();
+        if (ch.geometry) ch.geometry.dispose();
+      }
+    }
+
+    function buildHelicalCoil(targetGroup, limbX, nTurns, material, leadSign) {
+      disposeGroup(targetGroup);
+      const visTurns = Math.round(3 + ((nTurns - 50) / 1550) * 15);
+      const yStart = 1.13;
+      const yEnd = 2.57;
+      const span = yEnd - yStart;
+      const pitch = span / visTurns;
+      const tubeR = Math.min(0.044, Math.max(0.022, pitch * 0.34));
+      const r = 0.62;
+      const stepsPerTurn = 18;
+      const totalPts = visTurns * stepsPerTurn;
+      const pts = [];
+      for (let i = 0; i <= totalPts; i++) {
+        const a = (i / stepsPerTurn) * Math.PI * 2 + (leadSign < 0 ? Math.PI : 0);
+        const y = yStart + (i / totalPts) * span;
+        pts.push(new THREE.Vector3(limbX + Math.cos(a) * r, y, Math.sin(a) * r));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const geom = new THREE.TubeGeometry(curve, Math.max(96, visTurns * 20), tubeR, 10, false);
+      const coil = new THREE.Mesh(geom, material);
+      coil.castShadow = true;
+      targetGroup.add(coil);
+
+      // Lead wires to supply box (left) or load socket (right)
+      const tx = limbX + leadSign * r;
+      const unitX = leadSign * 4.2;
+      const targetEdgeX = unitX - leadSign * 0.45;
+      const topPts = [
+        new THREE.Vector3(tx, yEnd, 0),
+        new THREE.Vector3(limbX + leadSign * 1.12, yEnd, 0),
+        new THREE.Vector3(targetEdgeX, 1.32, 0.14),
+      ];
+      const botPts = [
+        new THREE.Vector3(tx, yStart, 0),
+        new THREE.Vector3(limbX + leadSign * 1.12, yStart, 0),
+        new THREE.Vector3(targetEdgeX, 0.86, 0.14),
+      ];
+      [topPts, botPts].forEach((arr) => {
+        const lc = new THREE.CatmullRomCurve3(arr);
+        const lm = new THREE.Mesh(new THREE.TubeGeometry(lc, 24, 0.028, 8, false), material);
+        lm.castShadow = true;
+        targetGroup.add(lm);
+      });
+    }
+
+    function rebuildCoils() {
+      buildHelicalCoil(primGroup, -1.94, state.np, primMat, -1);
+      buildHelicalCoil(secGroup, 1.94, state.ns, secMat, 1);
+    }
+    rebuildCoils();
+
+    // ---------- SUPPLY BOX (LEFT) WITH DYNAMIC AC/DC SCREEN ----------
+    const sourceBox = new THREE.Mesh(
+      new THREE.BoxGeometry(1.18, 1.35, 1.15),
+      new THREE.MeshStandardMaterial({ color: '#1A3A54', roughness: 0.48, metalness: 0.35 })
+    );
+    sourceBox.position.set(-4.2, 0.94, 0);
+    sourceBox.castShadow = true;
+    scene.add(sourceBox);
+
+    const supplyCv = document.createElement('canvas');
+    supplyCv.width = 256;
+    supplyCv.height = 128;
+    const supplyTex = new THREE.CanvasTexture(supplyCv);
+    supplyTex.colorSpace = THREE.SRGBColorSpace;
+    const supplyScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.94, 0.47),
+      new THREE.MeshBasicMaterial({ map: supplyTex })
+    );
+    supplyScreen.position.set(-4.2, 1.18, 0.585);
+    scene.add(supplyScreen);
+
+    function drawSupplyBadge() {
+      const ctx = supplyCv.getContext('2d');
+      ctx.fillStyle = '#091826';
+      ctx.fillRect(0, 0, 256, 128);
+      ctx.strokeStyle = state.acMode ? '#E4C06E' : '#FB7185';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      if (state.acMode) {
+        for (let x = 28; x <= 228; x += 2) {
+          const t = ((x - 28) / 200) * Math.PI * 2;
+          const y = 58 - Math.sin(t) * 26;
+          if (x === 28) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+      } else {
+        ctx.moveTo(32, 46); ctx.lineTo(224, 46);
+        ctx.moveTo(32, 68); ctx.lineTo(74, 68);
+        ctx.moveTo(106, 68); ctx.lineTo(148, 68);
+        ctx.moveTo(180, 68); ctx.lineTo(224, 68);
+      }
+      ctx.stroke();
+      ctx.fillStyle = state.acMode ? '#E4C06E' : '#FECDD3';
+      ctx.font = 'bold 21px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.acMode ? 'AC SUPPLY (~)' : 'STEADY DC (=)', 128, 112);
+      supplyTex.needsUpdate = true;
+    }
+    drawSupplyBadge();
+
+    // ---------- LOAD SOCKET & BULB (RIGHT) ----------
+    const socket = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.46, 0.52, 1.1, 28),
+      new THREE.MeshStandardMaterial({ color: '#1A3A54', roughness: 0.45, metalness: 0.45 })
+    );
+    socket.position.set(4.2, 0.8, 0);
+    socket.castShadow = true;
+    scene.add(socket);
+
+    const neck = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.24, 0.3, 0.22, 24),
+      new THREE.MeshStandardMaterial({ color: '#94A3B8', roughness: 0.32, metalness: 0.85 })
+    );
+    neck.position.set(4.2, 1.38, 0);
+    scene.add(neck);
+
+    const bulbMat = new THREE.MeshStandardMaterial({
+      color: '#EAF6FF',
+      emissive: '#FFE082',
+      emissiveIntensity: 0.6,
+      roughness: 0.14,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.82,
+    });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.48, 32, 24), bulbMat);
+    bulb.position.set(4.2, 1.78, 0);
+    scene.add(bulb);
+
+    const bulbLight = new THREE.PointLight('#FFD56B', 1.4, 6.5, 1.6);
+    bulbLight.position.set(4.2, 1.82, 0.15);
+    scene.add(bulbLight);
+
+    // ---------- MAGNETIC FLUX PULSES ALONG CORE LOOP ----------
+    const fluxGroup = new THREE.Group();
+    scene.add(fluxGroup);
+
+    function buildClosedRectLoop(x0, x1, y0, y1, r) {
+      const pts = [];
+      const addArc = (cx, cy, a0, a1) => {
+        for (let i = 0; i <= 6; i++) {
+          const a = a0 + ((a1 - a0) * i) / 6;
+          pts.push(new THREE.Vector3(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 0));
+        }
+      };
+      addArc(x0 + r, y1 - r, Math.PI, Math.PI * 0.5);
+      addArc(x1 - r, y1 - r, Math.PI * 0.5, 0);
+      addArc(x1 - r, y0 + r, 0, -Math.PI * 0.5);
+      addArc(x0 + r, y0 + r, -Math.PI * 0.5, -Math.PI);
+      return new THREE.CatmullRomCurve3(pts, true);
+    }
+
+    const fluxCurve = buildClosedRectLoop(-1.94, 1.94, 0.61, 3.09, 0.24);
+    const fluxTube = new THREE.Mesh(
+      new THREE.TubeGeometry(fluxCurve, 96, 0.042, 10, true),
+      new THREE.MeshBasicMaterial({ color: '#34D399', transparent: true, opacity: 0.42 })
+    );
+    fluxGroup.add(fluxTube);
+
+    const fluxCones = [];
+    const coneGeo = new THREE.ConeGeometry(0.11, 0.26, 12);
+    coneGeo.rotateX(Math.PI / 2);
+    const fluxConeMat = new THREE.MeshBasicMaterial({ color: '#6EE7B7', transparent: true, opacity: 0.92 });
+    const NUM_PULSES = 16;
+    for (let i = 0; i < NUM_PULSES; i++) {
+      const c = new THREE.Mesh(coneGeo, fluxConeMat);
+      fluxGroup.add(c);
+      fluxCones.push(c);
+    }
+    let fluxScroll = 0;
+
+    // ---------- 2D HTML LABELS ----------
+    const labelsLayer = document.getElementById('labels-layer');
+    const labelDefs = [
+      { text: 'Primary Coil (Np)', cls: 'prim', pos: new THREE.Vector3(-1.94, 2.86, 0.62) },
+      { text: 'Secondary Coil (Ns)', cls: 'sec', pos: new THREE.Vector3(1.94, 2.86, 0.62) },
+      { text: 'Laminated Soft-Iron Core', cls: '', pos: new THREE.Vector3(0, 3.56, 0.35) },
+      { text: 'Magnetic Flux (Φ)', cls: 'flux', pos: new THREE.Vector3(0, 0.92, 0.42) },
+      { text: 'Supply Input (Vp)', cls: 'prim', pos: new THREE.Vector3(-4.2, 1.82, 0.45) },
+      { text: 'Load Output (Vs)', cls: 'sec', pos: new THREE.Vector3(4.2, 2.48, 0.2) },
+    ];
+    const labelEls = labelDefs.map((d) => {
+      const el = document.createElement('div');
+      el.className = 'lbl-3d ' + d.cls;
+      el.textContent = d.text;
+      labelsLayer.appendChild(el);
+      return { el, pos: d.pos };
+    });
+    const tmpVec = new THREE.Vector3();
+
+    function updateLabels() {
+      labelsLayer.style.display = state.labels ? 'block' : 'none';
+      if (!state.labels) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      labelEls.forEach((item) => {
+        tmpVec.copy(item.pos).project(camera);
+        if (tmpVec.z > 1) { item.el.style.opacity = '0'; return; }
+        item.el.style.left = ((tmpVec.x * 0.5 + 0.5) * w) + 'px';
+        item.el.style.top = ((-tmpVec.y * 0.5 + 0.5) * h) + 'px';
+        item.el.style.opacity = '1';
+      });
+    }
+
+    // ---------- PHYSICS ENGINE ----------
+    function computePhysics() {
+      const ratio = state.ns / state.np;
+      const eta = state.ideal ? 1.0 : state.eff / 100;
+      let type = 'ISOLATING';
+      if (state.ns > state.np) type = 'STEP-UP';
+      else if (state.ns < state.np) type = 'STEP-DOWN';
+
+      if (!state.acMode) {
+        return { ratio, eta, vs: 0, vsIdeal: 0, is: 0, ps: 0, pp: 0, ip: 0, loss: 0, type };
+      }
+
+      const vsIdeal = state.vp * ratio;
+      const vs = state.ideal ? vsIdeal : vsIdeal * Math.sqrt(eta);
+      const is = vs / state.loadR;
+      const ps = vs * is;
+      const pp = ps / eta;
+      const ip = pp / state.vp;
+      const loss = pp - ps;
+      return { ratio, eta, vs, vsIdeal, is, ps, pp, ip, loss, type };
+    }
+
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+    function updateUI() {
+      const p = computePhysics();
+      const d = gcd(state.np, state.ns);
+      const simpP = state.np / d;
+      const simpS = state.ns / d;
+
+      document.getElementById('val-np').textContent = state.np;
+      document.getElementById('val-ns').textContent = state.ns;
+      document.getElementById('val-vp').textContent = state.vp + ' V';
+      document.getElementById('val-freq').textContent = state.acMode ? (state.freq + ' Hz') : '0 Hz (DC)';
+      document.getElementById('val-load').textContent = state.loadR + ' Ω';
+      document.getElementById('val-speed').textContent = state.speed.toFixed(1) + '×';
+      document.getElementById('val-eff').textContent = state.eff + '%';
+      document.getElementById('eff-row').style.display = state.ideal ? 'none' : 'block';
+      document.getElementById('input-freq').disabled = !state.acMode;
+      document.getElementById('hud-mode-tag').textContent = !state.acMode ? 'DC (dΦ/dt = 0)' : (state.ideal ? 'IDEAL (100%)' : `REAL (${state.eff}% η)`);
+      document.getElementById('hud-vp').textContent = state.vp.toFixed(1) + ' V';
+
+      const acBtn = document.getElementById('btn-mode-ac');
+      const dcBtn = document.getElementById('btn-mode-dc');
+      acBtn.classList.toggle('active', state.acMode);
+      acBtn.setAttribute('aria-selected', state.acMode ? 'true' : 'false');
+      dcBtn.classList.toggle('dc-active', !state.acMode);
+      dcBtn.setAttribute('aria-selected', !state.acMode ? 'true' : 'false');
+
+      const dcBanner = document.getElementById('dc-banner');
+      dcBanner.classList.toggle('show', !state.acMode);
+
+      const badge = document.getElementById('hud-type-badge');
+      badge.classList.toggle('dc-warn', !state.acMode);
+
+      const eqSub = document.getElementById('eq-sub');
+      const eqDetail = document.getElementById('eq-detail');
+      const elVs = document.getElementById('hud-vs');
+      const elIp = document.getElementById('hud-ip');
+      const elIs = document.getElementById('hud-is');
+      const elPp = document.getElementById('hud-pp');
+      const elPs = document.getElementById('hud-ps');
+
+      if (state.predictMode) {
+        badge.textContent = 'PREDICT MODE · ? : ?';
+        eqSub.textContent = `${state.vp} V / ? V = ${state.np} / ${state.ns}`;
+        eqDetail.textContent = state.acMode
+          ? 'Classify transformer type & solve for Vs'
+          : 'Hint: What happens to dΦ/dt under steady DC?';
+        elVs.textContent = '??.? V';
+        elIp.textContent = '?.?? A';
+        elIs.textContent = '?.?? A';
+        elPp.textContent = '??.? W';
+        elPs.textContent = '??.? W';
+      } else if (!state.acMode) {
+        badge.textContent = 'NO INDUCTION · DC';
+        eqSub.textContent = 'dΦ / dt = 0  ⇒  Vs = 0.0 V';
+        eqDetail.textContent = 'Faraday’s Law requires a changing magnetic flux';
+        elVs.textContent = '0.0 V';
+        elIp.textContent = '— (DC)';
+        elIs.textContent = '0.00 A';
+        elPp.textContent = '—';
+        elPs.textContent = '0.0 W';
+      } else {
+        badge.textContent = `${p.type} · ${simpP} : ${simpS}`;
+        eqSub.textContent = `${state.vp} V / ${p.vsIdeal.toFixed(1)} V = ${state.np} / ${state.ns}`;
+        eqDetail.textContent = state.ideal
+          ? `Ratio Ns/Np = ${p.ratio.toFixed(3)} · VpIp = VsIs`
+          : `Ideal Vs = ${p.vsIdeal.toFixed(1)} V · Loss = ${p.loss.toFixed(1)} W (copper + eddy)`;
+        elVs.textContent = p.vs.toFixed(1) + ' V';
+        elIp.textContent = p.ip.toFixed(2) + ' A';
+        elIs.textContent = p.is.toFixed(2) + ' A';
+        elPp.textContent = p.pp.toFixed(1) + ' W';
+        elPs.textContent = state.ideal ? p.ps.toFixed(1) + ' W' : `${p.ps.toFixed(1)} W (−${p.loss.toFixed(1)}W)`;
+      }
+
+      coreMat.transparent = state.cutaway;
+      coreMat.opacity = state.cutaway ? 0.28 : 1.0;
+      coreMat.depthWrite = !state.cutaway;
+      fluxGroup.visible = state.showFlux;
+    }
+
+    // ---------- HIGH-DPI OSCILLOSCOPE ----------
+    const scopeCv = document.getElementById('scope-canvas');
+    const sCtx = scopeCv.getContext('2d');
+    function resizeScope() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = scopeCv.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        scopeCv.width = Math.round(rect.width * dpr);
+        scopeCv.height = Math.round(rect.height * dpr);
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    resizeScope();
+
+    function drawScope(p) {
+      const rect = scopeCv.getBoundingClientRect();
+      const w = rect.width || 330;
+      const h = rect.height || 126;
+      sCtx.clearRect(0, 0, w, h);
+      sCtx.fillStyle = '#07131E';
+      sCtx.fillRect(0, 0, w, h);
+
+      // Grid lines
+      sCtx.strokeStyle = 'rgba(148, 184, 218, 0.14)';
+      sCtx.lineWidth = 1;
+      for (let x = 0; x <= w; x += w / 8) {
+        sCtx.beginPath(); sCtx.moveTo(x, 0); sCtx.lineTo(x, h); sCtx.stroke();
+      }
+      sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2); sCtx.stroke();
+
+      if (!state.acMode) {
+        // Constant DC Vp, constant flux Φ, flat 0 V secondary
+        sCtx.strokeStyle = '#E4C06E';
+        sCtx.lineWidth = 2.0;
+        sCtx.beginPath(); sCtx.moveTo(0, h * 0.24); sCtx.lineTo(w, h * 0.24); sCtx.stroke();
+
+        sCtx.setLineDash([4, 3]);
+        sCtx.strokeStyle = '#34D399';
+        sCtx.lineWidth = 1.6;
+        sCtx.beginPath(); sCtx.moveTo(0, h * 0.34); sCtx.lineTo(w, h * 0.34); sCtx.stroke();
+        sCtx.setLineDash([]);
+
+        if (!state.predictMode) {
+          sCtx.strokeStyle = '#38BDF8';
+          sCtx.lineWidth = 2.2;
+          sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2); sCtx.stroke();
+        }
+        return;
+      }
+
+      const maxV = Math.max(state.vp, state.predictMode ? state.vp : p.vs, 1);
+      const ampVp = (state.vp / maxV) * (h * 0.36);
+      const ampVs = state.predictMode ? 0 : (p.vs / maxV) * (h * 0.36);
+      const ampFlux = h * 0.28;
+      const cycles = 2.0 * (state.freq / 50);
+
+      // Flux Φ(t) lagging by 90°
+      sCtx.setLineDash([4, 3]);
+      sCtx.strokeStyle = '#34D399';
+      sCtx.lineWidth = 1.6;
+      sCtx.beginPath();
+      for (let x = 0; x <= w; x += 2) {
+        const th = (x / w) * cycles * Math.PI * 2 - state.phase;
+        const y = h / 2 - Math.sin(th - Math.PI / 2) * ampFlux;
+        if (x === 0) sCtx.moveTo(x, y); else sCtx.lineTo(x, y);
+      }
+      sCtx.stroke();
+      sCtx.setLineDash([]);
+
+      // Primary Vp(t)
+      sCtx.strokeStyle = '#E4C06E';
+      sCtx.lineWidth = 2.0;
+      sCtx.beginPath();
+      for (let x = 0; x <= w; x += 2) {
+        const th = (x / w) * cycles * Math.PI * 2 - state.phase;
+        const y = h / 2 - Math.sin(th) * ampVp;
+        if (x === 0) sCtx.moveTo(x, y); else sCtx.lineTo(x, y);
+      }
+      sCtx.stroke();
+
+      // Secondary Vs(t)
+      if (!state.predictMode) {
+        sCtx.strokeStyle = '#38BDF8';
+        sCtx.lineWidth = 2.0;
+        sCtx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const th = (x / w) * cycles * Math.PI * 2 - state.phase;
+          const y = h / 2 - Math.sin(th) * ampVs;
+          if (x === 0) sCtx.moveTo(x, y); else sCtx.lineTo(x, y);
+        }
+        sCtx.stroke();
+      }
+    }
+
+    // ---------- CAMERA PRESETS (WITH SMOOTH LERP) ----------
+    const camPresets = {
+      '1': { pos: new THREE.Vector3(0.4, 3.6, 9.2), target: new THREE.Vector3(0, 1.85, 0) },
+      '2': { pos: new THREE.Vector3(0, 1.9, 9.6), target: new THREE.Vector3(0, 1.85, 0) },
+      '3': { pos: new THREE.Vector3(0, 9.2, 1.2), target: new THREE.Vector3(0, 1.6, 0) },
+      '4': { pos: new THREE.Vector3(0.2, 2.2, 4.9), target: new THREE.Vector3(0, 1.85, 0) },
+    };
+    let camLerpTarget = null;
+    controls.addEventListener('start', () => { camLerpTarget = null; });
+
+    function setCam(id, instant = false) {
+      const c = camPresets[id] || camPresets['1'];
+      if (instant) {
+        camera.position.copy(c.pos);
+        controls.target.copy(c.target);
+        controls.update();
+        camLerpTarget = null;
+      } else {
+        camLerpTarget = { pos: c.pos.clone(), target: c.target.clone() };
+      }
+      document.querySelectorAll('.cam-btn').forEach((b) => b.classList.toggle('active', b.dataset.cam === id));
+    }
+
+    // ---------- SCENARIO PRESETS ----------
+    const presets = {
+      stepdown: { vp: 240, np: 1000, ns: 50, loadR: 12 },
+      stepup: { vp: 240, np: 200, ns: 600, loadR: 120 },
+      isolate: { vp: 240, np: 400, ns: 400, loadR: 60 },
+      grid: { vp: 25, np: 100, ns: 1600, loadR: 160 },
+    };
+    function applyPreset(name) {
+      const pr = presets[name];
+      if (!pr) return;
+      state.vp = pr.vp; state.np = pr.np; state.ns = pr.ns; state.loadR = pr.loadR;
+      document.getElementById('input-vp').value = pr.vp;
+      document.getElementById('input-np').value = pr.np;
+      document.getElementById('input-ns').value = pr.ns;
+      document.getElementById('input-load').value = pr.loadR;
+      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === name));
+      document.getElementById('predict-feedback').textContent = '';
+      rebuildCoils();
+      updateUI();
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    const bindRange = (id, key, rebuild = false) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state[key] = parseFloat(e.target.value);
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        if (rebuild) rebuildCoils();
+        updateUI();
+      });
+    };
+    bindRange('input-np', 'np', true);
+    bindRange('input-ns', 'ns', true);
+    bindRange('input-vp', 'vp', false);
+    bindRange('input-freq', 'freq', false);
+    bindRange('input-load', 'loadR', false);
+    bindRange('input-speed', 'speed', false);
+    bindRange('input-eff', 'eff', false);
+
+    document.getElementById('btn-mode-ac').addEventListener('click', () => {
+      state.acMode = true;
+      drawSupplyBadge();
+      updateUI();
+    });
+    document.getElementById('btn-mode-dc').addEventListener('click', () => {
+      state.acMode = false;
+      drawSupplyBadge();
+      updateUI();
+    });
+
+    document.getElementById('toggle-ideal').addEventListener('change', (e) => { state.ideal = e.target.checked; updateUI(); });
+    document.getElementById('toggle-cutaway').addEventListener('change', (e) => { state.cutaway = e.target.checked; updateUI(); });
+    document.getElementById('toggle-flux').addEventListener('change', (e) => { state.showFlux = e.target.checked; updateUI(); });
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      state.playing = !state.playing;
+      document.getElementById('btn-play').textContent = state.playing ? '⏸ Pause Flux' : '▶ Play Flux';
+    });
+
+    document.getElementById('btn-labels').addEventListener('click', (e) => {
+      state.labels = !state.labels;
+      e.currentTarget.classList.toggle('active', state.labels);
+    });
+
+    const togglePredict = () => {
+      state.predictMode = !state.predictMode;
+      document.getElementById('btn-predict').classList.toggle('active', state.predictMode);
+      document.getElementById('predict-panel').classList.toggle('open', state.predictMode);
+      document.getElementById('predict-feedback').textContent = '';
+      if (state.predictMode && window.innerWidth <= 860) {
+        document.getElementById('sidebar').classList.add('open');
+      }
+      updateUI();
+    };
+    document.getElementById('btn-predict').addEventListener('click', togglePredict);
+
+    document.getElementById('btn-drawer').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.ideal = true; state.eff = 92; state.freq = 50; state.speed = 1.0;
+      state.cutaway = false; state.showFlux = true; state.predictMode = false; state.acMode = true;
+      document.getElementById('toggle-ideal').checked = true;
+      document.getElementById('toggle-cutaway').checked = false;
+      document.getElementById('toggle-flux').checked = true;
+      document.getElementById('input-eff').value = 92;
+      document.getElementById('input-freq').value = 50;
+      document.getElementById('input-speed').value = 1.0;
+      document.getElementById('btn-predict').classList.remove('active');
+      document.getElementById('predict-panel').classList.remove('open');
+      drawSupplyBadge();
+      applyPreset('stepdown');
+      setCam('1');
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+    document.querySelectorAll('.cam-btn').forEach((b) => b.addEventListener('click', () => setCam(b.dataset.cam)));
+
+    document.querySelectorAll('.pred-opt').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.guessType = b.dataset.guess;
+        document.querySelectorAll('.pred-opt').forEach((x) => x.classList.toggle('selected', x === b));
+      });
+    });
+
+    document.getElementById('predict-check').addEventListener('click', () => {
+      const p = computePhysics();
+      const raw = parseFloat(document.getElementById('predict-guess-vs').value);
+      const fb = document.getElementById('predict-feedback');
+      if (!state.acMode) {
+        const vsOk = !isNaN(raw) && Math.abs(raw) <= 0.1;
+        fb.innerHTML = `${vsOk ? '✅' : '❌'} Supply is <strong>Steady DC</strong> (dΦ/dt = 0), so induced <strong>V<sub>s</sub> = 0.0 V</strong> regardless of turns ratio.`;
+        return;
+      }
+      const typeOk = state.guessType === p.type;
+      const vsOk = !isNaN(raw) && Math.abs(raw - p.vsIdeal) <= Math.max(0.5, p.vsIdeal * 0.03);
+      fb.innerHTML = `${typeOk ? '✅' : '❌'} Type: <strong>${p.type}</strong> (${state.ns} vs ${state.np} turns).<br />`
+        + `${vsOk ? '✅' : '❌'} Exact ideal V<sub>s</sub> = ${state.vp} × (${state.ns}/${state.np}) = <strong>${p.vsIdeal.toFixed(1)} V</strong>.`;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.code === 'Space') { e.preventDefault(); document.getElementById('btn-play').click(); }
+      else if (e.key === 'l' || e.key === 'L') document.getElementById('btn-labels').click();
+      else if (e.key === 'h' || e.key === 'H') togglePredict();
+      else if (e.key === 'r' || e.key === 'R') document.getElementById('btn-reset').click();
+      else if (camPresets[e.key]) setCam(e.key);
+    });
+
+    function onResize() {
+      const w = Math.max(1, container.clientWidth);
+      const h = Math.max(1, container.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      resizeScope();
+    }
+    window.addEventListener('resize', onResize);
+
+    // ---------- ANIMATION LOOP ----------
+    const clock = new THREE.Clock();
+    const posTmp = new THREE.Vector3();
+    const tanTmp = new THREE.Vector3();
+    const lookTmp = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const p = computePhysics();
+
+      if (camLerpTarget) {
+        camera.position.lerp(camLerpTarget.pos, 0.1);
+        controls.target.lerp(camLerpTarget.target, 0.1);
+        if (camera.position.distanceTo(camLerpTarget.pos) < 0.03) camLerpTarget = null;
+      }
+
+      if (state.acMode) {
+        if (state.playing) {
+          const omega = 2.6 * (state.freq / 50) * state.speed;
+          state.phase = (state.phase + omega * dt) % (Math.PI * 200);
+          fluxScroll = (fluxScroll + Math.cos(state.phase) * 0.14 * state.speed * dt + 10) % 1;
+        }
+        const fluxStrength = Math.abs(Math.sin(state.phase - Math.PI / 2));
+        const dirSign = Math.cos(state.phase) >= 0 ? 1 : -1;
+        fluxConeMat.opacity = 0.25 + 0.72 * fluxStrength;
+        fluxTube.material.opacity = 0.18 + 0.44 * fluxStrength;
+        for (let i = 0; i < NUM_PULSES; i++) {
+          const u = (i / NUM_PULSES + fluxScroll) % 1;
+          fluxCurve.getPointAt(u, posTmp);
+          fluxCurve.getTangentAt(u, tanTmp);
+          const c = fluxCones[i];
+          c.position.copy(posTmp);
+          lookTmp.copy(posTmp).addScaledVector(tanTmp, dirSign);
+          c.lookAt(lookTmp);
+        }
+
+        const acMag = Math.abs(Math.sin(state.phase));
+        primMat.emissiveIntensity = 0.12 + 0.35 * acMag;
+        secMat.emissiveIntensity = 0.12 + 0.35 * acMag;
+
+        const pNorm = Math.min(1, p.ps / 600);
+        bulbMat.emissiveIntensity = 0.22 + (0.9 + 1.5 * pNorm) * (0.35 + 0.65 * acMag);
+        bulbLight.intensity = 0.4 + (1.8 + 2.4 * pNorm) * (0.4 + 0.6 * acMag);
+      } else {
+        // Static flux under steady DC, zero induced secondary output
+        fluxConeMat.opacity = 0.65;
+        fluxTube.material.opacity = 0.36;
+        for (let i = 0; i < NUM_PULSES; i++) {
+          const u = (i / NUM_PULSES + fluxScroll) % 1;
+          fluxCurve.getPointAt(u, posTmp);
+          fluxCurve.getTangentAt(u, tanTmp);
+          const c = fluxCones[i];
+          c.position.copy(posTmp);
+          lookTmp.copy(posTmp).add(tanTmp);
+          c.lookAt(lookTmp);
+        }
+        primMat.emissiveIntensity = 0.3;
+        secMat.emissiveIntensity = 0.0;
+        bulbMat.emissiveIntensity = 0.0;
+        bulbLight.intensity = 0.0;
+      }
+
+      drawScope(p);
+      controls.update();
+      renderer.render(scene, camera);
+      updateLabels();
+    }
+
+    updateUI();
+    animate();
+  </script>
+</body>
+</html>

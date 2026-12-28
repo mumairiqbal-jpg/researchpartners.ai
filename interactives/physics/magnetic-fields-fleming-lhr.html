@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3D Magnetic Fields &amp; Fleming’s Left-Hand Rule | c-suitetraining.com</title>
+  <meta name="description" content="Interactive 3D Physics Virtual Laboratory: Fleming's Left-Hand Rule, Motor Effect, Catapult Field, Right-Hand Grip Rule, Solenoid Electromagnet &amp; Charged Particle in a Uniform B-Field." />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2537' stroke='%23B68D40' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3EMU%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="3D Magnetic Fields &amp; Fleming’s Left-Hand Rule | c-suitetraining.com" />
+  <meta property="og:description" content="Interactive 3D Physics Lab: Fleming's Left-Hand Rule, Motor Effect, Catapult Field, Solenoid Electromagnet &amp; Charged Particle in a Uniform B-Field." />
+<!-- Protocol-safe GA4 loader: runs only on HTTP/HTTPS so offline file:// has zero console errors -->
+  <script>
+    (function () {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-65273VQSD5';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-65273VQSD5');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #091826;
+      --panel-bg: #0F2537;
+      --surface: #1A3A54;
+      --teal: #1F5E6D;
+      --teal-light: #2B7A8C;
+      --surface-hover: #1D3D66;
+      --border: rgba(182, 141, 64, 0.28);
+      --border-soft: rgba(184, 197, 214, 0.16);
+      --gold: #B68D40;
+      --gold-hover: #CFA655;
+      --gold-glow: rgba(182, 141, 64, 0.16);
+      --text-primary: #F4F1EA;
+      --text-secondary: #B8C5D6;
+      --col-b: #38BDF8;
+      --col-n: #DC2626;
+      --col-s: #2563EB;
+      --col-i: #F59E0B;
+      --col-e: #A78BFA;
+      --col-f: #22C55E;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px;
+      background: rgba(9, 24, 38, 0.96);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--panel-bg);
+      color: var(--gold-hover);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .back-link:hover {
+      background: var(--surface);
+      border-color: var(--gold-hover);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-mark {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .lab-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .curriculum-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .curr-pill {
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .hdr-btn:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .hdr-btn.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold-hover);
+    }
+    .hdr-btn.predict-btn {
+      border-color: var(--gold);
+      background: rgba(182, 141, 64, 0.12);
+      color: var(--gold-hover);
+    }
+    .hdr-btn.predict-btn.active {
+      background: var(--gold);
+      color: #091826;
+    }
+    .mobile-drawer-btn {
+      display: none;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 336px;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Canvas Stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #0C1A2F 0%, #050C17 100%);
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    #canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    .webgl-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--text-secondary);
+      background: #091826;
+      z-index: 50;
+    }
+
+    /* Top Mode Tabs Floating Inside Stage */
+    .mode-tabs {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(16, 34, 61, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      z-index: 15;
+      max-width: calc(100% - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mode-tabs::-webkit-scrollbar { display: none; }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .mode-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .mode-tab.active {
+      background: var(--gold);
+      color: #091826;
+      box-shadow: 0 2px 10px rgba(182, 141, 64, 0.35);
+    }
+
+    /* Color Vector Legend */
+    .vector-legend {
+      position: absolute;
+      top: 60px;
+      left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 24, 38, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-soft);
+      font-size: 0.71rem;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* 3D Floating HTML Labels */
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .lbl-3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(9, 24, 38, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      transition: opacity 0.15s ease;
+    }
+    .lbl-f { color: var(--col-f); border-color: rgba(34, 197, 94, 0.55); }
+    .lbl-b { color: var(--col-b); border-color: rgba(56, 189, 248, 0.55); }
+    .lbl-i { color: var(--col-i); border-color: rgba(245, 158, 11, 0.55); }
+    .lbl-e { color: var(--col-e); border-color: rgba(167, 139, 250, 0.55); }
+    .lbl-n { color: #FCA5A5; border-color: rgba(220, 38, 38, 0.6); }
+    .lbl-s { color: #93C5FD; border-color: rgba(37, 99, 235, 0.6); }
+    .lbl-mystery {
+      font-size: 1.05rem;
+      padding: 5px 11px;
+      color: var(--gold-hover);
+      border: 1.5px dashed var(--gold);
+      background: rgba(9, 24, 38, 0.92);
+    }
+
+    /* Hide & Predict Floating Card */
+    .predict-overlay {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(470px, calc(100% - 28px));
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: rgba(16, 34, 61, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      z-index: 20;
+      display: none;
+    }
+    .predict-overlay.visible {
+      display: block;
+    }
+    .predict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .predict-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-hover);
+    }
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold);
+      color: var(--text-primary);
+    }
+    .predict-question {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin: 0 0 10px 0;
+    }
+    .predict-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .choice-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--surface-hover);
+    }
+    .choice-btn.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--col-f);
+      color: #86EFAC;
+    }
+    .choice-btn.wrong {
+      background: rgba(220, 38, 38, 0.22);
+      border-color: var(--col-n);
+      color: #FCA5A5;
+    }
+    .predict-feedback {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 24, 38, 0.75);
+      border-left: 3px solid var(--gold);
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      display: none;
+    }
+    .predict-feedback.visible {
+      display: block;
+    }
+    .predict-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Cross-section / End-on symbol overlay */
+    .exam-symbol-badge {
+      position: absolute;
+      top: 60px;
+      right: 14px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 24, 38, 0.84);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .exam-symbol-badge.visible {
+      display: flex;
+    }
+    .symbol-glyph {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--col-i);
+    }
+
+    /* Camera Presets Bar */
+    .cam-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(16, 34, 61, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
+      z-index: 15;
+      max-width: calc(100% - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cam-bar::-webkit-scrollbar { display: none; }
+
+    .cam-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .cam-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .cam-btn.active {
+      background: var(--gold-glow);
+      color: var(--gold-hover);
+      border: 1px solid rgba(182, 141, 64, 0.4);
+    }
+
+    /* Right Control Drawer */
+    .control-panel {
+      background: var(--panel-bg);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 25;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(182, 141, 64, 0.4) transparent;
+    }
+
+    .panel-card {
+      background: rgba(22, 48, 82, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+    }
+
+    .card-heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold-hover);
+      margin: 0 0 9px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ctrl-group {
+      margin-bottom: 10px;
+    }
+    .ctrl-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .ctrl-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .ctrl-val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+    .seg-group.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .seg-btn {
+      padding: 6px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-dark);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover {
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .seg-btn.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold-hover);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 5px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .toggle-row input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #091826;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .action-btn:hover {
+      background: var(--gold-hover);
+    }
+    .action-btn.secondary {
+      background: var(--bg-dark);
+      color: var(--gold-hover);
+    }
+    .action-btn.secondary:hover {
+      background: var(--surface);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* Telemetry / Formula Card */
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold-hover);
+      background: rgba(9, 24, 38, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .tel-item {
+      background: rgba(9, 24, 38, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+    }
+    .tel-lbl {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+    .tel-val {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Exam Trap Alert Box */
+    .exam-trap-box {
+      background: rgba(182, 141, 64, 0.08);
+      border: 1px solid rgba(182, 141, 64, 0.28);
+      border-left: 3.5px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.75rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+    .exam-trap-box strong {
+      color: var(--gold-hover);
+    }
+
+    .shortcut-hint {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      opacity: 0.82;
+      text-align: center;
+      line-height: 1.4;
+    }
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      background: rgba(9, 24, 38, 0.98);
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-align: center;
+      z-index: 30;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 960px) {
+      .curriculum-pills {
+        display: none;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .mobile-drawer-btn {
+        display: inline-flex;
+      }
+      .control-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(336px, 90vw);
+        transform: translateX(102%);
+        transition: transform 0.25s ease;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.6);
+      }
+      .control-panel.open {
+        transform: translateX(0);
+      }
+      .vector-legend {
+        top: 56px;
+        left: 10px;
+        padding: 6px 8px;
+        font-size: 0.66rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .lab-title {
+        font-size: 0.85rem;
+      }
+      .back-link {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+      }
+      .predict-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* ========== STANDARDIZED c-suitetraining.com HEADER & FOOTER ========== */
+    .mu-site-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 60px;
+      padding: 10px 18px;
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      background: linear-gradient(90deg, #091826, #0F2537 58%, #133648);
+      border-bottom: 1.5px solid rgba(182, 141, 64, 0.45);
+      color: #FFFFFF;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+    .mu-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .mu-brand:hover .mu-badge {
+      transform: translateY(-1px);
+      border-color: rgba(228, 192, 110, 0.9);
+      box-shadow: 0 4px 12px rgba(182, 141, 64, 0.28);
+    }
+    .mu-badge {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0F2537, #1F5E6D);
+      border: 1px solid rgba(182, 141, 64, 0.55);
+      color: #FFFFFF;
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mu-brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.18;
+    }
+    .mu-brand-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+    .mu-brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #B8C8D8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 2px 0 0;
+    }
+    .mu-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .mu-nav {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .mu-nav a {
+      color: #D8E4EE;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .mu-nav a:hover {
+      background: rgba(31, 94, 109, 0.44);
+      color: #FFFFFF;
+    }
+    .mu-nav-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(182, 141, 64, 0.38);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+    .mu-site-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      min-height: 38px;
+      padding: 8px 18px;
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      background: #091826;
+      border-top: 1px solid rgba(182, 141, 64, 0.35);
+      color: rgba(238, 244, 250, 0.78);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12px;
+      z-index: 30;
+    }
+    .mu-site-footer strong { color: #FFFFFF; font-weight: 600; }
+    .mu-footer-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+    .mu-footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .mu-footer-links a {
+      color: #C6D5E3;
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.15s ease;
+    }
+    .mu-footer-links a:hover { color: #E4C06E; }
+
+    @media (max-width: 1080px) {
+      .mu-nav a.hide-md, .mu-brand-sub { display: none; }
+    }
+    @media (max-width: 780px) {
+      .mu-site-header { padding: 8px 12px; gap: 8px; min-height: 52px; }
+      .mu-nav, .mu-nav-sep { display: none; }
+      .mu-badge { width: 34px; height: 34px; flex: 0 0 34px; font-size: 13px; border-radius: 8px; }
+      .mu-brand-title { font-size: 14px; }
+      .mu-site-footer { justify-content: center; text-align: center; padding: 7px 12px; font-size: 11px; }
+      .mu-footer-left { justify-content: center; }
+    }
+
+    .hdr-btn.predict-btn.active { color: #091826; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="mu-site-header">
+      <a class="mu-brand" href="/" title="Muhammad Umair Iqbal — Educator Portfolio">
+        <div class="mu-badge" aria-hidden="true">MU</div>
+        <div class="mu-brand-text">
+          <span class="mu-brand-title">3D Magnetic Fields &amp; Fleming’s Left-Hand Rule</span>
+          <span class="mu-brand-sub">IGCSE 0625 &middot; O-Level 5054 &middot; A-Level 9702 &middot; IBDP &middot; c-suitetraining.com</span>
+        </div>
+      </a>
+
+      <div class="mu-header-right">
+        <nav class="mu-nav" aria-label="Portfolio navigation">
+          <a href="/">Home</a>
+          <a href="/#about" class="hide-md">About / CV</a>
+          <a href="/#library/physics">Physics Library</a>
+        </nav>
+        <span class="mu-nav-sep" aria-hidden="true"></span>
+        <button id="btn-labels" class="hdr-btn active" type="button" title="Toggle 3D Labels (L)">Labels</button>
+        <button id="btn-predict" class="hdr-btn predict-btn" type="button" title="Hide &amp; Predict Quiz Mode">Hide &amp; Predict</button>
+        <button id="btn-drawer" class="hdr-btn mobile-drawer-btn" type="button" aria-label="Toggle Controls">Controls</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <div class="stage-wrap">
+        <div id="canvas-container"></div>
+        <div id="labels-layer"></div>
+
+        <!-- Mode Switcher -->
+        <nav class="mode-tabs" role="tablist" aria-label="Simulation Modes">
+          <button class="mode-tab active" data-mode="0" role="tab" aria-selected="true">1. Motor Effect (FLHR)</button>
+          <button class="mode-tab" data-mode="1" role="tab" aria-selected="false">2. Straight Wire</button>
+          <button class="mode-tab" data-mode="2" role="tab" aria-selected="false">3. Solenoid</button>
+          <button class="mode-tab" data-mode="3" role="tab" aria-selected="false">4. Charged Particle</button>
+        </nav>
+
+        <!-- Color Legend -->
+        <div class="vector-legend" id="vector-legend">
+          <div class="legend-item"><span class="swatch" style="background: var(--col-f);"></span>Force / Motion <strong>F</strong></div>
+          <div class="legend-item"><span class="swatch" style="background: var(--col-b);"></span>Magnetic Field <strong>B</strong> (N→S)</div>
+          <div class="legend-item"><span class="swatch" style="background: var(--col-i);"></span>Conventional Current <strong>I</strong></div>
+          <div class="legend-item"><span class="swatch" style="background: var(--col-e);"></span>Electron Flow <strong>e⁻</strong></div>
+        </div>
+
+        <!-- Cross-Section Exam Symbol Overlay -->
+        <div class="exam-symbol-badge" id="exam-symbol-badge">
+          <span class="symbol-glyph" id="symbol-glyph">⊙</span>
+          <div>
+            <div style="font-weight:700;color:var(--text-primary);" id="symbol-title">Current OUT of Page</div>
+            <div id="symbol-sub">Anticlockwise B-field</div>
+          </div>
+        </div>
+
+        <!-- Hide & Predict Card -->
+        <section class="predict-overlay" id="predict-overlay" aria-live="polite">
+          <div class="predict-header">
+            <span class="predict-title">Hide &amp; Predict Challenge</span>
+            <span class="score-pill" id="predict-score">Score: 0 / 0</span>
+          </div>
+          <p class="predict-question" id="predict-question"></p>
+          <div class="predict-choices" id="predict-choices"></div>
+          <div class="predict-feedback" id="predict-feedback"></div>
+          <div class="predict-actions">
+            <button type="button" class="hdr-btn" id="btn-new-scenario">New Scenario</button>
+          </div>
+        </section>
+
+        <!-- Camera Preset Bar -->
+        <div class="cam-bar" role="group" aria-label="Camera Presets">
+          <button class="cam-btn active" data-cam="iso">Isometric</button>
+          <button class="cam-btn" data-cam="top">Top-Down</button>
+          <button class="cam-btn" data-cam="front">Front (N→S)</button>
+          <button class="cam-btn" data-cam="end">End-On</button>
+          <button class="cam-btn" data-cam="hand">Hand Close-Up</button>
+          <button class="cam-btn" data-cam="reset">Reset View</button>
+        </div>
+      </div>
+
+      <!-- RIGHT CONTROL PANEL -->
+      <aside class="control-panel" id="control-panel" aria-label="Simulation Controls">
+        <div class="panel-card" id="mode-controls"></div>
+
+        <div class="panel-card">
+          <h2 class="card-heading"><span>Telemetry &amp; Formula</span></h2>
+          <div class="formula-box" id="formula-box">F = B · I · L · sin θ</div>
+          <div class="telemetry-grid" id="telemetry-grid"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-heading"><span>Exam-Trap Alert</span></h2>
+          <div class="exam-trap-box" id="exam-trap-box"></div>
+        </div>
+
+        <div class="shortcut-hint">
+          <kbd>Space</kbd> Kick / Launch &nbsp;·&nbsp; <kbd>1–4</kbd> Mode &nbsp;·&nbsp; <kbd>H</kbd> Hand &nbsp;·&nbsp; <kbd>L</kbd> Labels &nbsp;·&nbsp; <kbd>R</kbd> Reset
+        </div>
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mu-site-footer">
+    <div class="mu-footer-left">
+      <span>Prepared by <strong>Muhammad Umair Iqbal</strong> &middot; c-suitetraining.com &middot; 2026</span>
+    </div>
+    <div class="mu-footer-links">
+      <a href="/">Home</a>
+      <a href="/#about">About / CV</a>
+      <a href="/#library/physics">Physics Library</a>
+    </div>
+  </footer>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* =====================================================================
+       STATE & CONSTANTS
+    ===================================================================== */
+    const state = {
+      mode: 0, // 0: Motor Effect, 1: Straight Wire, 2: Solenoid, 3: Charged Particle
+      showLabels: true,
+      predictMode: false,
+      predictAnswered: false,
+      scoreCorrect: 0,
+      scoreTotal: 0,
+
+      // Mode 0: Motor Effect (FLHR)
+      m0_fieldDir: 1,       // 1 = N->S (+X), -1 = S->N (-X)
+      m0_currentMode: 'in', // 'in' (-Z), 'out' (+Z), 'ac' (oscillating)
+      m0_angleDeg: 90,      // 0..90 deg between wire and B-field
+      m0_current: 4.0,      // 0.5..8.0 A
+      m0_B: 0.6,            // 0.1..1.0 T
+      m0_showElectrons: false,
+      m0_showCatapult: true,
+      m0_showHand: true,
+      m0_rodOffsetY: 0,
+      m0_rodVelY: 0,
+      m0_kickTimer: 0,
+
+      // Mode 1: Straight Wire
+      m1_currentMode: 'up', // 'up' (+Y), 'down' (-Y), 'off'
+      m1_current: 5.0,      // 0.5..10 A
+      m1_showElectrons: false,
+      m1_showHand: true,
+      m1_showCompasses: true,
+
+      // Mode 2: Solenoid
+      m2_currentMode: 'fwd', // 'fwd', 'rev', 'off'
+      m2_core: 'soft_iron',  // 'air', 'soft_iron', 'steel'
+      m2_turns: 10,          // 6..16
+      m2_current: 3.5,       // 0.5..6.0 A
+      m2_showElectrons: false,
+      m2_showCompasses: true,
+      m2_showPoleCaps: true,
+
+      // Mode 3: Charged Particle
+      m3_particle: 'proton', // 'proton', 'electron', 'alpha', 'neutron'
+      m3_bDir: 'in',         // 'in' (-Z), 'out' (+Z), 'up' (+Y), 'right' (+X)
+      m3_B: 0.5,             // 0.2..1.0 T
+      m3_speed: 6.0,         // 3.0..10.0 (scaled)
+      m3_pitchDeg: 90,       // 45..90 deg
+      m3_showTriad: true
+    };
+
+    const WIRE_L = 0.25; // meters for Force readout F = B I L sin(theta)
+
+    /* =====================================================================
+       THREE.JS SCENE, RENDERER & STUDIO LIGHTING
+    ===================================================================== */
+    const container = document.getElementById('canvas-container');
+    let renderer, scene, camera, controls;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      container.appendChild(renderer.domElement);
+    } catch (err) {
+      container.innerHTML = `<div class="webgl-fallback"><h2>WebGL Unavailable</h2><p>Your browser or device does not support WebGL rendering required for this 3D physics lab. Please enable hardware acceleration or use a modern browser.</p></div>`;
+      throw err;
+    }
+
+    scene = new THREE.Scene();
+
+    camera = new THREE.PerspectiveCamera(42, container.clientWidth / Math.max(1, container.clientHeight), 0.1, 120);
+    camera.position.set(5.4, 4.1, 6.2);
+
+    controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 2.4;
+    controls.maxDistance = 20;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.target.set(0, 1.1, 0);
+
+    // Studio Lab Lighting
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0a1628, 0.95);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.45);
+    keyLight.position.set(6, 10, 7);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 28;
+    keyLight.shadow.camera.left = -6;
+    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.top = 6;
+    keyLight.shadow.camera.bottom = -6;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
+    rimLight.position.set(-7, 5, -6);
+    scene.add(rimLight);
+
+    // Subtle Lab Grid Floor
+    const floorGeo = new THREE.CircleGeometry(14, 64);
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x081322,
+      roughness: 0.85,
+      metalness: 0.15
+    });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.01;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(16, 16, 0x38bdf8, 0x1e3a5f);
+    grid.material.opacity = 0.2;
+    grid.material.transparent = true;
+    scene.add(grid);
+
+    // Camera Smooth Lerp State
+    let camLerp = null;
+    function setCameraPreset(preset) {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === preset));
+      const m = state.mode;
+      let pos = new THREE.Vector3(5.4, 4.1, 6.2);
+      let tgt = new THREE.Vector3(0, 1.1, 0);
+
+      if (preset === 'iso' || preset === 'reset') {
+        if (m === 0) { pos.set(5.4, 4.1, 6.2); tgt.set(0, 1.15, 0); }
+        if (m === 1) { pos.set(4.5, 4.0, 4.8); tgt.set(0, 1.35, 0); }
+        if (m === 2) { pos.set(4.8, 3.2, 5.8); tgt.set(0, 1.25, 0); }
+        if (m === 3) { pos.set(4.2, 3.4, 7.6); tgt.set(0, 1.8, 0); }
+      } else if (preset === 'top') {
+        pos.set(0, 8.6, 0.25);
+        tgt.set(0, m === 3 ? 1.8 : 1.1, 0);
+      } else if (preset === 'front') {
+        pos.set(0, m === 3 ? 2.1 : 1.7, 7.8);
+        tgt.set(0, m === 3 ? 1.8 : 1.2, 0);
+      } else if (preset === 'end') {
+        pos.set(7.6, m === 3 ? 2.0 : 1.7, 0);
+        tgt.set(0, m === 3 ? 1.8 : 1.2, 0);
+      } else if (preset === 'hand') {
+        if (m === 0) { pos.set(3.2, 2.7, 3.1); tgt.set(0.3, 1.65, 1.35); }
+        else if (m === 1) { pos.set(2.4, 2.4, 2.6); tgt.set(0, 1.6, 0); }
+        else { pos.set(4.0, 2.8, 4.8); tgt.set(0, 1.2, 0); }
+      }
+      camLerp = { pos, tgt, t: 0 };
+    }
+
+    /* =====================================================================
+       SHARED TEXTURE & GEOMETRY HELPERS
+    ===================================================================== */
+    function makePoleTexture(letter, bgColor) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(12, 12, 232, 232);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 150px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(letter, 128, 136);
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    const texN = makePoleTexture('N', '#DC2626');
+    const texS = makePoleTexture('S', '#2563EB');
+
+    function makeVectorArrow(color, shaftR = 0.045, headR = 0.12, headL = 0.28) {
+      const group = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color, emissive: color, emissiveIntensity: 0.45, roughness: 0.3, metalness: 0.2
+      });
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(shaftR, shaftR, 1, 16), mat);
+      shaft.position.y = 0.5;
+      const head = new THREE.Mesh(new THREE.ConeGeometry(headR, headL, 18), mat);
+      head.position.y = 1 + headL * 0.5;
+      group.add(shaft, head);
+      group.userData = { shaft, head, headL };
+      group.setLength = (len) => {
+        const l = Math.max(0.05, len - headL);
+        shaft.scale.set(1, l, 1);
+        shaft.position.y = l * 0.5;
+        head.position.y = l + headL * 0.5;
+      };
+      group.setDir = (dir) => {
+        const d = dir.clone().normalize();
+        if (d.lengthSq() < 0.001) return;
+        group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      };
+      return group;
+    }
+
+    function makeCompass() {
+      const g = new THREE.Group();
+      const casing = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.25, 0.09, 24),
+        new THREE.MeshStandardMaterial({ color: 0xb68d40, metalness: 0.78, roughness: 0.28 })
+      );
+      const dial = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.20, 0.20, 0.095, 24),
+        new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.7 })
+      );
+      const needle = new THREE.Group();
+      const nTip = new THREE.Mesh(
+        new THREE.ConeGeometry(0.048, 0.16, 4),
+        new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 })
+      );
+      nTip.rotation.x = Math.PI / 2;
+      nTip.position.z = 0.08;
+      const sTip = new THREE.Mesh(
+        new THREE.ConeGeometry(0.048, 0.16, 4),
+        new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.35 })
+      );
+      sTip.rotation.x = -Math.PI / 2;
+      sTip.position.z = -0.08;
+      needle.add(nTip, sTip);
+      needle.position.y = 0.06;
+      const pin = new THREE.Mesh(
+        new THREE.SphereGeometry(0.025, 10, 10),
+        new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.8 })
+      );
+      pin.position.y = 0.075;
+      g.add(casing, dial, needle, pin);
+      g.userData.needle = needle;
+      return g;
+    }
+
+    /* =====================================================================
+       3D LABEL PROJECTION SYSTEM
+    ===================================================================== */
+    const labelsLayer = document.getElementById('labels-layer');
+    const activeLabels = []; // { el, obj or pos, text, cls }
+
+    function clearLabels() {
+      labelsLayer.innerHTML = '';
+      activeLabels.length = 0;
+    }
+
+    function addLabel(posOrFn, text, cls = '') {
+      const el = document.createElement('div');
+      el.className = `lbl-3d ${cls}`;
+      el.textContent = text;
+      labelsLayer.appendChild(el);
+      activeLabels.push({ el, posOrFn });
+      return el;
+    }
+
+    const _projV = new THREE.Vector3();
+    function updateLabels() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      for (const item of activeLabels) {
+        if (!state.showLabels && !item.el.classList.contains('lbl-mystery')) {
+          item.el.style.opacity = '0';
+          continue;
+        }
+        const p = typeof item.posOrFn === 'function' ? item.posOrFn() : item.posOrFn;
+        if (!p) {
+          item.el.style.opacity = '0';
+          continue;
+        }
+        _projV.copy(p).project(camera);
+        if (_projV.z > 1 || _projV.z < -1) {
+          item.el.style.opacity = '0';
+          continue;
+        }
+        const x = (_projV.x * 0.5 + 0.5) * w;
+        const y = (-_projV.y * 0.5 + 0.5) * h;
+        if (x < -30 || x > w + 30 || y < -30 || y > h + 30) {
+          item.el.style.opacity = '0';
+          continue;
+        }
+        item.el.style.opacity = '1';
+        item.el.style.left = `${x}px`;
+        item.el.style.top = `${y}px`;
+      }
+    }
+
+    /* =====================================================================
+       MODE 0: FLEMING'S LEFT-HAND RULE (MOTOR EFFECT)
+    ===================================================================== */
+    const groupM0 = new THREE.Group();
+    scene.add(groupM0);
+
+    // Base stand & PSU
+    const m0Base = new THREE.Mesh(
+      new THREE.BoxGeometry(5.8, 0.18, 3.8),
+      new THREE.MeshStandardMaterial({ color: 0x0f1d33, roughness: 0.75, metalness: 0.25 })
+    );
+    m0Base.position.y = 0.09;
+    m0Base.receiveShadow = true;
+    groupM0.add(m0Base);
+
+    // Brass conducting rails
+    const railMat = new THREE.MeshStandardMaterial({ color: 0xb68d40, metalness: 0.85, roughness: 0.22 });
+    const railL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 2.8), railMat);
+    railL.position.set(-1.35, 1.05, 0);
+    const railR = railL.clone();
+    railR.position.x = 1.35;
+    groupM0.add(railL, railR);
+
+    // Insulated rail pillars
+    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+    [[-1.35, -1.2], [-1.35, 1.2], [1.35, -1.2], [1.35, 1.2]].forEach(([x, z]) => {
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.9, 14), pillarMat);
+      pil.position.set(x, 0.56, z);
+      groupM0.add(pil);
+    });
+
+    // DC Power Supply box on rear
+    const psu = new THREE.Mesh(
+      new THREE.BoxGeometry(1.7, 0.78, 0.9),
+      new THREE.MeshStandardMaterial({ color: 0x163052, roughness: 0.5, metalness: 0.3 })
+    );
+    psu.position.set(0, 0.56, -1.55);
+    const psuLed = new THREE.Mesh(
+      new THREE.SphereGeometry(0.07, 12, 12),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 1.2 })
+    );
+    psuLed.position.set(0, 0.72, -1.09);
+    const termPlus = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 12), new THREE.MeshStandardMaterial({ color: 0xdc2626 }));
+    termPlus.rotation.x = Math.PI / 2; termPlus.position.set(-0.55, 0.52, -1.08);
+    const termMinus = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 12), new THREE.MeshStandardMaterial({ color: 0x111827 }));
+    termMinus.rotation.x = Math.PI / 2; termMinus.position.set(0.55, 0.52, -1.08);
+    groupM0.add(psu, psuLed, termPlus, termMinus);
+
+    // Slab Magnets (N & S)
+    function makeMagnetSlab(tex, color) {
+      const sideMat = new THREE.MeshStandardMaterial({ color, roughness: 0.48, metalness: 0.18 });
+      const faceMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.15 });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.58, 1.55, 1.85), [faceMat, faceMat, sideMat, sideMat, sideMat, sideMat]);
+      m.castShadow = true;
+      return m;
+    }
+    const magLeft = makeMagnetSlab(texN, 0xdc2626);
+    magLeft.position.set(-2.05, 1.25, 0);
+    const magRight = makeMagnetSlab(texS, 0x2563eb);
+    magRight.position.set(2.05, 1.25, 0);
+    groupM0.add(magLeft, magRight);
+
+    // Current-carrying Copper Wire / Rod (pivotable for angle theta)
+    const rodGroup = new THREE.Group();
+    rodGroup.position.set(0, 1.18, 0);
+    const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.85, roughness: 0.22 });
+    const rodMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 3.05, 22), copperMat);
+    rodMesh.rotation.x = Math.PI / 2;
+    rodMesh.castShadow = true;
+    rodGroup.add(rodMesh);
+
+    // Electron spheres along the rod
+    const m0Electrons = [];
+    const eGeo = new THREE.SphereGeometry(0.055, 12, 12);
+    const eMat = new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0xa78bfa, emissiveIntensity: 0.7 });
+    for (let i = 0; i < 8; i++) {
+      const s = new THREE.Mesh(eGeo, eMat);
+      s.position.set(0, 0.105, -1.3 + i * 0.37);
+      rodGroup.add(s);
+      m0Electrons.push(s);
+    }
+    groupM0.add(rodGroup);
+
+    // Main Force, B, I Vector Arrows at center of rod
+    const arrowF = makeVectorArrow(0x22c55e, 0.055, 0.14, 0.32);
+    const arrowB = makeVectorArrow(0x38bdf8, 0.042, 0.10, 0.24);
+    const arrowI = makeVectorArrow(0xf59e0b, 0.045, 0.11, 0.26);
+    groupM0.add(arrowF, arrowB, arrowI);
+
+    // Catapult Field Lines (dynamic curved Tube/Line superposition)
+    const catapultGroup = new THREE.Group();
+    groupM0.add(catapultGroup);
+    const catapultLines = [];
+    const catLineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+    for (let row = 0; row < 7; row++) {
+      for (let zOff of [-0.55, 0, 0.55]) {
+        const pts = new Array(25).fill(0).map(() => new THREE.Vector3());
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const line = new THREE.Line(geo, catLineMat);
+        line.userData = { baseY: 0.65 + row * 0.18, zOff };
+        catapultGroup.add(line);
+        catapultLines.push(line);
+      }
+    }
+
+    // Anatomically Correct Articulated 3D LEFT Hand
+    // Local orthonormal basis:
+    //   +X = Second/Middle finger (I)
+    //   +Y = Thumb (F)
+    //   -Z = First/Index finger (B)
+    // Verify right-handed cross product: (+X) × (-Z) = +Y  => I × B = F (Exact Left Hand!)
+    function buildLeftHand() {
+      const hand = new THREE.Group();
+      const skinMat = new THREE.MeshStandardMaterial({
+        color: 0xecd2bc, roughness: 0.52, metalness: 0.05, transparent: true, opacity: 0.9
+      });
+      const bandF = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 0.55 });
+      const bandB = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.55 });
+      const bandI = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.55 });
+
+      // Palm slab (faces +X, thin along X, tall along Y, deep along Z)
+      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.52, 0.56), skinMat);
+      palm.position.set(0, 0.02, 0.12);
+      hand.add(palm);
+
+      // Wrist cuff
+      const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.21, 0.34, 14), new THREE.MeshStandardMaterial({ color: 0x163052, roughness: 0.6 }));
+      wrist.rotation.x = Math.PI / 2;
+      wrist.position.set(0, -0.02, 0.52);
+      hand.add(wrist);
+
+      // THUMB (+Y = Force F)
+      const thumb = new THREE.Group();
+      const tSeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.38, 6, 12), skinMat);
+      tSeg.position.set(0, 0.26, 0);
+      const tBand = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, 0.09, 14), bandF);
+      tBand.position.set(0, 0.34, 0);
+      thumb.add(tSeg, tBand);
+      thumb.position.set(0.02, 0.26, 0.08);
+      hand.add(thumb);
+
+      // INDEX / FIRST FINGER (-Z = Magnetic Field B)
+      const index = new THREE.Group();
+      const bSeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.52, 6, 12), skinMat);
+      bSeg.rotation.x = Math.PI / 2;
+      bSeg.position.set(0, 0, -0.32);
+      const bBand = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.09, 14), bandB);
+      bBand.rotation.x = Math.PI / 2;
+      bBand.position.set(0, 0, -0.44);
+      index.add(bSeg, bBand);
+      index.position.set(0.01, 0.16, -0.14);
+      hand.add(index);
+
+      // MIDDLE / SECOND FINGER (+X = Conventional Current I)
+      const middle = new THREE.Group();
+      const iSeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.50, 6, 12), skinMat);
+      iSeg.rotation.z = Math.PI / 2;
+      iSeg.position.set(0.32, 0, 0);
+      const iBand = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.09, 14), bandI);
+      iBand.rotation.z = Math.PI / 2;
+      iBand.position.set(0.42, 0, 0);
+      middle.add(iSeg, iBand);
+      middle.position.set(0.07, 0.02, -0.06);
+      hand.add(middle);
+
+      // Curled Ring & Pinky fingers tucked into palm (+X)
+      for (const zPos of [0.10, 0.25]) {
+        const curled = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.18, 6, 10), skinMat);
+        curled.rotation.z = Math.PI / 2;
+        curled.position.set(0.15, -0.14, zPos);
+        hand.add(curled);
+      }
+
+      hand.userData = {
+        tipF: new THREE.Object3D(),
+        tipB: new THREE.Object3D(),
+        tipI: new THREE.Object3D()
+      };
+      hand.userData.tipF.position.set(0.02, 0.80, 0.08);
+      hand.userData.tipB.position.set(0.01, 0.16, -0.82);
+      hand.userData.tipI.position.set(0.75, 0.02, -0.06);
+      hand.add(hand.userData.tipF, hand.userData.tipB, hand.userData.tipI);
+      hand.position.set(0.15, 2.05, 1.85);
+      hand.scale.setScalar(1.08);
+      return hand;
+    }
+
+    const leftHand = buildLeftHand();
+    groupM0.add(leftHand);
+
+    function updateCatapultLines(dirB, dirI, currentMag, time) {
+      const signI = dirI.z <= 0 ? -1 : 1; // into page (-Z) = CW field lines around wire
+      const strengthI = currentMag * 0.16 * (state.m0_currentMode === 'ac' ? Math.sin(time * 8) : 1);
+      const bSign = dirB.x >= 0 ? 1 : -1;
+      for (const line of catapultLines) {
+        const { baseY, zOff } = line.userData;
+        const posArr = line.geometry.attributes.position.array;
+        for (let k = 0; k < 25; k++) {
+          const t = k / 24;
+          const x = -1.75 + t * 3.5;
+          const dy = baseY - (1.18 + state.m0_rodOffsetY);
+          const r2 = x * x + dy * dy + 0.14;
+          // Circular field B_wire around rod at (0, rodY)
+          const bWireY = (-signI * x / r2) * strengthI;
+          const warpY = bWireY * bSign * 0.55;
+          // Crowding deflection pushing lines away from the strong side
+          const pushY = Math.exp(-x * x * 1.1) * (bSign * signI < 0 ? 0.36 : -0.36) * Math.min(1, Math.abs(strengthI) * 1.5);
+          posArr[k * 3] = x;
+          posArr[k * 3 + 1] = baseY + warpY + pushY * Math.exp(-dy * dy * 1.2);
+          posArr[k * 3 + 2] = zOff;
+        }
+        line.geometry.attributes.position.needsUpdate = true;
+      }
+    }
+
+    /* =====================================================================
+       MODE 1: STRAIGHT WIRE & RIGHT-HAND GRIP RULE
+    ===================================================================== */
+    const groupM1 = new THREE.Group();
+    scene.add(groupM1);
+
+    // Frosted acrylic plotting card (8x8 grid feel)
+    const cardMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(4.4, 0.08, 4.4),
+      new THREE.MeshPhysicalMaterial({ color: 0x163052, transparent: true, opacity: 0.72, roughness: 0.25, metalness: 0.1 })
+    );
+    cardMesh.position.y = 1.2;
+    groupM1.add(cardMesh);
+
+    const cardGrid = new THREE.GridHelper(4.2, 8, 0x38bdf8, 0x64748b);
+    cardGrid.position.y = 1.245;
+    cardGrid.material.opacity = 0.45;
+    cardGrid.material.transparent = true;
+    groupM1.add(cardGrid);
+
+    // Vertical copper wire
+    const m1Wire = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.11, 0.11, 3.6, 24),
+      copperMat
+    );
+    m1Wire.position.y = 1.8;
+    groupM1.add(m1Wire);
+
+    const m1CurrentArrow = makeVectorArrow(0xf59e0b, 0.055, 0.14, 0.32);
+    m1CurrentArrow.position.set(0.32, 1.8, 0);
+    groupM1.add(m1CurrentArrow);
+
+    // Concentric magnetic field rings + orbiting arrows
+    const m1RingArrows = [];
+    const m1Radii = [0.75, 1.22, 1.72];
+    const m1FieldGroup = new THREE.Group();
+    groupM1.add(m1FieldGroup);
+
+    m1Radii.forEach((r, ri) => {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(r, 0.022, 10, 64),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.4 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 1.26;
+      m1FieldGroup.add(ring);
+
+      const count = 4;
+      for (let i = 0; i < count; i++) {
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(0.08, 0.22, 12),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.65 })
+        );
+        m1FieldGroup.add(cone);
+        m1RingArrows.push({ mesh: cone, r, baseAngle: (i / count) * Math.PI * 2, speed: 0.9 - ri * 0.18 });
+      }
+    });
+
+    // 6 plotting compasses on the card
+    const m1Compasses = [];
+    const m1CompassGroup = new THREE.Group();
+    groupM1.add(m1CompassGroup);
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2 + 0.3;
+      const c = makeCompass();
+      c.position.set(Math.cos(ang) * 1.48, 1.29, Math.sin(ang) * 1.48);
+      m1CompassGroup.add(c);
+      m1Compasses.push({ compass: c, ang });
+    }
+
+    // Electron spheres on vertical wire
+    const m1Electrons = [];
+    for (let i = 0; i < 9; i++) {
+      const s = new THREE.Mesh(eGeo, eMat);
+      s.position.set(0.16, 0.2 + i * 0.4, 0);
+      groupM1.add(s);
+      m1Electrons.push(s);
+    }
+
+    // Stylized 3D Right-Hand Grip indicator
+    const m1HandGroup = new THREE.Group();
+    const m1PalmMat = new THREE.MeshStandardMaterial({ color: 0xecd2bc, roughness: 0.5, transparent: true, opacity: 0.88 });
+    const gripThumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.42, 6, 12), m1PalmMat);
+    gripThumb.position.set(-0.22, 0.38, 0.18);
+    const gripCuff = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.085, 10, 24, Math.PI * 1.45), m1PalmMat);
+    gripCuff.rotation.x = Math.PI / 2;
+    gripCuff.position.y = 0;
+    const gripBandF = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.08, 12), new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.5 }));
+    gripBandF.position.set(-0.22, 0.50, 0.18);
+    m1HandGroup.add(gripThumb, gripCuff, gripBandF);
+    m1HandGroup.position.set(0, 2.35, 0);
+    groupM1.add(m1HandGroup);
+
+    /* =====================================================================
+       MODE 2: SOLENOID & ELECTROMAGNET
+    ===================================================================== */
+    const groupM2 = new THREE.Group();
+    scene.add(groupM2);
+
+    const m2Cradle = new THREE.Mesh(
+      new THREE.BoxGeometry(5.6, 0.2, 2.6),
+      new THREE.MeshStandardMaterial({ color: 0x10223d, roughness: 0.7 })
+    );
+    m2Cradle.position.y = 0.1;
+    groupM2.add(m2Cradle);
+
+    const m2CoilGroup = new THREE.Group();
+    m2CoilGroup.position.y = 1.25;
+    groupM2.add(m2CoilGroup);
+
+    const m2CoreMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.42, 0.42, 3.6, 28),
+      new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.85, roughness: 0.35 })
+    );
+    m2CoreMesh.rotation.z = Math.PI / 2;
+    m2CoreMesh.position.y = 1.25;
+    groupM2.add(m2CoreMesh);
+
+    // Pole Cap Glowing Rings
+    const capNMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0xdc2626, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 });
+    const capSMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x2563eb, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 });
+    const capLeft = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.06, 12, 32), capSMat);
+    capLeft.rotation.y = Math.PI / 2; capLeft.position.set(-1.72, 1.25, 0);
+    const capRight = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.06, 12, 32), capNMat);
+    capRight.rotation.y = Math.PI / 2; capRight.position.set(1.72, 1.25, 0);
+    groupM2.add(capLeft, capRight);
+
+    // Solenoid Dipole Field Lines + Animated Beads
+    const m2FieldGroup = new THREE.Group();
+    groupM2.add(m2FieldGroup);
+    const m2Beads = [];
+
+    function rebuildSolenoidCoil() {
+      while (m2CoilGroup.children.length > 0) {
+        const ch = m2CoilGroup.children.pop();
+        if (ch.geometry) ch.geometry.dispose();
+      }
+      const turns = state.m2_turns;
+      const pts = [];
+      const len = 3.2;
+      const rad = 0.66;
+      const segs = turns * 18;
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        const angle = t * turns * Math.PI * 2;
+        const x = -len / 2 + t * len;
+        const y = Math.cos(angle) * rad;
+        const z = Math.sin(angle) * rad;
+        pts.push(new THREE.Vector3(x, y, z));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, segs, 0.048, 10, false), copperMat);
+      m2CoilGroup.add(tube);
+    }
+
+    function rebuildSolenoidField() {
+      while (m2FieldGroup.children.length > 0) {
+        const ch = m2FieldGroup.children.pop();
+        if (ch.geometry) ch.geometry.dispose();
+      }
+      m2Beads.length = 0;
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72 });
+      const beadGeo = new THREE.ConeGeometry(0.065, 0.18, 10);
+      const beadMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.65 });
+
+      const loopAngles = [0, Math.PI / 2, Math.PI, Math.PI * 1.5];
+      loopAngles.forEach(ang => {
+        const cy = Math.cos(ang), cz = Math.sin(ang);
+        const pts = [
+          new THREE.Vector3(-1.85, 1.25 + cy * 0.24, cz * 0.24),
+          new THREE.Vector3( 1.85, 1.25 + cy * 0.24, cz * 0.24),
+          new THREE.Vector3( 2.65, 1.25 + cy * 0.85, cz * 0.85),
+          new THREE.Vector3( 1.65, 1.25 + cy * 1.85, cz * 1.85),
+          new THREE.Vector3( 0.00, 1.25 + cy * 2.15, cz * 2.15),
+          new THREE.Vector3(-1.65, 1.25 + cy * 1.85, cz * 1.85),
+          new THREE.Vector3(-2.65, 1.25 + cy * 0.85, cz * 0.85),
+          new THREE.Vector3(-1.85, 1.25 + cy * 0.24, cz * 0.24)
+        ];
+        const curve = new THREE.CatmullRomCurve3(pts, true);
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(64)), lineMat);
+        m2FieldGroup.add(line);
+        for (let b = 0; b < 3; b++) {
+          const bead = new THREE.Mesh(beadGeo, beadMat);
+          m2FieldGroup.add(bead);
+          m2Beads.push({ mesh: bead, curve, offset: b / 3 });
+        }
+      });
+    }
+
+    // 6 plotting compasses around solenoid
+    const m2Compasses = [];
+    const m2CompassGroup = new THREE.Group();
+    groupM2.add(m2CompassGroup);
+    [[-2.5, 0], [2.5, 0], [-1.3, 1.45], [1.3, 1.45], [-1.3, -1.45], [1.3, -1.45]].forEach(([x, z]) => {
+      const c = makeCompass();
+      c.position.set(x, 0.26, z);
+      m2CompassGroup.add(c);
+      m2Compasses.push({ compass: c, x, z });
+    });
+
+    rebuildSolenoidCoil();
+    rebuildSolenoidField();
+
+    /* =====================================================================
+       MODE 3: CHARGED PARTICLE IN A UNIFORM B-FIELD
+    ===================================================================== */
+    const groupM3 = new THREE.Group();
+    scene.add(groupM3);
+
+    const chamber = new THREE.Mesh(
+      new THREE.BoxGeometry(5.6, 3.8, 3.8),
+      new THREE.MeshPhysicalMaterial({ color: 0x1e3a5f, transparent: true, opacity: 0.14, roughness: 0.15, side: THREE.DoubleSide })
+    );
+    chamber.position.set(0, 1.9, 0);
+    const chamberEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(5.6, 3.8, 3.8)),
+      new THREE.LineBasicMaterial({ color: 0xb68d40, transparent: true, opacity: 0.45 })
+    );
+    chamberEdges.position.set(0, 1.9, 0);
+    groupM3.add(chamber, chamberEdges);
+
+    // Emitter Gun
+    const gun = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.16, 0.24, 0.85, 16),
+      new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.75, roughness: 0.3 })
+    );
+    gun.rotation.z = Math.PI / 2;
+    gun.position.set(-2.95, 1.9, 0);
+    groupM3.add(gun);
+
+    // Uniform B-field arrows grid inside chamber
+    const m3BArrows = [];
+    const m3BGroup = new THREE.Group();
+    groupM3.add(m3BGroup);
+    for (let xi = -1.6; xi <= 1.7; xi += 1.6) {
+      for (let yi = 0.9; yi <= 2.95; yi += 1.0) {
+        const a = makeVectorArrow(0x38bdf8, 0.025, 0.07, 0.18);
+        a.setLength(0.95);
+        a.position.set(xi, yi, 0);
+        m3BGroup.add(a);
+        m3BArrows.push(a);
+      }
+    }
+
+    // Active Particle + Vector Triad + Trails
+    const particleMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.14, 18, 18),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 0.7 })
+    );
+    groupM3.add(particleMesh);
+
+    const pArrowV = makeVectorArrow(0xf59e0b, 0.032, 0.085, 0.2);
+    const pArrowF = makeVectorArrow(0x22c55e, 0.038, 0.095, 0.22);
+    const pArrowI = makeVectorArrow(0xa78bfa, 0.028, 0.075, 0.18);
+    groupM3.add(pArrowV, pArrowF, pArrowI);
+
+    const trailsGroup = new THREE.Group();
+    groupM3.add(trailsGroup);
+
+    const particleData = {
+      proton:   { name: 'Proton (+e)', q:  1, m: 1, color: 0xef4444, qLabel: '+1e, 1u' },
+      electron: { name: 'Electron (−e)', q: -1, m: 0.45, color: 0xa78bfa, qLabel: '−1e, ≈0u' },
+      alpha:    { name: 'Alpha (+2e, 4u)', q:  2, m: 4, color: 0xf59e0b, qLabel: '+2e, 4u' },
+      neutron:  { name: 'Neutron (0)', q:  0, m: 1, color: 0x94a3b8, qLabel: '0, 1u' }
+    };
+
+    let simP = {
+      pos: new THREE.Vector3(-2.5, 1.9, 0),
+      vel: new THREE.Vector3(1, 0, 0),
+      pts: [],
+      line: null,
+      active: true
+    };
+
+    function getM3BVector() {
+      const mag = state.m3_B;
+      if (state.m3_bDir === 'in')    return new THREE.Vector3(0, 0, -mag);
+      if (state.m3_bDir === 'out')   return new THREE.Vector3(0, 0,  mag);
+      if (state.m3_bDir === 'up')    return new THREE.Vector3(0, mag, 0);
+      return new THREE.Vector3(mag, 0, 0);
+    }
+
+    function launchParticle(clearOld = false) {
+      if (clearOld) {
+        while (trailsGroup.children.length > 0) {
+          const c = trailsGroup.children.pop();
+          if (c.geometry) c.geometry.dispose();
+        }
+      }
+      const pd = particleData[state.m3_particle];
+      particleMesh.material.color.setHex(pd.color);
+      particleMesh.material.emissive.setHex(pd.color);
+
+      const pitchRad = state.m3_pitchDeg * Math.PI / 180;
+      const spd = state.m3_speed * 0.45;
+      simP.pos.set(-2.45, 1.9, 0);
+      simP.vel.set(spd * Math.sin(pitchRad), spd * Math.cos(pitchRad), 0);
+      simP.pts = [simP.pos.clone()];
+      simP.active = true;
+
+      const geo = new THREE.BufferGeometry().setFromPoints(simP.pts);
+      const mat = new THREE.LineBasicMaterial({ color: pd.color, transparent: true, opacity: 0.92 });
+      simP.line = new THREE.Line(geo, mat);
+      trailsGroup.add(simP.line);
+      updateUI();
+    }
+
+    /* =====================================================================
+       SIMULATION HELPERS & PHYSICS DIRECTION CALCULATIONS
+    ===================================================================== */
+    function getM0Vectors(time) {
+      const dirB = new THREE.Vector3(state.m0_fieldDir, 0, 0);
+      const thetaRad = state.m0_angleDeg * Math.PI / 180;
+      let iSign = state.m0_currentMode === 'in' ? -1 : 1;
+      if (state.m0_currentMode === 'ac') iSign = Math.sin(time * 8) >= 0 ? -1 : 1;
+      // Wire lies in XZ plane at angle theta to B-axis (X)
+      const dirI = new THREE.Vector3(Math.cos(thetaRad), 0, Math.sin(thetaRad) * iSign).normalize();
+      const dirF = new THREE.Vector3().crossVectors(dirI, dirB);
+      const sinT = Math.sin(thetaRad);
+      const forceN = state.m0_B * state.m0_current * WIRE_L * sinT;
+      return { dirB, dirI, dirF, forceN, sinT, iSign };
+    }
+
+    function vectorName(v) {
+      if (v.lengthSq() < 0.01) return 'ZERO (Parallel)';
+      const n = v.clone().normalize();
+      if (n.y > 0.7) return 'UP (+Y)';
+      if (n.y < -0.7) return 'DOWN (−Y)';
+      if (n.x > 0.7) return 'RIGHT (+X)';
+      if (n.x < -0.7) return 'LEFT (−X)';
+      if (n.z > 0.7) return 'OUT (+Z)';
+      return 'INTO (−Z)';
+    }
+
+    /* =====================================================================
+       BUILD DYNAMIC CONTROL PANEL & TELEMETRY
+    ===================================================================== */
+    const modeControlsEl = document.getElementById('mode-controls');
+    const formulaBoxEl = document.getElementById('formula-box');
+    const telemetryGridEl = document.getElementById('telemetry-grid');
+    const examTrapBoxEl = document.getElementById('exam-trap-box');
+    const examBadgeEl = document.getElementById('exam-symbol-badge');
+
+    function rebuildModeControls() {
+      if (state.mode === 0) {
+        modeControlsEl.innerHTML = `
+          <h2 class="card-heading"><span>Motor Effect Controls</span></h2>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Magnetic Field (N→S)</span></div>
+            <div class="seg-group">
+              <button class="seg-btn ${state.m0_fieldDir === 1 ? 'active' : ''}" data-m0-b="1">Left → Right (+X)</button>
+              <button class="seg-btn ${state.m0_fieldDir === -1 ? 'active' : ''}" data-m0-b="-1">Right → Left (−X)</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Current Direction (I)</span></div>
+            <div class="seg-group cols-3">
+              <button class="seg-btn ${state.m0_currentMode === 'in' ? 'active' : ''}" data-m0-i="in">Into (−Z)</button>
+              <button class="seg-btn ${state.m0_currentMode === 'out' ? 'active' : ''}" data-m0-i="out">Out (+Z)</button>
+              <button class="seg-btn ${state.m0_currentMode === 'ac' ? 'active' : ''}" data-m0-i="ac">AC 50 Hz</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Wire Angle θ to B-Field</span><span class="ctrl-val" id="val-m0-ang">${state.m0_angleDeg}°</span></div>
+            <input type="range" id="sl-m0-ang" min="0" max="90" step="5" value="${state.m0_angleDeg}" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Current I</span><span class="ctrl-val" id="val-m0-curr">${state.m0_current.toFixed(1)} A</span></div>
+            <input type="range" id="sl-m0-curr" min="0.5" max="8.0" step="0.5" value="${state.m0_current}" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Field Strength B</span><span class="ctrl-val" id="val-m0-B">${state.m0_B.toFixed(1)} T</span></div>
+            <input type="range" id="sl-m0-B" min="0.1" max="1.0" step="0.1" value="${state.m0_B}" />
+          </div>
+          <div class="ctrl-group">
+            <label class="toggle-row"><span>Show 3D Left Hand</span><input type="checkbox" id="chk-m0-hand" ${state.m0_showHand ? 'checked' : ''} /></label>
+            <label class="toggle-row"><span>Show Catapult Field</span><input type="checkbox" id="chk-m0-cat" ${state.m0_showCatapult ? 'checked' : ''} /></label>
+            <label class="toggle-row"><span>Show Electron Flow (e⁻)</span><input type="checkbox" id="chk-m0-e" ${state.m0_showElectrons ? 'checked' : ''} /></label>
+          </div>
+          <button class="action-btn" id="btn-m0-kick" type="button">Trigger Motor Kick (Space)</button>
+        `;
+        modeControlsEl.querySelectorAll('[data-m0-b]').forEach(b => b.onclick = () => { state.m0_fieldDir = Number(b.dataset.m0B); rebuildModeControls(); updateUI(); if (state.predictMode) setupPredictPrompt(); });
+        modeControlsEl.querySelectorAll('[data-m0-i]').forEach(b => b.onclick = () => { state.m0_currentMode = b.dataset.m0I; rebuildModeControls(); updateUI(); if (state.predictMode) setupPredictPrompt(); });
+        modeControlsEl.querySelector('#sl-m0-ang').oninput = e => { state.m0_angleDeg = Number(e.target.value); modeControlsEl.querySelector('#val-m0-ang').textContent = `${state.m0_angleDeg}°`; updateUI(); };
+        modeControlsEl.querySelector('#sl-m0-curr').oninput = e => { state.m0_current = Number(e.target.value); modeControlsEl.querySelector('#val-m0-curr').textContent = `${state.m0_current.toFixed(1)} A`; updateUI(); };
+        modeControlsEl.querySelector('#sl-m0-B').oninput = e => { state.m0_B = Number(e.target.value); modeControlsEl.querySelector('#val-m0-B').textContent = `${state.m0_B.toFixed(1)} T`; updateUI(); };
+        modeControlsEl.querySelector('#chk-m0-hand').onchange = e => { state.m0_showHand = e.target.checked; updateUI(); };
+        modeControlsEl.querySelector('#chk-m0-cat').onchange = e => { state.m0_showCatapult = e.target.checked; updateUI(); };
+        modeControlsEl.querySelector('#chk-m0-e').onchange = e => { state.m0_showElectrons = e.target.checked; updateUI(); };
+        modeControlsEl.querySelector('#btn-m0-kick').onclick = () => { state.m0_kickTimer = 1.6; state.m0_rodOffsetY = 0; };
+      } else if (state.mode === 1) {
+        modeControlsEl.innerHTML = `
+          <h2 class="card-heading"><span>Straight Wire Controls</span></h2>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Conventional Current (I)</span></div>
+            <div class="seg-group cols-3">
+              <button class="seg-btn ${state.m1_currentMode === 'up' ? 'active' : ''}" data-m1-i="up">UP (+Y)</button>
+              <button class="seg-btn ${state.m1_currentMode === 'down' ? 'active' : ''}" data-m1-i="down">DOWN (−Y)</button>
+              <button class="seg-btn ${state.m1_currentMode === 'off' ? 'active' : ''}" data-m1-i="off">OFF</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Current I</span><span class="ctrl-val" id="val-m1-curr">${state.m1_current.toFixed(1)} A</span></div>
+            <input type="range" id="sl-m1-curr" min="0.5" max="10" step="0.5" value="${state.m1_current}" />
+          </div>
+          <div class="ctrl-group">
+            <label class="toggle-row"><span>Show Right-Hand Grip</span><input type="checkbox" id="chk-m1-hand" ${state.m1_showHand ? 'checked' : ''} /></label>
+            <label class="toggle-row"><span>Show Compasses</span><input type="checkbox" id="chk-m1-comp" ${state.m1_showCompasses ? 'checked' : ''} /></label>
+            <label class="toggle-row"><span>Show Electron Flow (e⁻)</span><input type="checkbox" id="chk-m1-e" ${state.m1_showElectrons ? 'checked' : ''} /></label>
+          </div>
+          <button class="action-btn secondary" id="btn-m1-top" type="button">Top-Down Exam View</button>
+        `;
+        modeControlsEl.querySelectorAll('[data-m1-i]').forEach(b => b.onclick = () => { state.m1_currentMode = b.dataset.m1I; rebuildModeControls(); updateUI(); if (state.predictMode) setupPredictPrompt(); });
+        modeControlsEl.querySelector('#sl-m1-curr').oninput = e => { state.m1_current = Number(e.target.value); modeControlsEl.querySelector('#val-m1-curr').textContent = `${state.m1_current.toFixed(1)} A`; updateUI(); };
+        modeControlsEl.querySelector('#chk-m1-hand').onchange = e => { state.m1_showHand = e.target.checked; updateUI(); };
+        modeControlsEl.querySelector('#chk-m1-comp').onchange = e => { state.m1_showCompasses = e.target.checked; updateUI(); };
+        modeControlsEl.querySelector('#chk-m1-e').onchange = e => { state.m1_showElectrons = e.target.checked; updateUI(); };
+        modeControlsEl.querySelector('#btn-m1-top').onclick = () => setCameraPreset('top');
+      } else if (state.mode === 2) {
+        modeControlsEl.innerHTML = `
+          <h2 class="card-heading"><span>Solenoid Controls</span></h2>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Current Direction</span></div>
+            <div class="seg-group cols-3">
+              <button class="seg-btn ${state.m2_currentMode === 'fwd' ? 'active' : ''}" data-m2-i="fwd">Forward</button>
+              <button class="seg-btn ${state.m2_currentMode === 'rev' ? 'active' : ''}" data-m2-i="rev">Reverse</button>
+              <button class="seg-btn ${state.m2_currentMode === 'off' ? 'active' : ''}" data-m2-i="off">OFF</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Core Material</span></div>
+            <div class="seg-group cols-3">
+              <button class="seg-btn ${state.m2_core === 'air' ? 'active' : ''}" data-m2-c="air">Air</button>
+              <button class="seg-btn ${state.m2_core === 'soft_iron' ? 'active' : ''}" data-m2-c="soft_iron">Soft Iron</button>
+              <button class="seg-btn ${state.m2_core === 'steel' ? 'active' : ''}" data-m2-c="steel">Steel</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Turns N</span><span class="ctrl-val" id="val-m2-turns">${state.m2_turns}</span></div>
+            <input type="range" id="sl-m2-turns" min="6" max="16" step="1" value="${state.m2_turns}" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Current I</span><span class="ctrl-val" id="val-m2-curr">${state.m2_current.toFixed(1)} A</span></div>
+            <input type="range" id="sl-m2-curr" min="0.5" max="6.0" step="0.5" value="${state.m2_current}" />
+          </div>
+          <div class="ctrl-group">
+            <label class="toggle-row"><span>Show Compasses</span><input type="checkbox" id="chk-m2-comp" ${state.m2_showCompasses ? 'checked' : ''} /></label>
+            <label class="toggle-row"><span>Show Pole Caps</span><input type="checkbox" id="chk-m2-caps" ${state.m2_showPoleCaps ? 'checked' : ''} /></label>
+          </div>
+        `;
+        modeControlsEl.querySelectorAll('[data-m2-i]').forEach(b => b.onclick = () => { state.m2_currentMode = b.dataset.m2I; rebuildModeControls(); updateUI(); if (state.predictMode) setupPredictPrompt(); });
+        modeControlsEl.querySelectorAll('[data-m2-c]').forEach(b => b.onclick = () => { state.m2_core = b.dataset.m2C; rebuildModeControls(); updateUI(); });
+        modeControlsEl.querySelector('#sl-m2-turns').oninput = e => { state.m2_turns = Number(e.target.value); modeControlsEl.querySelector('#val-m2-turns').textContent = `${state.m2_turns}`; rebuildSolenoidCoil(); updateUI(); };
+        modeControlsEl.querySelector('#sl-m2-curr').oninput = e => { state.m2_current = Number(e.target.value); modeControlsEl.querySelector('#val-m2-curr').textContent = `${state.m2_current.toFixed(1)} A`; updateUI(); };
+        modeControlsEl.querySelector('#chk-m2-comp').onchange = e => { state.m2_showCompasses = e.target.checked; updateUI(); };
+        modeControlsEl.querySelector('#chk-m2-caps').onchange = e => { state.m2_showPoleCaps = e.target.checked; updateUI(); };
+      } else {
+        modeControlsEl.innerHTML = `
+          <h2 class="card-heading"><span>Charged Particle Controls</span></h2>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Particle Type</span></div>
+            <div class="seg-group">
+              <button class="seg-btn ${state.m3_particle === 'proton' ? 'active' : ''}" data-m3-p="proton">Proton (+e)</button>
+              <button class="seg-btn ${state.m3_particle === 'electron' ? 'active' : ''}" data-m3-p="electron">Electron (−e)</button>
+              <button class="seg-btn ${state.m3_particle === 'alpha' ? 'active' : ''}" data-m3-p="alpha">Alpha (+2e)</button>
+              <button class="seg-btn ${state.m3_particle === 'neutron' ? 'active' : ''}" data-m3-p="neutron">Neutron (0)</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>B-Field Direction</span></div>
+            <div class="seg-group">
+              <button class="seg-btn ${state.m3_bDir === 'in' ? 'active' : ''}" data-m3-b="in">Into Page (−Z)</button>
+              <button class="seg-btn ${state.m3_bDir === 'out' ? 'active' : ''}" data-m3-b="out">Out of Page (+Z)</button>
+              <button class="seg-btn ${state.m3_bDir === 'up' ? 'active' : ''}" data-m3-b="up">Up (+Y)</button>
+              <button class="seg-btn ${state.m3_bDir === 'right' ? 'active' : ''}" data-m3-b="right">Right (+X)</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Field B</span><span class="ctrl-val" id="val-m3-B">${state.m3_B.toFixed(1)} T</span></div>
+            <input type="range" id="sl-m3-B" min="0.2" max="1.0" step="0.1" value="${state.m3_B}" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Speed v</span><span class="ctrl-val" id="val-m3-v">${state.m3_speed.toFixed(1)}</span></div>
+            <input type="range" id="sl-m3-v" min="3.0" max="10.0" step="0.5" value="${state.m3_speed}" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Pitch Angle θ</span><span class="ctrl-val" id="val-m3-p">${state.m3_pitchDeg}°</span></div>
+            <input type="range" id="sl-m3-p" min="45" max="90" step="5" value="${state.m3_pitchDeg}" />
+          </div>
+          <div class="btn-row">
+            <button class="action-btn" id="btn-m3-launch" type="button">Launch</button>
+            <button class="action-btn secondary" id="btn-m3-clear" type="button">Clear Trails</button>
+          </div>
+        `;
+        modeControlsEl.querySelectorAll('[data-m3-p]').forEach(b => b.onclick = () => { state.m3_particle = b.dataset.m3P; rebuildModeControls(); launchParticle(false); if (state.predictMode) setupPredictPrompt(); });
+        modeControlsEl.querySelectorAll('[data-m3-b]').forEach(b => b.onclick = () => { state.m3_bDir = b.dataset.m3B; rebuildModeControls(); launchParticle(true); if (state.predictMode) setupPredictPrompt(); });
+        modeControlsEl.querySelector('#sl-m3-B').oninput = e => { state.m3_B = Number(e.target.value); modeControlsEl.querySelector('#val-m3-B').textContent = `${state.m3_B.toFixed(1)} T`; updateUI(); };
+        modeControlsEl.querySelector('#sl-m3-v').oninput = e => { state.m3_speed = Number(e.target.value); modeControlsEl.querySelector('#val-m3-v').textContent = `${state.m3_speed.toFixed(1)}`; updateUI(); };
+        modeControlsEl.querySelector('#sl-m3-p').oninput = e => { state.m3_pitchDeg = Number(e.target.value); modeControlsEl.querySelector('#val-m3-p').textContent = `${state.m3_pitchDeg}°`; updateUI(); };
+        modeControlsEl.querySelector('#btn-m3-launch').onclick = () => launchParticle(false);
+        modeControlsEl.querySelector('#btn-m3-clear').onclick = () => launchParticle(true);
+      }
+    }
+
+    function updateUI() {
+      groupM0.visible = state.mode === 0;
+      groupM1.visible = state.mode === 1;
+      groupM2.visible = state.mode === 2;
+      groupM3.visible = state.mode === 3;
+
+      clearLabels();
+      examBadgeEl.classList.remove('visible');
+
+      if (state.mode === 0) {
+        const { dirB, dirF, forceN } = getM0Vectors(performance.now() * 0.001);
+        formulaBoxEl.textContent = 'F = B · I · L · sin θ   (L = 0.25 m)';
+        telemetryGridEl.innerHTML = `
+          <div class="tel-item"><div class="tel-lbl">Force F</div><div class="tel-val" style="color:var(--col-f);">${state.predictMode && !state.predictAnswered ? '?' : forceN.toFixed(2) + ' N'}</div></div>
+          <div class="tel-item"><div class="tel-lbl">Direction</div><div class="tel-val">${state.predictMode && !state.predictAnswered ? '?' : vectorName(dirF)}</div></div>
+          <div class="tel-item"><div class="tel-lbl">Field B</div><div class="tel-val" style="color:var(--col-b);">${state.m0_B.toFixed(1)} T</div></div>
+          <div class="tel-item"><div class="tel-lbl">Current I</div><div class="tel-val" style="color:var(--col-i);">${state.m0_current.toFixed(1)} A</div></div>
+        `;
+
+        let trap = '<strong>Catapult Field:</strong> Field lines reinforce and crowd on one side of the rod and cancel on the opposite side. The rod is pushed from the <em>strong</em> region to the <em>weak</em> region.';
+        if (state.m0_angleDeg === 0) trap = '<strong>Parallel Wire Trap:</strong> When the wire is parallel to the magnetic field (θ = 0°), sin θ = 0 so <strong>F = 0 N</strong>! No motor effect occurs.';
+        else if (state.m0_currentMode === 'ac') trap = '<strong>AC Vibration Trap:</strong> Reversing current 50 times per second flips the force up and down rapidly—exactly how a <strong>loudspeaker coil</strong> vibrates!';
+        else if (state.m0_showElectrons) trap = '<strong>Electron Flow Trap:</strong> Fleming’s Left-Hand Rule uses <strong>CONVENTIONAL current (+ → −)</strong>, NOT electron flow (e⁻). Always point your middle finger <em>opposite</em> to the violet electrons!';
+        examTrapBoxEl.innerHTML = trap;
+
+        addLabel(() => magLeft.position.clone().add(new THREE.Vector3(0, 1.0, 0)), state.m0_fieldDir === 1 ? 'N' : 'S', state.m0_fieldDir === 1 ? 'lbl-n' : 'lbl-s');
+        addLabel(() => magRight.position.clone().add(new THREE.Vector3(0, 1.0, 0)), state.m0_fieldDir === 1 ? 'S' : 'N', state.m0_fieldDir === 1 ? 'lbl-s' : 'lbl-n');
+        addLabel(() => arrowB.position.clone().add(dirB.clone().multiplyScalar(1.3)), 'B', 'lbl-b');
+        if (state.m0_showHand && !(state.predictMode && !state.predictAnswered)) {
+          addLabel(() => leftHand.userData.tipF.getWorldPosition(new THREE.Vector3()), 'F (Thumb)', 'lbl-f');
+          addLabel(() => leftHand.userData.tipB.getWorldPosition(new THREE.Vector3()), 'B (Index)', 'lbl-b');
+          addLabel(() => leftHand.userData.tipI.getWorldPosition(new THREE.Vector3()), 'I (Middle)', 'lbl-i');
+        }
+        if (state.predictMode && !state.predictAnswered) {
+          addLabel(new THREE.Vector3(0, 2.25, 0), '? Force F', 'lbl-mystery');
+        }
+      } else if (state.mode === 1) {
+        formulaBoxEl.textContent = 'B ∝ I / r   (Right-Hand Grip Rule)';
+        const isUp = state.m1_currentMode === 'up';
+        const isOff = state.m1_currentMode === 'off';
+        telemetryGridEl.innerHTML = `
+          <div class="tel-item"><div class="tel-lbl">Current I</div><div class="tel-val" style="color:var(--col-i);">${isOff ? '0.0 A' : state.m1_current.toFixed(1) + ' A'}</div></div>
+          <div class="tel-item"><div class="tel-lbl">Top-Down B</div><div class="tel-val" style="color:var(--col-b);">${state.predictMode && !state.predictAnswered ? '?' : (isOff ? 'None' : (isUp ? 'Anticlockwise' : 'Clockwise'))}</div></div>
+        `;
+        examBadgeEl.classList.add('visible');
+        document.getElementById('symbol-glyph').textContent = isOff ? '○' : (isUp ? '⊙' : '⊗');
+        document.getElementById('symbol-title').textContent = isOff ? 'No Current' : (isUp ? 'Current OUT (⊙)' : 'Current INTO (⊗)');
+        document.getElementById('symbol-sub').textContent = isOff ? 'No circular field' : (isUp ? 'Anticlockwise B-field' : 'Clockwise B-field');
+
+        examTrapBoxEl.innerHTML = state.m1_showElectrons
+          ? '<strong>Electron Flow Trap:</strong> Right-Hand Grip thumb follows <strong>conventional current (+ → −)</strong>, opposite to the drifting violet electrons!'
+          : '<strong>Field Spacing Rule:</strong> Concentric circles get <em>further apart</em> as radius increases because magnetic field strength falls with distance (B ∝ I / r).';
+
+        if (state.predictMode && !state.predictAnswered) {
+          addLabel(new THREE.Vector3(0, 1.85, 1.15), '? Field Sense', 'lbl-mystery');
+        } else if (!isOff) {
+          addLabel(new THREE.Vector3(0.45, 3.15, 0), 'I', 'lbl-i');
+          addLabel(new THREE.Vector3(1.5, 1.55, 0), 'B', 'lbl-b');
+        }
+      } else if (state.mode === 2) {
+        const isOff = state.m2_currentMode === 'off';
+        const isFwd = state.m2_currentMode === 'fwd';
+        const coreFactor = state.m2_core === 'air' ? 1 : (state.m2_core === 'soft_iron' ? 10 : 6);
+        const residual = state.m2_core === 'steel' && isOff;
+        const nSide = isFwd ? 'Right (+X)' : 'Left (−X)';
+        formulaBoxEl.textContent = 'B_rel ∝ μᵣ · N · I   (Solenoid)';
+        telemetryGridEl.innerHTML = `
+          <div class="tel-item"><div class="tel-lbl">North Pole</div><div class="tel-val" style="color:#FCA5A5;">${state.predictMode && !state.predictAnswered ? '?' : (isOff && !residual ? 'None' : nSide)}</div></div>
+          <div class="tel-item"><div class="tel-lbl">Core μᵣ</div><div class="tel-val">${coreFactor}× (${state.m2_core.replace('_', ' ')})</div></div>
+        `;
+        examTrapBoxEl.innerHTML = state.m2_core === 'steel'
+          ? '<strong>Steel Core Trap:</strong> Steel is magnetically <em>hard</em>—it retains residual magnetism even when current is switched OFF (permanent magnet).'
+          : '<strong>Soft Iron vs Steel:</strong> Soft iron greatly boosts field strength when ON, and loses magnetism immediately when switched OFF (ideal for electromagnets).';
+
+        if (state.predictMode && !state.predictAnswered) {
+          addLabel(new THREE.Vector3(-1.8, 2.05, 0), '? Pole', 'lbl-mystery');
+          addLabel(new THREE.Vector3( 1.8, 2.05, 0), '? Pole', 'lbl-mystery');
+        } else if (!isOff || residual) {
+          addLabel(new THREE.Vector3(isFwd ? 1.85 : -1.85, 2.1, 0), 'N', 'lbl-n');
+          addLabel(new THREE.Vector3(isFwd ? -1.85 : 1.85, 2.1, 0), 'S', 'lbl-s');
+        }
+      } else {
+        const pd = particleData[state.m3_particle];
+        const rCm = pd.q === 0 ? '∞ (Straight)' : ((pd.m * state.m3_speed) / (Math.abs(pd.q) * state.m3_B)).toFixed(1) + ' cm';
+        formulaBoxEl.textContent = 'r = m·v / (|q|·B)   (Lorentz Force)';
+        telemetryGridEl.innerHTML = `
+          <div class="tel-item"><div class="tel-lbl">Charge / Mass</div><div class="tel-val">${pd.qLabel}</div></div>
+          <div class="tel-item"><div class="tel-lbl">Orbit Radius</div><div class="tel-val" style="color:var(--col-b);">${state.predictMode && !state.predictAnswered ? '?' : rCm}</div></div>
+        `;
+        let trap = '<strong>Helical Motion:</strong> When pitch angle θ &lt; 90°, the velocity component parallel to B stays constant, stretching the circular orbit into a smooth helix.';
+        if (state.m3_particle === 'neutron') trap = '<strong>Neutron Trap:</strong> A neutron has zero charge (q = 0), so magnetic force F = Bqv = 0 N. It travels completely <em>undeflected</em>!';
+        else if (state.m3_particle === 'electron') trap = '<strong>Negative Charge Trap:</strong> Because electrons carry negative charge (−e), conventional current <strong>I</strong> points <em>opposite</em> to velocity <strong>v</strong>!';
+        examTrapBoxEl.innerHTML = trap;
+
+        if (state.predictMode && !state.predictAnswered) {
+          addLabel(new THREE.Vector3(0.5, 2.2, 0), '? Path', 'lbl-mystery');
+        } else {
+          addLabel(() => particleMesh.position.clone().add(new THREE.Vector3(0, 0.35, 0)), pd.name.split(' ')[0], 'lbl-f');
+        }
+      }
+    }
+
+    /* =====================================================================
+       HIDE & PREDICT QUIZ ENGINE
+    ===================================================================== */
+    const predictOverlay = document.getElementById('predict-overlay');
+    const predictQEl = document.getElementById('predict-question');
+    const predictChoicesEl = document.getElementById('predict-choices');
+    const predictFeedbackEl = document.getElementById('predict-feedback');
+    const predictScoreEl = document.getElementById('predict-score');
+
+    function setupPredictPrompt() {
+      state.predictAnswered = false;
+      predictFeedbackEl.classList.remove('visible');
+      predictChoicesEl.innerHTML = '';
+
+      let q = '', choices = [], answer = '', explanation = '';
+
+      if (state.mode === 0) {
+        const { dirF } = getM0Vectors(0);
+        const fLabel = vectorName(dirF);
+        const bText = state.m0_fieldDir === 1 ? 'LEFT → RIGHT (+X)' : 'RIGHT → LEFT (−X)';
+        const iText = state.m0_currentMode === 'in' ? 'INTO the page (−Z)' : 'OUT of the page (+Z)';
+        q = `Magnetic field (N→S) is ${bText}. Conventional current is ${iText}. Which way is Force F on the wire?`;
+        choices = ['UP (+Y)', 'DOWN (−Y)', 'LEFT (−X)', 'ZERO (Parallel)'];
+        answer = fLabel;
+        explanation = `By Fleming’s Left-Hand Rule (Index B = ${bText}, Middle I = ${iText}), your thumb points <strong>${fLabel}</strong>.`;
+      } else if (state.mode === 1) {
+        const isUp = state.m1_currentMode === 'up';
+        q = `Conventional current flows ${isUp ? 'UP (+Y)' : 'DOWN (−Y)'} in the vertical wire. Viewed from top-down, which way do the magnetic field circles go?`;
+        choices = ['Anticlockwise', 'Clockwise', 'Radially outward', 'No field'];
+        answer = state.m1_currentMode === 'off' ? 'No field' : (isUp ? 'Anticlockwise' : 'Clockwise');
+        explanation = `Right-Hand Grip Rule: point right thumb ${isUp ? 'UP' : 'DOWN'}; your curled fingers wrap <strong>${answer}</strong> when viewed from above.`;
+      } else if (state.mode === 2) {
+        const isFwd = state.m2_currentMode === 'fwd';
+        q = `Current flows ${isFwd ? 'Forward' : 'Reverse'} through the solenoid coils. Which end becomes the NORTH pole?`;
+        choices = ['Right (+X)', 'Left (−X)', 'Top (+Y)', 'Both ends N'];
+        answer = isFwd ? 'Right (+X)' : 'Left (−X)';
+        explanation = `Curl your right-hand fingers along the coil current; your thumb points toward the <strong>${answer}</strong> end (North pole).`;
+      } else {
+        const pd = particleData[state.m3_particle];
+        const bVec = getM3BVector();
+        const vInit = new THREE.Vector3(1, 0, 0);
+        const fDir = new THREE.Vector3().crossVectors(vInit, bVec).multiplyScalar(pd.q);
+        const ans = pd.q === 0 ? 'Straight (no curve)' : (fDir.lengthSq() < 0.01 ? 'Straight (no curve)' : (fDir.y > 0 ? 'Curves UP (+Y)' : (fDir.y < 0 ? 'Curves DOWN (−Y)' : (fDir.z > 0 ? 'Curves OUT (+Z)' : 'Curves INTO (−Z)'))));
+        q = `A ${pd.name} enters moving RIGHT (+X) into a B-field pointing ${state.m3_bDir.toUpperCase()}. How does it initially deflect?`;
+        choices = ['Curves UP (+Y)', 'Curves DOWN (−Y)', 'Curves OUT (+Z)', 'Straight (no curve)'];
+        answer = ans;
+        explanation = pd.q === 0
+          ? 'Neutrons have zero charge (q = 0), so F = 0 N and the path stays completely straight!'
+          : `Using F = q(v × B) with sign ${pd.q > 0 ? '+q' : '−q'}, the particle initially <strong>${ans}</strong>.`;
+      }
+
+      predictQEl.textContent = q;
+      choices.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = c;
+        btn.onclick = () => {
+          if (state.predictAnswered) return;
+          state.predictAnswered = true;
+          state.scoreTotal++;
+          const ok = c === answer;
+          if (ok) { state.scoreCorrect++; btn.classList.add('correct'); }
+          else {
+            btn.classList.add('wrong');
+            [...predictChoicesEl.children].forEach(b => { if (b.textContent === answer) b.classList.add('correct'); });
+          }
+          predictScoreEl.textContent = `Score: ${state.scoreCorrect} / ${state.scoreTotal}`;
+          predictFeedbackEl.innerHTML = `${ok ? '<strong style="color:#86EFAC;">Correct!</strong> ' : '<strong style="color:#FCA5A5;">Not quite.</strong> '}${explanation}`;
+          predictFeedbackEl.classList.add('visible');
+          updateUI();
+        };
+        predictChoicesEl.appendChild(btn);
+      });
+    }
+
+    /* =====================================================================
+       EVENT LISTENERS & SHORTCUTS
+    ===================================================================== */
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.mode = Number(tab.dataset.mode);
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active);
+        });
+        rebuildModeControls();
+        if (state.mode === 3) launchParticle(true);
+        if (state.predictMode) setupPredictPrompt();
+        updateUI();
+        setCameraPreset('iso');
+      });
+    });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+    });
+
+    document.getElementById('btn-labels').addEventListener('click', (e) => {
+      state.showLabels = !state.showLabels;
+      e.currentTarget.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-predict').addEventListener('click', (e) => {
+      state.predictMode = !state.predictMode;
+      e.currentTarget.classList.toggle('active', state.predictMode);
+      predictOverlay.classList.toggle('visible', state.predictMode);
+      if (state.predictMode) setupPredictPrompt();
+      updateUI();
+    });
+
+    document.getElementById('btn-new-scenario').addEventListener('click', () => {
+      if (state.mode === 0) {
+        state.m0_fieldDir = Math.random() < 0.5 ? 1 : -1;
+        state.m0_currentMode = Math.random() < 0.5 ? 'in' : 'out';
+      } else if (state.mode === 1) {
+        state.m1_currentMode = Math.random() < 0.5 ? 'up' : 'down';
+      } else if (state.mode === 2) {
+        state.m2_currentMode = Math.random() < 0.5 ? 'fwd' : 'rev';
+      } else {
+        const ps = ['proton', 'electron', 'alpha', 'neutron'];
+        state.m3_particle = ps[Math.floor(Math.random() * ps.length)];
+        launchParticle(true);
+      }
+      rebuildModeControls();
+      setupPredictPrompt();
+      updateUI();
+    });
+
+    const panelEl = document.getElementById('control-panel');
+    document.getElementById('btn-drawer').addEventListener('click', () => {
+      panelEl.classList.toggle('open');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.mode === 0) { state.m0_kickTimer = 1.6; state.m0_rodOffsetY = 0; }
+        if (state.mode === 3) launchParticle(false);
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        document.querySelector(`.mode-tab[data-mode="${Number(e.key) - 1}"]`).click();
+      } else if (e.key.toLowerCase() === 'l') {
+        document.getElementById('btn-labels').click();
+      } else if (e.key.toLowerCase() === 'h') {
+        if (state.mode === 0) { state.m0_showHand = !state.m0_showHand; rebuildModeControls(); updateUI(); }
+        if (state.mode === 1) { state.m1_showHand = !state.m1_showHand; rebuildModeControls(); updateUI(); }
+      } else if (e.key.toLowerCase() === 'r') {
+        setCameraPreset('reset');
+      }
+    });
+
+    // ResizeObserver for crisp responsive canvas
+    const ro = new ResizeObserver(() => {
+      const w = container.clientWidth;
+      const h = Math.max(1, container.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    ro.observe(container);
+
+    /* =====================================================================
+       MAIN ANIMATION LOOP
+    ===================================================================== */
+    const clock = new THREE.Clock();
+    const _basisMat = new THREE.Matrix4();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.elapsedTime;
+
+      // Smooth Camera Preset Lerp
+      if (camLerp) {
+        camLerp.t = Math.min(1, camLerp.t + dt * 3.8);
+        const s = 1 - Math.pow(1 - camLerp.t, 3);
+        camera.position.lerp(camLerp.pos, s * 0.25 + 0.04);
+        controls.target.lerp(camLerp.tgt, s * 0.25 + 0.04);
+        if (camLerp.t >= 1) camLerp = null;
+      }
+      controls.update();
+
+      const hideAnswer = state.predictMode && !state.predictAnswered;
+
+      // ---- MODE 0: MOTOR EFFECT ----
+      if (state.mode === 0) {
+        const { dirB, dirI, dirF, forceN, iSign } = getM0Vectors(t);
+
+        // Pole swaps
+        magLeft.material[0].map = state.m0_fieldDir === 1 ? texN : texS;
+        magLeft.material[1].map = state.m0_fieldDir === 1 ? texN : texS;
+        magLeft.material.slice(2).forEach(m => m.color.setHex(state.m0_fieldDir === 1 ? 0xdc2626 : 0x2563eb));
+        magRight.material[0].map = state.m0_fieldDir === 1 ? texS : texN;
+        magRight.material[1].map = state.m0_fieldDir === 1 ? texS : texN;
+        magRight.material.slice(2).forEach(m => m.color.setHex(state.m0_fieldDir === 1 ? 0x2563eb : 0xdc2626));
+
+        // Rod angle & kick/AC motion
+        rodGroup.rotation.y = (90 - state.m0_angleDeg) * Math.PI / 180;
+        if (state.m0_currentMode === 'ac') {
+          state.m0_rodOffsetY = Math.sin(t * 16) * 0.14 * (forceN / 1.2);
+        } else if (state.m0_kickTimer > 0 && !hideAnswer) {
+          state.m0_kickTimer -= dt;
+          state.m0_rodOffsetY = Math.sin((1.6 - state.m0_kickTimer) * Math.PI / 1.6) * dirF.y * 0.52 * Math.min(1.2, forceN + 0.3);
+        } else {
+          state.m0_rodOffsetY *= 0.88;
+        }
+        rodGroup.position.y = 1.18 + state.m0_rodOffsetY;
+
+        // Electron drift (opposite to conventional current I)
+        m0Electrons.forEach((s, idx) => {
+          s.visible = state.m0_showElectrons;
+          if (state.m0_showElectrons) {
+            const z = ((idx / m0Electrons.length) + t * 0.45 * (-iSign)) % 1;
+            s.position.z = ((z + 1) % 1) * 2.6 - 1.3;
+          }
+        });
+
+        // Vector arrows
+        arrowB.position.set(0, 1.18, 0);
+        arrowB.setDir(dirB);
+        arrowB.setLength(1.0 + state.m0_B * 0.7);
+
+        arrowI.position.set(0, 1.18, 0);
+        arrowI.setDir(dirI);
+        arrowI.setLength(0.95 + state.m0_current * 0.08);
+
+        arrowF.visible = !hideAnswer && forceN > 0.01;
+        if (arrowF.visible) {
+          arrowF.position.set(0, 1.18 + state.m0_rodOffsetY, 0);
+          arrowF.setDir(dirF);
+          arrowF.setLength(0.75 + forceN * 0.6);
+        }
+
+        // Orient anatomically correct 3D Left Hand: basis (+X=I, +Y=F, -Z=B)
+        leftHand.visible = state.m0_showHand && !hideAnswer && forceN > 0.01;
+        if (leftHand.visible) {
+          const zBack = dirB.clone().negate(); // local +Z points backward from index finger (-Z = B)
+          const orthoF = new THREE.Vector3().crossVectors(dirI, dirB).normalize();
+          const orthoI = new THREE.Vector3().crossVectors(dirB, orthoF).normalize();
+          _basisMat.makeBasis(orthoI, orthoF, zBack);
+          leftHand.quaternion.setFromRotationMatrix(_basisMat);
+        }
+
+        // Catapult field lines
+        catapultGroup.visible = state.m0_showCatapult && !hideAnswer;
+        if (catapultGroup.visible) {
+          updateCatapultLines(dirB, dirI, state.m0_current, t);
+        }
+      }
+
+      // ---- MODE 1: STRAIGHT WIRE ----
+      if (state.mode === 1) {
+        const isOff = state.m1_currentMode === 'off';
+        const isUp = state.m1_currentMode === 'up';
+        m1CurrentArrow.visible = !isOff;
+        if (!isOff) m1CurrentArrow.setDir(new THREE.Vector3(0, isUp ? 1 : -1, 0));
+        m1CurrentArrow.setLength(0.95 + state.m1_current * 0.06);
+
+        m1FieldGroup.visible = !isOff && !hideAnswer;
+        const sense = isUp ? -1 : 1; // Top-down +Y: anticlockwise = decreasing angle in XZ
+        m1RingArrows.forEach(a => {
+          const ang = a.baseAngle + t * a.speed * sense * (0.6 + state.m1_current * 0.12);
+          a.mesh.position.set(Math.cos(ang) * a.r, 1.26, Math.sin(ang) * a.r);
+          const tx = -Math.sin(ang) * sense;
+          const tz = Math.cos(ang) * sense;
+          a.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(tx, 0, tz));
+        });
+
+        m1CompassGroup.visible = state.m1_showCompasses && !hideAnswer;
+        m1Compasses.forEach(({ compass, ang }) => {
+          const tx = -Math.sin(ang) * sense;
+          const tz = Math.cos(ang) * sense;
+          const targetRot = isOff ? 0 : Math.atan2(tx, tz);
+          compass.userData.needle.rotation.y += (targetRot - compass.userData.needle.rotation.y) * 0.12;
+        });
+
+        m1HandGroup.visible = state.m1_showHand && !isOff && !hideAnswer;
+        m1HandGroup.rotation.x = isUp ? 0 : Math.PI;
+
+        m1Electrons.forEach((s, idx) => {
+          s.visible = state.m1_showElectrons && !isOff;
+          if (s.visible) {
+            const y = ((idx / m1Electrons.length) + t * 0.5 * (isUp ? -1 : 1)) % 1;
+            s.position.y = ((y + 1) % 1) * 3.4 + 0.15;
+          }
+        });
+      }
+
+      // ---- MODE 2: SOLENOID ----
+      if (state.mode === 2) {
+        const isOff = state.m2_currentMode === 'off';
+        const isFwd = state.m2_currentMode === 'fwd';
+        const residual = state.m2_core === 'steel' && isOff;
+        const activeMag = !isOff || residual;
+
+        m2CoreMesh.visible = state.m2_core !== 'air';
+        m2CoreMesh.material.color.setHex(state.m2_core === 'soft_iron' ? 0x64748b : 0x334155);
+
+        capLeft.visible = state.m2_showPoleCaps && activeMag && !hideAnswer;
+        capRight.visible = state.m2_showPoleCaps && activeMag && !hideAnswer;
+        capLeft.material = isFwd ? capSMat : capNMat;
+        capRight.material = isFwd ? capNMat : capSMat;
+
+        m2FieldGroup.visible = activeMag && !hideAnswer;
+        const dirSign = isFwd ? 1 : -1;
+        m2Beads.forEach(b => {
+          const u = ((b.offset + t * 0.22 * dirSign) % 1 + 1) % 1;
+          const p = b.curve.getPointAt(u);
+          const tan = b.curve.getTangentAt(u).multiplyScalar(dirSign);
+          b.mesh.position.copy(p);
+          b.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan.normalize());
+        });
+
+        m2CompassGroup.visible = state.m2_showCompasses && !hideAnswer;
+        m2Compasses.forEach(({ compass, x }) => {
+          const targetAngle = activeMag ? Math.atan2(dirSign * (x > 0 ? 1 : 1), 0) : 0;
+          compass.userData.needle.rotation.y += (targetAngle - compass.userData.needle.rotation.y) * 0.1;
+        });
+      }
+
+      // ---- MODE 3: CHARGED PARTICLE ----
+      if (state.mode === 3) {
+        const bVec = getM3BVector();
+        const bNorm = bVec.clone().normalize();
+        m3BArrows.forEach(a => a.setDir(bNorm));
+
+        const pd = particleData[state.m3_particle];
+        if (simP.active && !hideAnswer) {
+          const steps = 6;
+          const sdt = dt / steps;
+          for (let s = 0; s < steps; s++) {
+            const acc = new THREE.Vector3().crossVectors(simP.vel, bVec).multiplyScalar((pd.q / pd.m) * 2.2);
+            simP.vel.addScaledVector(acc, sdt);
+            simP.pos.addScaledVector(simP.vel, sdt);
+          }
+          if (Math.abs(simP.pos.x) > 2.75 || Math.abs(simP.pos.y - 1.9) > 1.85 || Math.abs(simP.pos.z) > 1.85 || simP.pts.length > 420) {
+            simP.active = false;
+          } else {
+            simP.pts.push(simP.pos.clone());
+            simP.line.geometry.dispose();
+            simP.line.geometry = new THREE.BufferGeometry().setFromPoints(simP.pts);
+          }
+        }
+        particleMesh.position.copy(simP.pos);
+        particleMesh.visible = !hideAnswer;
+
+        const showTriad = state.m3_showTriad && !hideAnswer && simP.active;
+        pArrowV.visible = showTriad;
+        pArrowF.visible = showTriad && pd.q !== 0;
+        pArrowI.visible = showTriad && pd.q !== 0;
+        if (showTriad) {
+          pArrowV.position.copy(simP.pos); pArrowV.setDir(simP.vel); pArrowV.setLength(0.85);
+          const fDir = new THREE.Vector3().crossVectors(simP.vel, bVec).multiplyScalar(pd.q);
+          pArrowF.position.copy(simP.pos); pArrowF.setDir(fDir); pArrowF.setLength(0.95);
+          const iDir = simP.vel.clone().multiplyScalar(pd.q > 0 ? 1 : -1);
+          pArrowI.position.copy(simP.pos); pArrowI.setDir(iDir); pArrowI.setLength(0.75);
+        }
+      }
+
+      updateLabels();
+      renderer.render(scene, camera);
+    }
+
+    // Initialize
+    rebuildModeControls();
+    updateUI();
+    animate();
+  </script>
+</body>
+</html>
