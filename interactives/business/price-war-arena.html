@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Price War Arena: Strategic Pricing &amp; Oligopoly Lab (BUS-SIM-02) | Muhammad Umair Iqbal</title>
+  <meta name="description" content="Interactive secondary oligopoly &amp; strategic pricing lab covering Prisoner’s Dilemma, Hotelling spatial competition with MCC, Cournot/Stackelberg, repeated price wars, and the Keynesian p-Beauty Contest. Prepared by Muhammad Umair Iqbal." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='%230F2537' stroke='%23B68D40' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23B68D40' text-anchor='middle'%3EMU%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Analytics 4 (Non-blocking) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-65273VQSD5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-65273VQSD5');
+  </script>
+
+  <!-- Typography: Playfair Display & Inter with crisp offline fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM: c-suitetraining.com (Navy #0F2537 / Gold #B68D40)
+       ============================================================ */
+    :root {
+      --navy: #0F2537;
+      --navy-dark: #091824;
+      --navy-mid: #1B3B54;
+      --navy-soft: #EAF1F6;
+      --gold: #B68D40;
+      --gold-light: #D5AF63;
+      --gold-dark: #8A651D;
+      --gold-tint: #F7F1E3;
+      --gold-border: #E2CFA3;
+      --bg: #F6F8FA;
+      --surface: #FFFFFF;
+      --border: #DCE3EA;
+      --border-strong: #C1CDD8;
+      --slate: #475569;
+      --text: #1E293B;
+      --text-sec: #475569;
+      --text-muted: #64748B;
+      --emerald: #15803D;
+      --emerald-soft: #DCFCE7;
+      --crimson: #B91C1C;
+      --crimson-soft: #FEE2E2;
+      --steel: #1D4ED8;
+      --steel-soft: #DBEAFE;
+      --gray-soft: #EEF2F6;
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 37, 55, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 37, 55, 0.09);
+      --shadow-lg: 0 14px 36px rgba(15, 37, 55, 0.16);
+      --max-w: 1200px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .serif { font-family: var(--font-serif); color: var(--navy); margin: 0; line-height: 1.24; }
+    p { margin: 0; }
+    a { color: var(--navy); text-decoration: none; }
+    button, input, select { font-family: var(--font-sans); }
+    button { cursor: pointer; touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ============================================================
+       CANONICAL SITE HEADER (c-suitetraining.com)
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(9, 24, 36, 0.25);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .mu-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--navy-dark);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link, .nav-drop-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.16s, color 0.16s;
+    }
+    .nav-link:hover, .nav-drop-btn:hover { background: rgba(255, 255, 255, 0.09); color: #FFFFFF; }
+    .nav-active { color: var(--gold-light) !important; font-weight: 600; }
+    .nav-dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 240px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      margin-top: 4px;
+      display: none;
+      z-index: 250;
+    }
+    .dropdown-menu::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: transparent;
+    }
+    .nav-dropdown.open .dropdown-menu { display: block; animation: fadeIn 0.14s ease; }
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .dropdown-menu a span { font-size: 11px; color: var(--text-muted); }
+    .dropdown-menu a:hover { background: var(--gold-tint); color: var(--navy); }
+    .dropdown-menu a.is-current { background: var(--gold-tint); color: var(--navy); font-weight: 700; }
+    .mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .mobile-drawer {
+      display: none;
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 20px 18px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 9px 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .mobile-drawer a.is-gold { color: var(--gold-light); font-weight: 600; }
+
+    /* ============================================================
+       SUB-BAR NAVIGATION
+       ============================================================ */
+    .sub-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .sub-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .breadcrumb a { color: var(--text-sec); font-weight: 500; }
+    .breadcrumb a:hover { color: var(--navy); text-decoration: underline; }
+    .breadcrumb .bc-current { color: var(--navy); font-weight: 600; }
+    .back-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .sub-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--navy);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { background: var(--gold-tint); border-color: var(--gold); color: var(--navy); }
+    .pill-btn.navy { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+    .pill-btn.navy:hover { background: var(--navy-dark); }
+    .pill-btn.gold-outline { color: #7C5B1D; border-color: var(--gold); background: var(--gold-tint); }
+    .pill-btn.gold-outline:hover { background: var(--gold); color: #FFFFFF; }
+
+    /* ============================================================
+       FULL-SCREEN / DISTRACTION-FREE MODE
+       ============================================================ */
+    .fs-toolbar {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 380;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 37, 55, 0.94);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 8px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(6px);
+    }
+    .fs-toolbar button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .fs-toolbar button:hover { background: rgba(255, 255, 255, 0.22); border-color: var(--gold-light); }
+    .fs-toolbar button.fs-exit-btn { background: var(--gold); border-color: var(--gold); color: #FFFFFF; }
+    .fs-toolbar button.fs-exit-btn:hover { background: #9D7833; }
+
+    body.fullscreen-mode { background: #F1F5F9; }
+    body.fullscreen-mode .site-header,
+    body.fullscreen-mode .sub-bar,
+    body.fullscreen-mode .site-footer { display: none !important; }
+    body.fullscreen-mode .fs-toolbar { display: flex; animation: fadeIn 0.2s ease; }
+    body.fullscreen-mode .container { max-width: 1380px; padding: 0 28px; }
+    body.fullscreen-mode .hero-banner { display: none !important; }
+    body.fullscreen-mode .tabs-bar { padding-right: 260px; }
+
+    /* ============================================================
+       HERO BANNER
+       ============================================================ */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+      color: #FFFFFF;
+      padding: 28px 0 24px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge-gold {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(182, 141, 64, 0.22);
+      border: 1px solid var(--gold);
+      color: #F5E1B8;
+    }
+    .hero-banner h1 { color: #FFFFFF; font-size: clamp(1.55rem, 3vw, 2.25rem); margin-bottom: 7px; }
+    .hero-banner p { color: rgba(255, 255, 255, 0.86); font-size: 14px; max-width: 820px; }
+    .hero-author {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #F5EFE1;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ============================================================
+       6-TAB NAVIGATION BAR
+       ============================================================ */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: max-content;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--slate);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+    .tab-btn.curr-tab {
+      background: var(--gold-tint);
+      border-color: var(--gold-border);
+      color: #7D5C1B;
+      margin-left: auto;
+    }
+    .tab-btn.curr-tab.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+    .tab-subbadge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 37, 55, 0.08);
+    }
+    .tab-btn.curr-tab.active .tab-subbadge { background: rgba(255, 255, 255, 0.25); color: #FFFFFF; }
+
+    
+/* ============================================================
+       LAYOUT, CARDS & COMMON COMPONENTS
+       ============================================================ */
+    .tab-panel { display: none; padding: 20px 0 36px; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-header h2 { font-size: 22px; }
+    .card-header h3 { font-size: 16.5px; }
+    .subtitle { font-size: 13.5px; color: var(--slate); margin-top: 4px; max-width: 780px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+
+    /* Curriculum Fit Pills at Top of Modules */
+    .fit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .fit-strip-label { font-size: 11px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+    .fit-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--gray-soft);
+      color: var(--slate);
+      text-decoration: none;
+      transition: transform 0.12s;
+    }
+    .fit-pill:hover { transform: translateY(-1px); }
+    .fit-direct { background: var(--emerald-soft); border-color: #9BD4BE; color: var(--emerald); }
+    .fit-applied { background: var(--gold-tint); border-color: var(--gold-border); color: #8A651D; }
+    .fit-stretch { background: var(--steel-soft); border-color: #ADC7DE; color: var(--steel); }
+    .fit-outside { background: var(--gray-soft); border-color: #D5D2C8; color: #5E6A75; }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-navy:hover { background: var(--navy-mid); }
+    .btn-gold { background: var(--gold); color: #FFFFFF; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-emerald:hover { background: #14634A; }
+    .btn-crimson { background: var(--crimson); color: #FFFFFF; }
+    .btn-crimson:hover { background: #922E24; }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--navy); }
+    .btn-outline:hover { border-color: var(--navy); background: var(--bg); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--slate);
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--navy); color: var(--navy); }
+    .pill.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+
+    /* Control Panel & Sliders */
+    .control-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .slider-row { margin-bottom: 11px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .slider-val { font-weight: 700; color: var(--navy); background: var(--surface); border: 1px solid var(--border); padding: 1px 7px; border-radius: 4px; font-size: 12px; }
+    input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-chip input { accent-color: var(--navy); margin: 0; cursor: pointer; }
+    .toggle-chip.on { background: var(--gold-tint); border-color: var(--gold); color: var(--navy); }
+
+    /* KPI Cards */
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate); }
+    .kpi-val { font-size: 19px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--slate); margin-top: 1px; }
+
+    /* Insight / Alert Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-top: 12px;
+    }
+    .callout-emerald { background: var(--emerald-soft); border-color: #9BD4BE; color: #104E3A; }
+    .callout-gold { background: var(--gold-tint); border-color: var(--gold-border); color: #6B4D12; }
+    .callout-crimson { background: var(--crimson-soft); border-color: #E5B2AC; color: #78231A; }
+    .callout-steel { background: var(--steel-soft); border-color: #ADC7DE; color: #1B4163; }
+
+    /* Tables & Payoff Matrices */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      min-width: 400px;
+    }
+    table.matrix th {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-soft);
+      color: var(--navy);
+      text-align: center;
+    }
+    table.matrix th.col-head { background: var(--steel-soft); color: var(--steel); }
+    table.matrix td.mcell {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    table.matrix td.mcell:hover { border-color: var(--navy); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    table.matrix td.mcell.selected { border-color: var(--navy); background: var(--navy-soft); box-shadow: 0 0 0 2px var(--navy); }
+    table.matrix td.mcell.is-ne { border-color: var(--crimson); background: var(--crimson-soft); }
+    table.matrix td.mcell.is-coll { border-color: var(--emerald); }
+    .pay-pair { font-size: 14px; font-weight: 800; }
+    .pay-a { color: var(--navy); }
+    .pay-b { color: var(--steel); }
+    .sub-stat { font-size: 10.5px; color: var(--slate); margin-top: 3px; }
+    .cell-badge {
+      position: absolute;
+      top: -8px;
+      right: 6px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+    .cb-ne { background: var(--crimson); }
+    .cb-coll { background: var(--emerald); left: 6px; right: auto; }
+    .br-dots { display: inline-flex; gap: 4px; margin-top: 4px; justify-content: center; }
+    .dot-a, .dot-b {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block;
+    }
+    .dot-a { background: var(--gold); }
+    .dot-b { background: var(--steel); }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.data-table th, table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th { background: var(--navy-soft); color: var(--navy); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .ledger-scroll { max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    .ledger-scroll thead th { position: sticky; top: 0; z-index: 2; }
+
+    .svg-box { width: 100%; overflow: hidden; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    /* Curriculum Matrix & Detail */
+    .readiness-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .readiness-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--gold)); transition: width 0.35s ease; }
+    .prompt-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    
+    /* Module 6 CTA Card Buttons */
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(182, 141, 64, 0.65);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .footer-btn:hover { background: var(--gold); border-color: var(--gold); color: #FFFFFF; }
+    .footer-btn.primary { background: var(--gold); border-color: var(--gold); color: #FFFFFF; }
+    .footer-btn.primary:hover { background: #CAA052; }
+
+    /* ============================================================
+       CANONICAL 3-COLUMN DEEP NAVY FOOTER
+       ============================================================ */
+    .site-footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.78);
+      border-top: 3px solid var(--gold);
+      padding: 36px 0 22px;
+      margin-top: 40px;
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1.15fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .site-footer h4 {
+      color: var(--gold-light);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 7px; }
+    .footer-links a { color: rgba(255, 255, 255, 0.78); }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Floating Back-to-Top Pill */
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--navy-dark); }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .footer-grid { grid-template-columns: 1fr; }
+      body.fullscreen-mode .tabs-bar { padding-right: 0; padding-top: 58px; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 14px; }
+      .pill-btn { font-size: 11px; padding: 5px 9px; }
+      .tab-btn { font-size: 11.5px; padding: 7px 10px; }
+    }
+
+    /* Styled form selects (Module 4 controls) */
+    select.ctrl-btn {
+      appearance: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 10px;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    select.ctrl-btn:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    /* ================= BRANDED OUTCOME-ONLY PRINT ================= */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 16mm 12mm;
+      @top-left { content: ""; }
+      @top-center { content: ""; }
+      @top-right { content: ""; }
+      @bottom-left {
+        content: "Price War Arena (BUS-SIM-02) · Muhammad Umair Iqbal · c-suitetraining.com";
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 8pt;
+        color: #64748B;
+      }
+      @bottom-center { content: ""; }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #475569;
+      }
+    }
+
+    #printOutcomeSheet { display: none; }
+
+    @media print {
+      body { background: #FFFFFF !important; margin: 0 !important; }
+      body > *:not(#printOutcomeSheet) { display: none !important; }
+      #printOutcomeSheet {
+        display: block !important;
+        width: 100%;
+        color: #1E293B;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pos-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        border-bottom: 2.5px solid #B68D40; padding-bottom: 10px; margin-bottom: 14px;
+      }
+      .pos-brand { display: flex; align-items: center; gap: 10px; }
+      .pos-mu {
+        width: 38px; height: 38px; border-radius: 8px;
+        background: #0F2537; border: 2px solid #B68D40; color: #B68D40;
+        font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 14px;
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .pos-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 16pt; color: #0F2537; margin: 0; line-height: 1.2;
+      }
+      .pos-sub { font-size: 8.5pt; color: #475569; margin: 2px 0 0; }
+      .pos-meta { text-align: right; font-size: 8pt; color: #64748B; line-height: 1.45; white-space: nowrap; }
+      .pos-meta strong { color: #0F2537; }
+      .pos-box {
+        border: 1px solid #DCE3EA; border-radius: 8px; padding: 11px 14px;
+        background: #F8FAFC; margin-bottom: 12px; font-size: 9.5pt; line-height: 1.5;
+        break-inside: avoid;
+      }
+      .pos-box button { display: none !important; }
+      .pos-box .callout { margin: 8px 0 0; padding: 8px 10px; }
+      .pos-svg {
+        border: 1px solid #DCE3EA; border-radius: 8px; padding: 8px;
+        background: #FFFFFF; margin-bottom: 12px; break-inside: avoid;
+      }
+      .pos-svg svg { width: 100%; max-height: 235px; height: auto; display: block; }
+      .pos-table, .pos-table-wrap table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin-bottom: 12px; }
+      .pos-table-wrap th, .pos-table-wrap td { border: 1px solid #DCE3EA; padding: 5px 7px; text-align: left; }
+      .pos-table-wrap th { background: #EAF1F6; color: #0F2537; font-weight: 700; }
+      .pos-table th, .pos-table td { border: 1px solid #DCE3EA; padding: 5px 7px; text-align: left; }
+      .pos-table th { background: #EAF1F6; color: #0F2537; font-weight: 700; }
+      .pos-table tr { break-inside: avoid; }
+      .pos-foot {
+        border-top: 1px solid #CBD5E1; padding-top: 8px; margin-top: 14px;
+        font-size: 8pt; color: #64748B; display: flex; justify-content: space-between; gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       CANONICAL SITE HEADER (c-suitetraining.com)
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="https://c-suitetraining.com/#home" class="brand-link" aria-label="Muhammad Umair Educator Portfolio Home">
+          <div class="mu-badge" aria-hidden="true">MU</div>
+          <div class="brand-text">
+            <strong>Muhammad Umair</strong>
+            <span>Educator Portfolio &bull; c-suitetraining.com</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="https://c-suitetraining.com/#home" class="nav-link">Home</a>
+          <div class="nav-dropdown" id="libDropdown">
+            <button type="button" class="nav-drop-btn nav-active" id="libDropBtn" aria-expanded="false" aria-haspopup="menu" aria-controls="libDropMenu">
+              Teaching Library
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="dropdown-menu" id="libDropMenu" role="menu">
+              <a href="https://c-suitetraining.com/#library/physics">Physics <span>3D Labs &amp; Packs</span></a>
+              <a href="https://c-suitetraining.com/#library/mathematics">Mathematics <span>Archive</span></a>
+              <a href="https://c-suitetraining.com/#library/business" class="is-current">Business <span>Active Lab</span></a>
+              <a href="https://c-suitetraining.com/#library/economics">Economics <span>Unit 2.7</span></a>
+              <a href="https://c-suitetraining.com/#library/humanities">Global Perspectives <span>Archive</span></a>
+            </div>
+          </div>
+          <a href="https://c-suitetraining.com/#impact" class="nav-link">Impact</a>
+          <a href="https://c-suitetraining.com/#global-map" class="nav-link">Global Map</a>
+          <a href="https://c-suitetraining.com/#about" class="nav-link">About / CV</a>
+        </nav>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" onclick="toggleMobileDrawer()" aria-expanded="false" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="https://c-suitetraining.com/#home">Home</a>
+      <a href="https://c-suitetraining.com/#library/business" class="is-gold">Business Library (Active)</a>
+      <a href="https://c-suitetraining.com/#library/economics">Economics Library</a>
+      <a href="https://c-suitetraining.com/#library/physics">Physics Library</a>
+      <a href="https://c-suitetraining.com/#library/mathematics">Mathematics Library</a>
+      <a href="https://c-suitetraining.com/#library/humanities">Global Perspectives</a>
+      <a href="https://c-suitetraining.com/#impact">Impact</a>
+      <a href="https://c-suitetraining.com/#global-map">Global Map</a>
+      <a href="https://c-suitetraining.com/#about">About / CV</a>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SUB-BAR NAVIGATION (No Print Option)
+       ============================================================ -->
+  <div class="sub-bar">
+    <div class="container">
+      <div class="sub-bar-inner">
+        <div class="breadcrumb" aria-label="Breadcrumb">
+          <a href="https://c-suitetraining.com/#home">Home</a> <span>/</span>
+          <a href="https://c-suitetraining.com/#library/business">Business</a> <span>/</span>
+          <span>Interactive Simulations</span> <span>/</span>
+          <span class="bc-current">Price War Arena</span>
+        </div>
+        <div class="back-pills">
+          <a href="https://c-suitetraining.com/#library/business" class="pill-btn navy">&larr; Back to Business</a>
+          <a href="https://c-suitetraining.com/#home" class="pill-btn">&larr; Home</a>
+        </div>
+        <div class="sub-actions">
+          <button type="button" class="pill-btn gold-outline" id="fullScreenBtn" onclick="toggleFullScreen()" aria-pressed="false" aria-label="Toggle Full Screen distraction-free mode">&#x26F6; Full Screen</button>
+          <button type="button" class="pill-btn" onclick="switchTab(6)">&#9733; Curriculum Map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FLOATING FULL-SCREEN TOOLBAR
+       ============================================================ -->
+  <div class="fs-toolbar" id="fsToolbar" role="toolbar" aria-label="Full screen controls">
+    <button type="button" onclick="switchTab(6)">&#9733; Curriculum Map</button>
+    <button type="button" class="fs-exit-btn" onclick="toggleFullScreen(false)">&#x2715; Exit Full Screen</button>
+  </div>
+
+  <!-- ============================================================
+       HERO BANNER
+       ============================================================ -->
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-meta-row">
+        <span class="badge-gold">BUS-SIM-02 &middot; 2026</span>
+        <span class="badge-gold">Interactive Oligopoly &amp; Pricing Lab</span>
+      </div>
+      <h1>Price War Arena: Strategic Pricing &amp; Oligopoly Lab</h1>
+      <p>Hands-on classroom simulations covering the Prisoner&rsquo;s Dilemma pricing trap, Hotelling 8-mile spatial competition with Meet-the-Competition clauses, Cournot vs. Stackelberg commitment, repeated price wars against adaptive AI, and the Keynesian <em>p</em>-Beauty Contest.</p>
+      <div class="hero-author">
+        <span><strong>Prepared By Muhammad Umair Iqbal</strong></span>
+        <span>Educator Portfolio &middot; c-suitetraining.com</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+         6-TAB NAVIGATION BAR
+         ============================================================ -->
+    <nav class="tabs-bar" aria-label="Simulation Modules">
+      <div class="container">
+        <div class="tabs-list">
+          <button type="button" class="tab-btn active" data-tab="1" onclick="switchTab(1)">1. Static Pricing Trap</button>
+          <button type="button" class="tab-btn" data-tab="2" onclick="switchTab(2)">2. Hotelling 8-Mile &amp; MCC</button>
+          <button type="button" class="tab-btn" data-tab="3" onclick="switchTab(3)">3. Cournot / Stackelberg</button>
+          <button type="button" class="tab-btn" data-tab="4" onclick="switchTab(4)">4. Repeated Price War AI</button>
+          <button type="button" class="tab-btn" data-tab="5" onclick="switchTab(5)">5. p-Beauty Contest</button>
+          <button type="button" class="tab-btn curr-tab" data-tab="6" onclick="switchTab(6)">&#9733; Curriculum Map <span class="tab-subbadge">IGCSE &middot; A Level &middot; IBDP &middot; HS &middot; BTEC</span></button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================================================
+         MAIN INTERACTIVE WORKSPACE
+         ============================================================ -->
+    <main class="container">
+
+      <!-- ================= MODULE 1: STATIC PRICING TRAP ================= -->
+      <section id="tab-1" class="tab-panel active">
+        <div class="card">
+          <div class="fit-strip">
+            <span class="fit-strip-label">Curriculum Fit:</span>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('igcse')" class="fit-pill fit-direct">IGCSE: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('alevel')" class="fit-pill fit-direct">A Level: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ibdp')" class="fit-pill fit-direct">IBDP: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ushs')" class="fit-pill fit-direct">US HS: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('btec')" class="fit-pill fit-direct">BTEC: Direct</a>
+          </div>
+          <div class="card-header">
+            <div>
+              <h2>1. Static Pricing Trap (One-Shot Prisoner&rsquo;s Dilemma)</h2>
+              <p class="subtitle">Firm A (You) and Firm B (Rival) simultaneously pick a quarterly pricing tier: <strong>High ($100)</strong>, <strong>Competitive ($80)</strong>, or <strong>Aggressive Cut ($60)</strong>. Adjust costs and switching sensitivity, then click any cell to lock your outcome.</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <label class="toggle-chip on" id="m1BrChip"><input type="checkbox" id="m1ShowBR" checked onchange="renderM1()" /> Show Best Responses</label>
+              <label class="toggle-chip" id="m1SubChip"><input type="checkbox" id="m1ShowSub" checked onchange="renderM1()" /> Share % &amp; Revenue</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetM1()">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid-3 control-box" style="margin-bottom:16px;">
+            <div class="slider-row">
+              <div class="slider-head"><span>Unit Cost (c)</span><span class="slider-val tabular" id="m1CostVal">$40</span></div>
+              <input type="range" id="m1Cost" min="20" max="55" step="1" value="40" oninput="renderM1()" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Price-Switching Sensitivity</span><span class="slider-val tabular" id="m1ElastVal">1.5</span></div>
+              <input type="range" id="m1Elast" min="1.0" max="2.5" step="0.1" value="1.5" oninput="renderM1()" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Base Market Size (units)</span><span class="slider-val tabular" id="m1SizeVal">200</span></div>
+              <input type="range" id="m1Size" min="100" max="500" step="20" value="200" oninput="renderM1()" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div>
+              <div style="display:flex; gap:12px; font-size:11.5px; color:var(--slate); margin-bottom:6px; flex-wrap:wrap;">
+                <span><span class="dot-a" style="vertical-align:middle;"></span> Firm A Best Response</span>
+                <span><span class="dot-b" style="vertical-align:middle;"></span> Firm B Best Response</span>
+                <span><strong style="color:var(--crimson);">NE</strong> = Nash Equilibrium</span>
+                <span><strong style="color:var(--emerald);">COLL</strong> = Joint Profit Benchmark</span>
+              </div>
+              <div class="table-wrap" id="m1MatrixWrap"></div>
+              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold btn-sm" onclick="revealM1Analysis()">Reveal Analysis</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="printOutcome('m1')">Print Outcome</button>
+              </div>
+            </div>
+            <div>
+              <div class="svg-box" id="m1BarChart"></div>
+              <div id="m1InsightBox" class="callout callout-gold">
+                Click any cell in the 3&times;3 payoff matrix to lock in a round and compare profit, revenue, and market share.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 2: HOTELLING 8-MILE & MCC ================= -->
+      <section id="tab-2" class="tab-panel">
+        <div class="card">
+          <div class="fit-strip">
+            <span class="fit-strip-label">Curriculum Fit:</span>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('igcse')" class="fit-pill fit-applied">IGCSE: Applied</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('alevel')" class="fit-pill fit-direct">A Level: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ibdp')" class="fit-pill fit-applied">IBDP: Applied</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ushs')" class="fit-pill fit-applied">US HS: Applied</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('btec')" class="fit-pill fit-applied">BTEC: Applied</a>
+          </div>
+          <div class="card-header">
+            <div>
+              <h2>2. Hotelling 8-Mile Street &amp; Meet-the-Competition Clause (MCC)</h2>
+              <p class="subtitle">Customers are spread evenly along an 8-mile boulevard (100 shoppers/mile = 800 total). Shoppers pick whichever firm minimizes delivered cost: <span class="tabular"><strong>p<sub>i</sub> + t &middot; |x &minus; x<sub>i</sub>|</strong></span>.</p>
+            </div>
+          </div>
+
+          <!-- One-Click Presets -->
+          <div class="pill-group" style="margin-bottom:14px;">
+            <button type="button" class="pill" onclick="applyM2Preset('max')">Max Differentiation (Miles 2 &amp; 6)</button>
+            <button type="button" class="pill" onclick="applyM2Preset('min')">Min Differentiation Trap (Both Mile 4)</button>
+            <button type="button" class="pill" onclick="applyM2Preset('asym')">Asymmetric Turf Battle (1.5 &amp; 4.5)</button>
+            <button type="button" class="pill" onclick="applyM2Preset('mcc')">MCC Price-Match Paradox (High + MCC)</button>
+          </div>
+
+          <!-- Boulevard SVG -->
+          <div class="svg-box" id="m2StreetSvg" style="margin-bottom:14px;"></div>
+
+          <!-- KPI Strip -->
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="kpi"><div class="kpi-label">Firm A Profit / Share</div><div class="kpi-val tabular" id="m2PiA">$0</div><div class="kpi-sub tabular" id="m2SubA">50% &middot; Eff $70</div></div>
+            <div class="kpi"><div class="kpi-label">Firm B Profit / Share</div><div class="kpi-val tabular" style="color:var(--steel);" id="m2PiB">$0</div><div class="kpi-sub tabular" id="m2SubB">50% &middot; Eff $70</div></div>
+            <div class="kpi"><div class="kpi-label">Indifferent Boundary x*</div><div class="kpi-val tabular" id="m2Bound">4.00 mi</div><div class="kpi-sub tabular" id="m2IndProfit">Industry: $0</div></div>
+            <div class="kpi"><div class="kpi-label">Total Consumer Travel Cost</div><div class="kpi-val tabular" id="m2Travel">$0</div><div class="kpi-sub tabular" id="m2MedCost">Median Deliv: $0</div></div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div class="control-box">
+              <div class="grid-2" style="gap:12px;">
+                <div class="slider-row">
+                  <div class="slider-head"><span>Firm A Location (x<sub>A</sub>)</span><span class="slider-val tabular" id="m2XaVal">2.0 mi</span></div>
+                  <input type="range" id="m2Xa" min="0" max="8" step="0.5" value="2" oninput="renderM2()" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span style="color:var(--steel);">Firm B Location (x<sub>B</sub>)</span><span class="slider-val tabular" id="m2XbVal">6.0 mi</span></div>
+                  <input type="range" id="m2Xb" min="0" max="8" step="0.5" value="6" oninput="renderM2()" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>Firm A Price (p<sub>A</sub>)</span><span class="slider-val tabular" id="m2PaVal">$70</span></div>
+                  <input type="range" id="m2Pa" min="30" max="120" step="2" value="70" oninput="renderM2()" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span style="color:var(--steel);">Firm B Price (p<sub>B</sub>)</span><span class="slider-val tabular" id="m2PbVal">$70</span></div>
+                  <input type="range" id="m2Pb" min="30" max="120" step="2" value="70" oninput="renderM2()" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>Unit Cost (c)</span><span class="slider-val tabular" id="m2CostVal">$20</span></div>
+                  <input type="range" id="m2Cost" min="10" max="40" step="2" value="20" oninput="renderM2()" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>Travel Cost (t $/mile)</span><span class="slider-val tabular" id="m2TVal">$6</span></div>
+                  <input type="range" id="m2T" min="1" max="15" step="1" value="6" oninput="renderM2()" />
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                <label class="toggle-chip" id="m2MccAChip"><input type="checkbox" id="m2MccA" onchange="renderM2()" /> Firm A Offers MCC</label>
+                <label class="toggle-chip" id="m2MccBChip"><input type="checkbox" id="m2MccB" onchange="renderM2()" /> Firm B Offers MCC</label>
+              </div>
+            </div>
+            <div id="m2UndercutBox" class="callout callout-steel" style="margin-top:0;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 3: COURNOT / STACKELBERG ================= -->
+      <section id="tab-3" class="tab-panel">
+        <div class="card">
+          <div class="fit-strip">
+            <span class="fit-strip-label">Curriculum Fit:</span>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('igcse')" class="fit-pill fit-outside">IGCSE: Outside</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('alevel')" class="fit-pill fit-applied">A Level: Applied</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ibdp')" class="fit-pill fit-applied">IBDP: Applied</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ushs')" class="fit-pill fit-stretch">US HS: Stretch/Econ</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('btec')" class="fit-pill fit-outside">BTEC: Outside</a>
+          </div>
+          <div class="card-header">
+            <div>
+              <h2>3. First-Mover Commitment &amp; Cournot / Stackelberg Lab</h2>
+              <p class="subtitle">Inverse market demand: <strong class="tabular">P(Q) = a &minus; b(q<sub>A</sub> + q<sub>B</sub>)</strong>. Compare simultaneous Cournot output with Stackelberg first-mover leadership and test binding commitment vs. &ldquo;cheap talk.&rdquo;</p>
+            </div>
+            <div class="pill-group" id="m3ModePills">
+              <button type="button" class="pill active" onclick="setM3Mode('cournot', this)">Cournot Simultaneous</button>
+              <button type="button" class="pill" onclick="setM3Mode('stackelberg', this)">Stackelberg: Firm A Leads</button>
+              <button type="button" class="pill" onclick="setM3Mode('manual', this)">Manual Sandbox</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div>
+              <div class="svg-box" id="m3ReactionSvg"></div>
+            </div>
+            <div>
+              <div class="control-box" style="margin-bottom:12px;">
+                <div class="grid-2" style="gap:10px;">
+                  <div class="slider-row">
+                    <div class="slider-head"><span>Demand Intercept (a)</span><span class="slider-val tabular" id="m3AVal">$120</span></div>
+                    <input type="range" id="m3A" min="80" max="200" step="5" value="120" oninput="renderM3()" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-head"><span>Slope (b)</span><span class="slider-val tabular" id="m3BVal">1.0</span></div>
+                    <input type="range" id="m3B" min="0.5" max="2.0" step="0.1" value="1.0" oninput="renderM3()" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-head"><span>Firm A MC (c<sub>A</sub>)</span><span class="slider-val tabular" id="m3CaVal">$20</span></div>
+                    <input type="range" id="m3Ca" min="10" max="50" step="2" value="20" oninput="renderM3()" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-head"><span style="color:var(--steel);">Firm B MC (c<sub>B</sub>)</span><span class="slider-val tabular" id="m3CbVal">$20</span></div>
+                    <input type="range" id="m3Cb" min="10" max="50" step="2" value="20" oninput="renderM3()" />
+                  </div>
+                </div>
+                <div class="slider-row" id="m3ManualWrap" style="margin-top:8px; display:none;">
+                  <div class="slider-head"><span>Manual Output q<sub>A</sub></span><span class="slider-val tabular" id="m3QaManVal">40</span></div>
+                  <input type="range" id="m3QaMan" min="0" max="100" step="1" value="40" oninput="renderM3()" />
+                </div>
+                <div style="margin-top:10px;">
+                  <label class="toggle-chip on" id="m3CredibleChip"><input type="checkbox" id="m3Credible" checked onchange="renderM3()" /> Credible Irreversible Commitment</label>
+                </div>
+              </div>
+
+              <div class="table-wrap" id="m3CompTable"></div>
+              <div id="m3DeltaNote" class="callout callout-gold"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 4: REPEATED PRICE WAR AI ================= -->
+      <section id="tab-4" class="tab-panel">
+        <div class="card">
+          <div class="fit-strip">
+            <span class="fit-strip-label">Curriculum Fit:</span>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('igcse')" class="fit-pill fit-direct">IGCSE: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('alevel')" class="fit-pill fit-direct">A Level: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ibdp')" class="fit-pill fit-direct">IBDP: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ushs')" class="fit-pill fit-direct">US HS: Direct</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('btec')" class="fit-pill fit-applied">BTEC: Applied</a>
+          </div>
+          <div class="card-header">
+            <div>
+              <h2>4. Repeated Price War Arena (Adaptive AI)</h2>
+              <p class="subtitle">Face an adaptive competitor over multiple quarters. Can you sustain high margins, or will short-term undercutting trigger a destructive price war?</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="autoSimM4()">Auto-Sim Remaining</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="resetM4()">Play Again / Reset</button>
+            </div>
+          </div>
+
+          <div class="grid-3 control-box" style="margin-bottom:14px;">
+            <div>
+              <label style="font-size:11.5px; font-weight:700; color:var(--navy); display:block; margin-bottom:4px;">Opponent AI Strategy</label>
+              <select id="m4Strategy" class="ctrl-btn" style="width:100%; border-radius:var(--radius-sm); justify-content:space-between;" onchange="resetM4()">
+                <option value="tft">Tit-for-Tat (Mirrors last move)</option>
+                <option value="grim">Grim Trigger (Permanent price war)</option>
+                <option value="predator">Always Undercut (Predator)</option>
+                <option value="pavlov">Win-Stay, Lose-Shift (Pavlov)</option>
+                <option value="mystery">Mystery Boardroom AI (Hidden)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11.5px; font-weight:700; color:var(--navy); display:block; margin-bottom:4px;">Match Horizon</label>
+              <select id="m4Horizon" class="ctrl-btn" style="width:100%; border-radius:var(--radius-sm);" onchange="resetM4()">
+                <option value="10">10 Rounds Known</option>
+                <option value="15">15 Rounds Known</option>
+                <option value="uncertain">Uncertain Horizon (Shadow of Future)</option>
+              </select>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Discount Factor (&delta;)</span><span class="slider-val tabular" id="m4DeltaVal">0.85</span></div>
+              <input type="range" id="m4Delta" min="0.30" max="0.98" step="0.01" value="0.85" oninput="updateM4Folk()" />
+            </div>
+          </div>
+
+          <!-- Action Row & Folk Theorem Card -->
+          <div class="grid-2" style="margin-bottom:14px; align-items:center;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <button type="button" class="btn btn-emerald" id="m4BtnH" onclick="playM4('H')">Hold High ($100)</button>
+              <button type="button" class="btn btn-gold" id="m4BtnC" onclick="playM4('C')">Competitive ($80)</button>
+              <button type="button" class="btn btn-crimson" id="m4BtnL" onclick="playM4('L')">Launch Price Cut ($60)</button>
+              <label class="toggle-chip" id="m4MccChip"><input type="checkbox" id="m4Mcc" onchange="this.parentElement.classList.toggle('on', this.checked)" /> Enable MCC Shield</label>
+            </div>
+            <div id="m4FolkBox" class="callout callout-emerald" style="margin-top:0;"></div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div>
+              <div class="svg-box" id="m4ChartSvg"></div>
+              <div id="m4DebriefBox" class="callout callout-gold" style="display:none;"></div>
+              <div class="callout callout-steel" style="margin-top:12px;">
+                <strong>Ethics &amp; Antitrust Note:</strong> Lawful <em>tacit interdependence</em> occurs when rivals independently observe prices and avoid destructive cuts. Explicit <em>price-fixing cartels</em> (secretly agreeing to fix High prices) are illegal under competition law in most jurisdictions (e.g., UK CMA, US Sherman Act, EU Article 101).
+              </div>
+            </div>
+            <div>
+              <div class="ledger-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Rd</th><th>You</th><th>AI Rival</th><th>&pi;<sub>A</sub></th><th>&pi;<sub>B</sub></th><th>Cum A</th><th>Cum B</th></tr></thead>
+                  <tbody id="m4Ledger"><tr><td colspan="7" style="text-align:center; color:var(--slate);">Select a pricing move to begin Round 1.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 5: p-BEAUTY CONTEST ================= -->
+      <section id="tab-5" class="tab-panel">
+        <div class="card">
+          <div class="fit-strip">
+            <span class="fit-strip-label">Curriculum Fit:</span>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('igcse')" class="fit-pill fit-outside">IGCSE: Outside</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('alevel')" class="fit-pill fit-stretch">A Level: Stretch/Econ</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ibdp')" class="fit-pill fit-stretch">IBDP: Stretch/Econ</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('ushs')" class="fit-pill fit-stretch">US HS: Stretch/Econ</a>
+            <a href="javascript:void(0)" onclick="openCurriculumFor('btec')" class="fit-pill fit-outside">BTEC: Outside</a>
+          </div>
+          <div class="card-header">
+            <div>
+              <h2>5. Keynesian <em>p</em>-Beauty Contest (Higher-Order Beliefs)</h2>
+              <p class="subtitle">21 players (you + 20 simulated rivals) choose a number from 0 to 100. Whoever is closest to <strong class="tabular">p &times; Average</strong> wins. Up to 8 rounds as survivors learn and adapt downward.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetM5()">Reset 8-Round Contest</button>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div class="control-box">
+              <div class="slider-row">
+                <div class="slider-head"><span>Multiplier (p)</span><span class="slider-val tabular" id="m5PVal">0.67</span></div>
+                <input type="range" id="m5P" min="0.50" max="0.90" step="0.01" value="0.67" oninput="document.getElementById('m5PVal').textContent=parseFloat(this.value).toFixed(2)" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Your Round Guess (0&ndash;100)</span><span class="slider-val tabular" id="m5GuessVal">33</span></div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <input type="range" id="m5Guess" min="0" max="100" step="1" value="33" oninput="syncM5Guess(this.value)" />
+                  <input type="number" id="m5GuessNum" min="0" max="100" value="33" class="slider-val tabular" style="width:62px; padding:4px 6px;" oninput="syncM5Guess(this.value)" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-gold" id="m5SubmitBtn" onclick="submitM5()" style="width:100%; margin:10px 0 14px;">Submit Round Guess (<span id="m5RdNum">1</span> / 8)</button>
+
+              <div style="font-size:11.5px; font-weight:700; color:var(--navy); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.04em;">Cohort Mix (Auto-Normalized to 100%)</div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Level-0 Naive (~50 centered)</span><span class="slider-val tabular" id="m5L0Val">25%</span></div>
+                <input type="range" id="m5L0" min="0" max="100" value="25" oninput="normM5Cohort()" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Level-1 (Thinks rivals are L0)</span><span class="slider-val tabular" id="m5L1Val">35%</span></div>
+                <input type="range" id="m5L1" min="0" max="100" value="35" oninput="normM5Cohort()" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Level-2 (Thinks rivals are L1)</span><span class="slider-val tabular" id="m5L2Val">25%</span></div>
+                <input type="range" id="m5L2" min="0" max="100" value="25" oninput="normM5Cohort()" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Level-3+ Strategic (toward 0)</span><span class="slider-val tabular" id="m5L3Val">15%</span></div>
+                <input type="range" id="m5L3" min="0" max="100" value="15" oninput="normM5Cohort()" />
+              </div>
+            </div>
+
+            <div>
+              <div class="svg-box" id="m5HistSvg" style="margin-bottom:12px;"></div>
+              <div class="svg-box" id="m5ConvSvg"></div>
+              <div id="m5ResultBox" class="callout callout-steel">Submit your first guess to inspect the distribution, winning target, and Level-<em>k</em> markers.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 6: HONEST CURRICULUM MAP ================= -->
+      <section id="tab-6" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>&#9733; Honest Curriculum Mapping &amp; Educator Guide</h2>
+              <p class="subtitle">Transparent alignment showing exactly where each module fits — and <strong>where it does not</strong> — so teachers never over-teach graduate game theory math beyond their syllabus.</p>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; padding:12px; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:12px;">
+            <span><span class="fit-pill fit-direct">Direct Fit</span> Directly assessed topic or core skill</span>
+            <span><span class="fit-pill fit-applied">Applied Extension</span> Experiential case/evaluation enhancement</span>
+            <span><span class="fit-pill fit-stretch">Stretch / Econ Crossover</span> Formal home in Economics / Honors / DECA</span>
+            <span><span class="fit-pill fit-outside">Outside Syllabus</span> Omit or use strictly as enrichment</span>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="pill-group" id="currFilterPills" style="margin-bottom:16px;">
+            <button type="button" class="pill active" data-curr="all" onclick="filterCurriculum('all', this)">All Curricula</button>
+            <button type="button" class="pill" data-curr="igcse" onclick="filterCurriculum('igcse', this)">IGCSE / O Level Business</button>
+            <button type="button" class="pill" data-curr="alevel" onclick="filterCurriculum('alevel', this)">AS &amp; A Level Business</button>
+            <button type="button" class="pill" data-curr="ibdp" onclick="filterCurriculum('ibdp', this)">IBDP Business Management</button>
+            <button type="button" class="pill" data-curr="ushs" onclick="filterCurriculum('ushs', this)">American HS Business (+ AP Micro bridge)</button>
+            <button type="button" class="pill" data-curr="btec" onclick="filterCurriculum('btec', this)">Pearson BTEC Business (L2/L3)</button>
+          </div>
+
+          <!-- 5x5 Alignment Matrix -->
+          <div class="table-wrap" id="currMatrixWrap" style="margin-bottom:18px;"></div>
+
+          <!-- Dynamic Detail Panel -->
+          <div id="currDetailPanel"></div>
+
+          <!-- Direct Portfolio Links Card -->
+          <div class="card" style="background:var(--navy); color:#FFFFFF; border-color:var(--gold); margin-top:18px; margin-bottom:0;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <h3 style="color:#FFFFFF; font-size:18px;">Explore More Teaching Simulations</h3>
+                <p style="font-size:13px; color:rgba(255,255,255,0.8); margin-top:3px;">Prepared By Muhammad Umair Iqbal &middot; c-suitetraining.com</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a href="https://c-suitetraining.com/#home" class="footer-btn primary">&#x2302; Home (c-suitetraining.com)</a>
+                <a href="https://c-suitetraining.com/#library/business" class="footer-btn">&larr; Business Library</a>
+                <a href="https://c-suitetraining.com/#about" class="footer-btn">About / CV</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  <!-- ============================================================
+       CANONICAL 3-COLUMN DEEP NAVY FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <div class="mu-badge" style="width:36px; height:36px; font-size:13px;" aria-hidden="true">MU</div>
+            <strong style="font-family: var(--font-serif); font-size: 17px; color:#fff;">Muhammad Umair Iqbal</strong>
+          </div>
+          <p style="font-size:12.5px; color:rgba(255,255,255,0.72); margin:0; max-width:340px;">
+            Educator Portfolio &amp; Interactive Business Simulations &bull; 2013&ndash;2026 Archive &bull; Islamabad &amp; Riyadh (Hybrid).
+          </p>
+        </div>
+        <div>
+          <h4>Navigation &amp; Libraries</h4>
+          <div class="footer-links">
+            <a href="https://c-suitetraining.com/#home">Home</a>
+            <a href="https://c-suitetraining.com/#about">About / CV</a>
+            <a href="https://c-suitetraining.com/#library/business">Business Library</a>
+            <a href="https://c-suitetraining.com/#library/economics">Economics</a>
+            <a href="https://c-suitetraining.com/#library/mathematics">Mathematics</a>
+            <a href="https://c-suitetraining.com/#library/physics">Physics</a>
+            <a href="https://c-suitetraining.com/#global-map">Global Map</a>
+            <a href="https://c-suitetraining.com/#impact">Impact</a>
+          </div>
+        </div>
+        <div>
+          <h4>Connect &amp; Credentials</h4>
+          <div class="footer-links">
+            <a href="mailto:muhammad@c-suitetraining.com">muhammad@c-suitetraining.com</a>
+            <a href="https://c-suitetraining.com" target="_blank" rel="noopener noreferrer">c-suitetraining.com</a>
+            <a href="https://linkedin.com/in/csuitetrainer" target="_blank" rel="noopener noreferrer">linkedin.com/in/csuitetrainer</a>
+            <a href="https://youtube.com/@csuitetrainer" target="_blank" rel="noopener noreferrer">YouTube @csuitetrainer</a>
+            <span style="font-size:12px; color:rgba(255,255,255,0.62); margin-top:4px;">Original Classroom Simulation &bull; Prepared by Muhammad Umair Iqbal</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Muhammad Umair Iqbal &bull; All rights reserved. Designed for IGCSE, A-Level 9609, IBDP, US HS &amp; BTEC Business classrooms.</span>
+        <span>Price War Arena &mdash; Strategic Pricing &amp; Oligopoly Lab (BUS-SIM-02)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP PILL -->
+  <button type="button" class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to Top">&uarr; Top</button>
+
+  <script>
+    /* ================================================================
+       SHARED HELPERS, TABS, HEADER DROPDOWN, FULLSCREEN & SCROLL
+       ================================================================ */
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const fmt$ = v => (v < 0 ? '-$' + Math.abs(Math.round(v)).toLocaleString() : '$' + Math.round(v).toLocaleString());
+
+    function switchTab(n) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + n).classList.add('active');
+      const btn = document.querySelector(`.tab-btn[data-tab="${n}"]`);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCurriculumFor(currKey) {
+      switchTab(6);
+      const pill = document.querySelector(`#currFilterPills .pill[data-curr="${currKey}"]`);
+      if (pill) filterCurriculum(currKey, pill);
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backToTop');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+
+    function toggleMobileDrawer() {
+      const d = document.getElementById('mobileDrawer');
+      const open = d.classList.toggle('open');
+      document.getElementById('mobileToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function closeDropdown(force) {
+      const dd = document.getElementById('libDropdown');
+      const btn = document.getElementById('libDropBtn');
+      if (!dd || !btn) return;
+      if (force) {
+        dd.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    (function initDropdown() {
+      const dd = document.getElementById('libDropdown');
+      const btn = document.getElementById('libDropBtn');
+      if (!dd || !btn) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = dd.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      dd.addEventListener('mouseenter', () => {
+        dd.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      });
+      dd.addEventListener('mouseleave', () => closeDropdown(true));
+    })();
+
+    document.querySelectorAll('#mobileDrawer a').forEach(a => {
+      a.addEventListener('click', () => {
+        const d = document.getElementById('mobileDrawer');
+        const t = document.getElementById('mobileToggle');
+        if (d) d.classList.remove('open');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('libDropdown');
+      if (dd && !dd.contains(e.target)) closeDropdown(true);
+    });
+
+    // Full Screen Mode with CSS fallback
+    function syncFullScreenUI(active) {
+      const btn = document.getElementById('fullScreenBtn');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.innerHTML = active ? '&#x2715; Exit Full Screen' : '&#x26F6; Full Screen';
+    }
+    function isNativeFS() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    }
+    function toggleFullScreen(forceState) {
+      const currentlyActive = isNativeFS() || document.body.classList.contains('fullscreen-mode');
+      const target = typeof forceState === 'boolean' ? forceState : !currentlyActive;
+      if (!target) {
+        document.body.classList.remove('fullscreen-mode');
+        if (isNativeFS()) {
+          const ex = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+          if (ex) { try { ex.call(document).catch(() => {}); } catch (e) {} }
+        }
+        syncFullScreenUI(false);
+        return;
+      }
+      document.body.classList.add('fullscreen-mode');
+      syncFullScreenUI(true);
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (req) {
+        try {
+          const p = req.call(el);
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (e) {}
+      }
+    }
+    ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (!isNativeFS() && document.body.classList.contains('fullscreen-mode')) {
+          document.body.classList.remove('fullscreen-mode');
+          syncFullScreenUI(false);
+        } else if (isNativeFS()) {
+          document.body.classList.add('fullscreen-mode');
+          syncFullScreenUI(true);
+        }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const dd = document.getElementById('libDropdown');
+      if (dd && dd.classList.contains('open')) { closeDropdown(true); return; }
+      const md = document.getElementById('mobileDrawer');
+      if (md && md.classList.contains('open')) {
+        md.classList.remove('open');
+        document.getElementById('mobileToggle').setAttribute('aria-expanded', 'false');
+        return;
+      }
+      if (document.body.classList.contains('fullscreen-mode') || isNativeFS()) {
+        toggleFullScreen(false);
+      }
+    });
+
+    /* ================================================================
+       MODULE 1: STATIC PRICING TRAP
+       ================================================================ */
+    const M1_PRICES = [100, 80, 60];
+    const M1_LABELS = ['High ($100)', 'Competitive ($80)', 'Aggressive Cut ($60)'];
+    let m1Selected = { r: 0, c: 0 };
+
+    function computeM1Cell(r, c) {
+      const cost = parseFloat(document.getElementById('m1Cost').value);
+      const elast = parseFloat(document.getElementById('m1Elast').value);
+      const base = parseFloat(document.getElementById('m1Size').value);
+      const pA = M1_PRICES[r], pB = M1_PRICES[c];
+      const diff = (pB - pA) / 20; // +1 if A is $20 cheaper
+      const shareA = clamp(0.5 + 0.16 * elast * diff, 0.08, 0.92);
+      const shareB = 1 - shareA;
+      const avgP = (pA + pB) / 2;
+      const totalQ = base * (1 + 0.18 * (100 - avgP) / 20);
+      const qA = totalQ * shareA, qB = totalQ * shareB;
+      const revA = qA * pA, revB = qB * pB;
+      const piA = qA * (pA - cost), piB = qB * (pB - cost);
+      return { pA, pB, shareA, shareB, qA, qB, revA, revB, piA, piB };
+    }
+    function renderM1() {
+      document.getElementById('m1CostVal').textContent = '$' + document.getElementById('m1Cost').value;
+      document.getElementById('m1ElastVal').textContent = parseFloat(document.getElementById('m1Elast').value).toFixed(1);
+      document.getElementById('m1SizeVal').textContent = document.getElementById('m1Size').value;
+      const showBR = document.getElementById('m1ShowBR').checked;
+      const showSub = document.getElementById('m1ShowSub').checked;
+      document.getElementById('m1BrChip').classList.toggle('on', showBR);
+      document.getElementById('m1SubChip').classList.toggle('on', showSub);
+
+      const grid = [0,1,2].map(r => [0,1,2].map(c => computeM1Cell(r, c)));
+      const brA = [0,1,2].map(c => {
+        const mx = Math.max(grid[0][c].piA, grid[1][c].piA, grid[2][c].piA);
+        return [0,1,2].map(r => Math.abs(grid[r][c].piA - mx) < 0.01);
+      });
+      const brB = [0,1,2].map(r => {
+        const mx = Math.max(grid[r][0].piB, grid[r][1].piB, grid[r][2].piB);
+        return [0,1,2].map(c => Math.abs(grid[r][c].piB - mx) < 0.01);
+      });
+
+      let html = `<table class="matrix"><thead><tr><th>Firm A (You) \\ Firm B</th>${M1_LABELS.map(l => `<th class="col-head">${l}</th>`).join('')}</tr></thead><tbody>`;
+      for (let r = 0; r < 3; r++) {
+        html += `<tr><th>${M1_LABELS[r]}</th>`;
+        for (let c = 0; c < 3; c++) {
+          const d = grid[r][c];
+          const isNE = brA[c][r] && brB[r][c];
+          const isColl = r === 0 && c === 0;
+          const isSel = m1Selected.r === r && m1Selected.c === c;
+          html += `<td class="mcell${isNE ? ' is-ne' : ''}${isColl ? ' is-coll' : ''}${isSel ? ' selected' : ''}" onclick="lockM1(${r},${c})">`;
+          if (isColl) html += `<span class="cell-badge cb-coll">COLL</span>`;
+          if (isNE) html += `<span class="cell-badge cb-ne">NE</span>`;
+          html += `<div class="pay-pair tabular"><span class="pay-a">${fmt$(d.piA)}</span>, <span class="pay-b">${fmt$(d.piB)}</span></div>`;
+          if (showSub) {
+            html += `<div class="sub-stat tabular">Share ${(d.shareA*100).toFixed(0)}%/${(d.shareB*100).toFixed(0)}% &middot; Rev ${fmt$(d.revA)}</div>`;
+          }
+          if (showBR) {
+            html += `<div class="br-dots">${brA[c][r] ? '<span class="dot-a" title="Firm A Best Response"></span>' : ''}${brB[r][c] ? '<span class="dot-b" title="Firm B Best Response"></span>' : ''}</div>`;
+          }
+          html += `</td>`;
+        }
+        html += `</tr>`;
+      }
+      document.getElementById('m1MatrixWrap').innerHTML = html + `</tbody></table>`;
+      renderM1Chart(grid[m1Selected.r][m1Selected.c], grid[0][0]);
+    }
+    function lockM1(r, c) {
+      m1Selected = { r, c };
+      renderM1();
+      const d = computeM1Cell(r, c), coll = computeM1Cell(0, 0);
+      const cheat = computeM1Cell(2, 0);
+      const box = document.getElementById('m1InsightBox');
+      const loss = d.piA - coll.piA;
+      box.className = 'callout ' + (r === 0 && c === 0 ? 'callout-emerald' : (r === 2 && c === 2 ? 'callout-crimson' : 'callout-gold'));
+      box.innerHTML = `<strong>Locked (${M1_LABELS[r]}, ${M1_LABELS[c]}):</strong> Firm A profit <strong class="tabular">${fmt$(d.piA)}</strong> (${(d.shareA*100).toFixed(0)}% share, Rev ${fmt$(d.revA)}). Compared to High-High collusion (${fmt$(coll.piA)}), your delta is <strong class="tabular">${loss >= 0 ? '+' : ''}${fmt$(loss)}</strong>. Cheating gain from (High,High) to (Cut,High): <strong class="tabular">${fmt$(cheat.piA - coll.piA)}</strong>.`;
+    }
+    function revealM1Analysis() {
+      const coll = computeM1Cell(0,0), war = computeM1Cell(2,2), cheat = computeM1Cell(2,0);
+      const box = document.getElementById('m1InsightBox');
+      box.className = 'callout callout-crimson';
+      box.innerHTML = `<strong>Prisoner&rsquo;s Dilemma Trap:</strong> Each firm gains <strong class="tabular">${fmt$(cheat.piA - coll.piA)}</strong> unilaterally by cutting price when the rival holds High. When both retaliate to Aggressive Cut, profits drop from <strong class="tabular">${fmt$(coll.piA)}</strong> to <strong class="tabular">${fmt$(war.piA)}</strong> (a <strong class="tabular">${fmt$(coll.piA - war.piA)}</strong> per-firm loss).`;
+    }
+    function resetM1() {
+      document.getElementById('m1Cost').value = 40;
+      document.getElementById('m1Elast').value = 1.5;
+      document.getElementById('m1Size').value = 200;
+      m1Selected = { r: 0, c: 0 };
+      renderM1();
+    }
+    function renderM1Chart(cur, coll) {
+      const maxP = Math.max(1000, Math.abs(cur.piA), Math.abs(cur.piB), Math.abs(coll.piA)) * 1.15;
+      const bw = v => clamp((Math.max(0, v) / maxP) * 170, 0, 170);
+      document.getElementById('m1BarChart').innerHTML = `
+        <svg viewBox="0 0 380 182" xmlns="http://www.w3.org/2000/svg">
+          <rect width="380" height="182" rx="8" fill="#F8FAFC" stroke="#DCE3EA"/>
+          <text x="16" y="22" font-size="11.5" font-weight="700" fill="#0F2537">Profit vs. Market Share Snapshot</text>
+          <text x="16" y="54" font-size="11" fill="#0F2537" font-weight="600">Firm A Profit</text>
+          <rect x="112" y="40" width="${bw(cur.piA)}" height="20" rx="4" fill="#0F2537"/>
+          <text x="${118 + bw(cur.piA)}" y="54" font-size="11" font-weight="700" fill="#0F2537">${fmt$(cur.piA)}</text>
+          <text x="16" y="84" font-size="11" fill="#1D4ED8" font-weight="600">Firm B Profit</text>
+          <rect x="112" y="70" width="${bw(cur.piB)}" height="20" rx="4" fill="#1D4ED8"/>
+          <text x="${118 + bw(cur.piB)}" y="84" font-size="11" font-weight="700" fill="#1D4ED8">${fmt$(cur.piB)}</text>
+          <text x="16" y="114" font-size="11" fill="#15803D" font-weight="600">High-High Ref</text>
+          <rect x="112" y="100" width="${bw(coll.piA)}" height="20" rx="4" fill="#15803D"/>
+          <text x="${118 + bw(coll.piA)}" y="114" font-size="11" font-weight="700" fill="#15803D">${fmt$(coll.piA)}</text>
+          <text x="16" y="144" font-size="10.5" font-weight="600" fill="#0F2537">Share A: ${(cur.shareA*100).toFixed(0)}% &middot; Share B: ${(cur.shareB*100).toFixed(0)}%</text>
+          <text x="16" y="162" font-size="10.5" fill="#475569">Undercutting raises volume, squeezes margin.</text>
+        </svg>`;
+    }
+
+    /* ================================================================
+       MODULE 2: HOTELLING 8-MILE STREET & MCC
+       ================================================================ */
+    function applyM2Preset(p) {
+      if (p === 'max') { m2Set(2, 6, 70, 70, false, false); }
+      else if (p === 'min') { m2Set(4, 4, 40, 40, false, false); }
+      else if (p === 'asym') { m2Set(1.5, 4.5, 68, 72, false, false); }
+      else { m2Set(2, 6, 94, 94, true, true); }
+      renderM2();
+    }
+    function m2Set(xa, xb, pa, pb, ma, mb) {
+      document.getElementById('m2Xa').value = xa;
+      document.getElementById('m2Xb').value = xb;
+      document.getElementById('m2Pa').value = pa;
+      document.getElementById('m2Pb').value = pb;
+      document.getElementById('m2MccA').checked = ma;
+      document.getElementById('m2MccB').checked = mb;
+    }
+    function renderM2() {
+      const xa = parseFloat(document.getElementById('m2Xa').value);
+      const xb = parseFloat(document.getElementById('m2Xb').value);
+      const pa = parseFloat(document.getElementById('m2Pa').value);
+      const pb = parseFloat(document.getElementById('m2Pb').value);
+      const c = parseFloat(document.getElementById('m2Cost').value);
+      const t = parseFloat(document.getElementById('m2T').value);
+      const mccA = document.getElementById('m2MccA').checked;
+      const mccB = document.getElementById('m2MccB').checked;
+
+      document.getElementById('m2XaVal').textContent = xa.toFixed(1) + ' mi';
+      document.getElementById('m2XbVal').textContent = xb.toFixed(1) + ' mi';
+      document.getElementById('m2PaVal').textContent = '$' + pa;
+      document.getElementById('m2PbVal').textContent = '$' + pb;
+      document.getElementById('m2CostVal').textContent = '$' + c;
+      document.getElementById('m2TVal').textContent = '$' + t;
+      document.getElementById('m2MccAChip').classList.toggle('on', mccA);
+      document.getElementById('m2MccBChip').classList.toggle('on', mccB);
+
+      // Effective prices under MCC
+      const effA = mccA ? Math.min(pa, pb) : pa;
+      const effB = mccB ? Math.min(pa, pb) : pb;
+
+      // Sample 160 fine points across [0, 8] to handle xA == xB, xA > xB, and exact travel costs cleanly
+      const N = 160, dx = 8 / N;
+      let countA = 0, totalTravel = 0, boundary = 4.0;
+      let prevSign = null;
+      for (let i = 0; i < N; i++) {
+        const x = (i + 0.5) * dx;
+        const dA = effA + t * Math.abs(x - xa);
+        const dB = effB + t * Math.abs(x - xb);
+        const sign = dA <= dB ? 1 : -1;
+        if (prevSign !== null && sign !== prevSign) boundary = x;
+        prevSign = sign;
+        if (Math.abs(dA - dB) < 1e-6) { countA += 0.5; totalTravel += t * Math.abs(x - xa) * (800 / N); }
+        else if (dA < dB) { countA += 1; totalTravel += t * Math.abs(x - xa) * (800 / N); }
+        else { totalTravel += t * Math.abs(x - xb) * (800 / N); }
+      }
+      const qA = Math.round((countA / N) * 800), qB = 800 - qA;
+      const piA = qA * (effA - c), piB = qB * (effB - c);
+      const medCost = Math.min(effA + t * Math.abs(4 - xa), effB + t * Math.abs(4 - xb));
+
+      document.getElementById('m2PiA').textContent = fmt$(piA);
+      document.getElementById('m2PiB').textContent = fmt$(piB);
+      document.getElementById('m2SubA').textContent = `${Math.round(qA/8)}% · Eff $${effA}`;
+      document.getElementById('m2SubB').textContent = `${Math.round(qB/8)}% · Eff $${effB}`;
+      document.getElementById('m2Bound').textContent = Math.abs(xa - xb) < 0.01 ? (effA === effB ? '50/50 Split' : 'Winner Takes All') : boundary.toFixed(2) + ' mi';
+      document.getElementById('m2IndProfit').textContent = `Industry: ${fmt$(piA + piB)}`;
+      document.getElementById('m2Travel').textContent = fmt$(totalTravel);
+      document.getElementById('m2MedCost').textContent = `Median Deliv: $${medCost.toFixed(0)}`;
+
+      // Undercut Check for Firm B cutting price by $10
+      const testPb = Math.max(c + 2, pb - 10);
+      const uEffA = mccA ? Math.min(pa, testPb) : pa;
+      let uCountB = 0;
+      for (let i = 0; i < N; i++) {
+        const x = (i + 0.5) * dx;
+        if (testPb + t * Math.abs(x - xb) < uEffA + t * Math.abs(x - xa)) uCountB++;
+      }
+      const uPiB = Math.round((uCountB / N) * 800) * (testPb - c);
+      document.getElementById('m2UndercutBox').innerHTML = `
+        <strong>MCC Undercut Payoff Check:</strong><br/>
+        If Firm B cuts price by <strong>$10</strong> (from $${pb} to $${testPb}):<br/>
+        &bull; Current Firm B Profit: <strong class="tabular">${fmt$(piB)}</strong><br/>
+        &bull; Firm B Profit After $10 Cut (${mccA ? 'Firm A matches via MCC!' : 'Firm A holds at $' + pa}): <strong class="tabular" style="color:${uPiB > piB ? 'var(--emerald)' : 'var(--crimson)'};">${fmt$(uPiB)}</strong><br/>
+        <span style="font-size:12px; color:var(--slate);">${mccA ? 'Because Firm A matches immediately, Firm B steals zero extra customers and loses pure margin!' : 'Without MCC, Firm B steals catchment share when cutting price.'}</span>`;
+
+      // Draw Boulevard SVG with delivered cost lines
+      const xPos = m => 48 + (m / 8) * 624;
+      let segs = '';
+      for (let i = 0; i < 32; i++) {
+        const m = (i + 0.5) * 0.25;
+        const dA = effA + t * Math.abs(m - xa), dB = effB + t * Math.abs(m - xb);
+        const fill = Math.abs(dA - dB) < 1e-6 ? '#B68D40' : (dA < dB ? '#0F2537' : '#1D4ED8');
+        segs += `<circle cx="${xPos(m)}" cy="112" r="6" fill="${fill}" opacity="0.9"/>`;
+      }
+      const maxD = Math.max(effA, effB) + 8 * t;
+      const yCost = v => 92 - ((v - Math.min(effA, effB)) / Math.max(10, maxD - Math.min(effA, effB))) * 64;
+      let lineA = '', lineB = '';
+      for (let m = 0; m <= 8; m += 0.25) {
+        lineA += `${xPos(m).toFixed(1)},${yCost(effA + t * Math.abs(m - xa)).toFixed(1)} `;
+        lineB += `${xPos(m).toFixed(1)},${yCost(effB + t * Math.abs(m - xb)).toFixed(1)} `;
+      }
+      document.getElementById('m2StreetSvg').innerHTML = `
+        <svg viewBox="0 0 720 158" xmlns="http://www.w3.org/2000/svg">
+          <rect width="720" height="158" rx="10" fill="#F8FAFC" stroke="#DCE3EA"/>
+          <text x="16" y="18" font-size="11" font-weight="700" fill="#0F2537">Delivered Cost Curves (p + t&middot;|x &minus; x&#x1D62;|) &amp; Customer Allocation</text>
+          <polyline points="${lineA}" fill="none" stroke="#0F2537" stroke-width="2" opacity="0.6"/>
+          <polyline points="${lineB}" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="5 3" opacity="0.75"/>
+          <line x1="48" y1="112" x2="672" y2="112" stroke="#C1CDD8" stroke-width="5" stroke-linecap="round"/>
+          ${segs}
+          <rect x="${xPos(xa)-22}" y="126" width="44" height="20" rx="4" fill="#0F2537"/><text x="${xPos(xa)}" y="139" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">A (${xa.toFixed(1)})</text>
+          <rect x="${xPos(xb)-22}" y="126" width="44" height="20" rx="4" fill="#1D4ED8"/><text x="${xPos(xb)}" y="139" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">B (${xb.toFixed(1)})</text>
+          <line x1="${xPos(boundary)}" y1="26" x2="${xPos(boundary)}" y2="122" stroke="#B68D40" stroke-width="2.2" stroke-dasharray="4 3"/>
+        </svg>`;
+    }
+
+    /* ================================================================
+       MODULE 3: COURNOT / STACKELBERG LAB
+       ================================================================ */
+    let m3Mode = 'cournot';
+    function setM3Mode(m, btn) {
+      m3Mode = m;
+      document.querySelectorAll('#m3ModePills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('m3ManualWrap').style.display = m === 'manual' ? 'block' : 'none';
+      renderM3();
+    }
+    function renderM3() {
+      const a = parseFloat(document.getElementById('m3A').value);
+      const b = parseFloat(document.getElementById('m3B').value);
+      const ca = parseFloat(document.getElementById('m3Ca').value);
+      const cb = parseFloat(document.getElementById('m3Cb').value);
+      const credible = document.getElementById('m3Credible').checked;
+      document.getElementById('m3AVal').textContent = '$' + a;
+      document.getElementById('m3BVal').textContent = b.toFixed(1);
+      document.getElementById('m3CaVal').textContent = '$' + ca;
+      document.getElementById('m3CbVal').textContent = '$' + cb;
+      document.getElementById('m3CredibleChip').classList.toggle('on', credible);
+
+      // Cournot NE
+      const cQa = clamp((a - 2*ca + cb) / (3*b), 0, 100);
+      const cQb = clamp((a - 2*cb + ca) / (3*b), 0, 100);
+      const cP = Math.max(0, a - b*(cQa + cQb));
+      const cPiA = cQa*(cP - ca), cPiB = cQb*(cP - cb);
+
+      // Stackelberg Leader A
+      const sQa = credible ? clamp((a - 2*ca + cb) / (2*b), 0, 100) : cQa;
+      const sQb = clamp((a - cb - b*sQa) / (2*b), 0, 100);
+      const sP = Math.max(0, a - b*(sQa + sQb));
+      const sPiA = sQa*(sP - ca), sPiB = sQb*(sP - cb);
+
+      // Active point
+      let aQa = cQa, aQb = cQb;
+      if (m3Mode === 'stackelberg') { aQa = sQa; aQb = sQb; }
+      else if (m3Mode === 'manual') {
+        aQa = parseFloat(document.getElementById('m3QaMan').value);
+        document.getElementById('m3QaManVal').textContent = aQa;
+        aQb = clamp((a - cb - b*aQa) / (2*b), 0, 100);
+      }
+      const aP = Math.max(0, a - b*(aQa + aQb));
+      const aPiA = aQa*(aP - ca), aPiB = aQb*(aP - cb);
+      const cs = 0.5 * b * Math.pow(aQa + aQb, 2);
+
+      document.getElementById('m3CompTable').innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th>Cournot NE</th><th>Stackelberg (A)</th><th>Active</th></tr></thead>
+          <tbody class="tabular">
+            <tr><td><strong>Price (P)</strong></td><td>$${cP.toFixed(1)}</td><td>$${sP.toFixed(1)}</td><td><strong>$${aP.toFixed(1)}</strong></td></tr>
+            <tr><td><strong>Output q<sub>A</sub> / q<sub>B</sub></strong></td><td>${cQa.toFixed(1)} / ${cQb.toFixed(1)}</td><td>${sQa.toFixed(1)} / ${sQb.toFixed(1)}</td><td><strong>${aQa.toFixed(1)} / ${aQb.toFixed(1)}</strong></td></tr>
+            <tr><td><strong>Profit A</strong></td><td>${fmt$(cPiA)}</td><td style="color:var(--emerald); font-weight:700;">${fmt$(sPiA)}</td><td><strong>${fmt$(aPiA)}</strong></td></tr>
+            <tr><td><strong>Profit B</strong></td><td>${fmt$(cPiB)}</td><td style="color:var(--crimson);">${fmt$(sPiB)}</td><td><strong>${fmt$(aPiB)}</strong></td></tr>
+            <tr><td><strong>Consumer Surplus</strong></td><td colspan="2">Industry Tot: ${fmt$(aPiA+aPiB)}</td><td><strong>${fmt$(cs)}</strong></td></tr>
+          </tbody>
+        </table>`;
+
+      document.getElementById('m3DeltaNote').innerHTML = credible
+        ? `<strong>First-Mover Advantage:</strong> Credible commitment lets Firm A expand to <span class="tabular">${sQa.toFixed(1)}</span> units, gaining <strong class="tabular">${fmt$(sPiA - cPiA)}</strong> over Cournot while Firm B shifts by <strong class="tabular">${fmt$(sPiB - cPiB)}</strong>.`
+        : `<strong>Non-Binding &ldquo;Cheap Talk&rdquo;:</strong> Without irreversible capacity commitment, Firm A&rsquo;s Stackelberg announcement is ignored and the market collapses back to Cournot NE (<span class="tabular">${cQa.toFixed(1)}, ${cQb.toFixed(1)}</span>).`;
+
+      // Reaction Curve SVG
+      const maxQ = Math.max(80, (a - Math.min(ca, cb)) / b) * 1.05;
+      const sx = q => 48 + (q / maxQ) * 320;
+      const sy = q => 255 - (q / maxQ) * 215;
+      const rA_q2int = Math.max(0, (a - ca) / b);
+      const rA_q1int = Math.max(0, (a - ca) / (2*b));
+      const rB_q1int = Math.max(0, (a - cb) / b);
+      const rB_q2int = Math.max(0, (a - cb) / (2*b));
+
+      document.getElementById('m3ReactionSvg').innerHTML = `
+        <svg viewBox="0 0 400 295" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="295" rx="8" fill="#F8FAFC" stroke="#DCE3EA"/>
+          <text x="16" y="22" font-size="11.5" font-weight="700" fill="#0F2537">Best-Response Reaction Curves</text>
+          <line x1="48" y1="255" x2="368" y2="255" stroke="#475569" stroke-width="1.5"/>
+          <line x1="48" y1="40" x2="48" y2="255" stroke="#475569" stroke-width="1.5"/>
+          <line x1="${sx(rA_q1int)}" y1="${sy(0)}" x2="${sx(0)}" y2="${sy(rA_q2int)}" stroke="#0F2537" stroke-width="2.4"/>
+          <line x1="${sx(0)}" y1="${sy(rB_q2int)}" x2="${sx(rB_q1int)}" y2="${sy(0)}" stroke="#1D4ED8" stroke-width="2.4"/>
+          <circle cx="${sx(cQa)}" cy="${sy(cQb)}" r="6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="${sx(cQa)+9}" y="${sy(cQb)-6}" font-size="10.5" font-weight="700" fill="#B91C1C">Cournot</text>
+          <circle cx="${sx(sQa)}" cy="${sy(sQb)}" r="6" fill="#B68D40" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="${sx(sQa)+9}" y="${sy(sQb)+13}" font-size="10.5" font-weight="700" fill="#8A651D">Stackelberg</text>
+          <circle cx="${sx(aQa)}" cy="${sy(aQb)}" r="4.5" fill="#15803D"/>
+          <text x="208" y="280" font-size="11" font-weight="600" fill="#0F2537" text-anchor="middle">Firm A Output (q<tspan dy="2.5" font-size="8">A</tspan><tspan dy="-2.5">)</tspan></text>
+          <text x="16" y="150" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle" transform="rotate(-90 16 150)">Firm B Output (q<tspan dy="2.5" font-size="8">B</tspan><tspan dy="-2.5">)</tspan></text>
+        </svg>`;
+    }
+
+    /* ================================================================
+       MODULE 4: REPEATED PRICE WAR ARENA
+       ================================================================ */
+    const M4_PAY = {
+      HH:[100,100], HC:[55,120], HL:[20,145],
+      CH:[120,55],  CC:[75,75],  CL:[35,105],
+      LH:[145,20],  LC:[105,35], LL:[40,40]
+    };
+    const M4_NAME = { H:'High $100', C:'Comp $80', L:'Cut $60' };
+    let m4 = { hist: [], cumA: 0, cumB: 0, over: false, grim: false, hidden: 'tft', pA: [0], pB: [0] };
+
+    function updateM4Folk() {
+      const d = parseFloat(document.getElementById('m4Delta').value);
+      document.getElementById('m4DeltaVal').textContent = d.toFixed(2);
+      const T = 145, R = 100, P = 40;
+      const dStar = (T - R) / (T - P); // 45/105 = 0.43 for H vs L
+      const box = document.getElementById('m4FolkBox');
+      const ok = d >= dStar;
+      box.className = 'callout ' + (ok ? 'callout-emerald' : 'callout-crimson');
+      box.innerHTML = `<strong>Discount Factor Threshold &delta;* = (T&minus;R)/(T&minus;P) = ${dStar.toFixed(2)}</strong> &rarr; ${ok ? 'Cooperation Sustainable (&delta; &ge; &delta;*)' : 'Price War Temptation Dominates (&delta; &lt; &delta;*)'}`;
+    }
+    function resetM4() {
+      const personas = ['tft','grim','predator','pavlov'];
+      m4 = {
+        hist: [], cumA: 0, cumB: 0, over: false, grim: false,
+        hidden: personas[Math.floor(Math.random()*personas.length)],
+        pA: [0], pB: [0]
+      };
+      ['m4BtnH','m4BtnC','m4BtnL'].forEach(id => document.getElementById(id).disabled = false);
+      document.getElementById('m4DebriefBox').style.display = 'none';
+      document.getElementById('m4Ledger').innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--slate);">Select a pricing move to begin Round 1.</td></tr>`;
+      updateM4Folk();
+      renderM4Chart();
+    }
+    function aiPickM4(strat) {
+      const last = m4.hist[m4.hist.length - 1];
+      if (!last) return strat === 'predator' ? 'L' : 'H';
+      if (strat === 'predator') return 'L';
+      if (strat === 'tft') return last.myEff;
+      if (strat === 'grim') { if (last.myEff === 'L') m4.grim = true; return m4.grim ? 'L' : 'H'; }
+      if (strat === 'pavlov') return last.piB >= 75 ? last.ai : (last.ai === 'H' ? 'L' : 'H');
+      return 'H';
+    }
+    function playM4(myMove) {
+      if (m4.over) return;
+      const sel = document.getElementById('m4Strategy').value;
+      const strat = sel === 'mystery' ? m4.hidden : sel;
+      const aiMove = aiPickM4(strat);
+      const mcc = document.getElementById('m4Mcc').checked;
+      const myEff = (mcc && aiMove === 'L') ? 'L' : myMove;
+      const [piA, piB] = M4_PAY[myEff + aiMove];
+      m4.cumA += piA; m4.cumB += piB;
+      m4.pA.push(m4.cumA); m4.pB.push(m4.cumB);
+      m4.hist.push({ rd: m4.hist.length + 1, myMove, myEff, ai: aiMove, piA, piB, cumA: m4.cumA, cumB: m4.cumB });
+
+      document.getElementById('m4Ledger').innerHTML = m4.hist.slice().reverse().map(h => `
+        <tr class="tabular">
+          <td><strong>${h.rd}</strong></td>
+          <td>${M4_NAME[h.myMove]}${h.myMove !== h.myEff ? ' <small style="color:var(--gold-dark);">(MCC)</small>' : ''}</td>
+          <td style="color:var(--steel);">${M4_NAME[h.ai]}</td>
+          <td>${h.piA}</td><td>${h.piB}</td><td><strong>${h.cumA}</strong></td><td>${h.cumB}</td>
+        </tr>`).join('');
+      renderM4Chart();
+
+      const hMode = document.getElementById('m4Horizon').value;
+      const d = parseFloat(document.getElementById('m4Delta').value);
+      if ((hMode !== 'uncertain' && m4.hist.length >= parseInt(hMode, 10)) || (hMode === 'uncertain' && Math.random() > d)) {
+        endM4(sel === 'mystery');
+      }
+    }
+    function autoSimM4() {
+      let guard = 0;
+      while (!m4.over && guard < 20) {
+        playM4(guard % 3 === 0 ? 'H' : 'C');
+        guard++;
+      }
+    }
+    function endM4(wasMystery) {
+      m4.over = true;
+      ['m4BtnH','m4BtnC','m4BtnL'].forEach(id => document.getElementById(id).disabled = true);
+      const rds = m4.hist.length;
+      const joint = rds * 100;
+      const warRds = m4.hist.filter(h => h.myEff === 'L' || h.ai === 'L').length;
+      const box = document.getElementById('m4DebriefBox');
+      box.style.display = 'block';
+      box.innerHTML = `<strong>Match Complete (${rds} Rounds):</strong> ${wasMystery ? `Mystery AI was <strong>${m4.hidden.toUpperCase()}</strong>. ` : ''}Total Profit: <strong class="tabular">${fmt$(m4.cumA)}</strong> vs. Joint-Profit Benchmark <strong class="tabular">${fmt$(joint)}</strong> (${Math.round(m4.cumA/joint*100)}%). Rounds in price war: <strong>${Math.round(warRds/rds*100)}%</strong>. <div style="margin-top:8px;"><button type="button" class="btn btn-navy btn-sm" onclick="printOutcome('m4')">Print Match Outcome (1&ndash;2 pp)</button></div>`;
+    }
+    function renderM4Chart() {
+      const n = Math.max(10, m4.hist.length);
+      const maxY = Math.max(n * 100, m4.cumA, m4.cumB, 200) * 1.1;
+      const x = i => 44 + (i / n) * 320;
+      const y = v => 165 - (v / maxY) * 135;
+      const poly = arr => arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      document.getElementById('m4ChartSvg').innerHTML = `
+        <svg viewBox="0 0 385 198" xmlns="http://www.w3.org/2000/svg">
+          <rect width="385" height="198" rx="8" fill="#F8FAFC" stroke="#DCE3EA"/>
+          <text x="16" y="19" font-size="11" font-weight="700" fill="#0F2537">Cumulative Profit Trajectory</text>
+          <line x1="44" y1="165" x2="364" y2="165" stroke="#94A3B8"/>
+          <line x1="44" y1="${y(0)}" x2="364" y2="${y(n*100)}" stroke="#15803D" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <polyline points="${poly(m4.pA)}" fill="none" stroke="#0F2537" stroke-width="2.6"/>
+          <polyline points="${poly(m4.pB)}" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
+          <text x="48" y="185" font-size="10" fill="#0F2537" font-weight="700">&mdash; You</text>
+          <text x="98" y="185" font-size="10" fill="#1D4ED8" font-weight="700">&mdash; AI</text>
+          <text x="140" y="185" font-size="10" fill="#15803D">-- Joint-Profit Benchmark</text>
+        </svg>`;
+    }
+
+    /* ================================================================
+       MODULE 5: KEYNESIAN p-BEAUTY CONTEST
+       ================================================================ */
+    let m5 = { rd: 1, avgs: [], targets: [], lastTarget: 50 };
+    function syncM5Guess(v) {
+      const n = clamp(parseInt(v || 0, 10), 0, 100);
+      document.getElementById('m5Guess').value = n;
+      document.getElementById('m5GuessNum').value = n;
+      document.getElementById('m5GuessVal').textContent = n;
+    }
+    function normM5Cohort() {
+      const ids = ['m5L0','m5L1','m5L2','m5L3'];
+      const vals = ids.map(id => parseInt(document.getElementById(id).value, 10));
+      const sum = vals.reduce((a, b) => a + b, 0) || 1;
+      const pcts = vals.map(v => Math.round((v / sum) * 100));
+      document.getElementById('m5L0Val').textContent = pcts[0] + '%';
+      document.getElementById('m5L1Val').textContent = pcts[1] + '%';
+      document.getElementById('m5L2Val').textContent = pcts[2] + '%';
+      document.getElementById('m5L3Val').textContent = pcts[3] + '%';
+      return pcts;
+    }
+    function resetM5() {
+      m5 = { rd: 1, avgs: [], targets: [], lastTarget: 50 };
+      document.getElementById('m5RdNum').textContent = '1';
+      document.getElementById('m5SubmitBtn').disabled = false;
+      document.getElementById('m5HistSvg').innerHTML = '';
+      document.getElementById('m5ConvSvg').innerHTML = '';
+      document.getElementById('m5ResultBox').innerHTML = 'Submit your first guess to inspect the distribution, winning target, and Level-<em>k</em> markers.';
+    }
+    function submitM5() {
+      if (m5.rd > 8) return;
+      const p = parseFloat(document.getElementById('m5P').value);
+      const myG = clamp(parseInt(document.getElementById('m5GuessNum').value || 0, 10), 0, 100);
+      const pcts = normM5Cohort();
+      const base = m5.rd === 1 ? 50 : m5.lastTarget;
+      const guesses = [myG];
+      for (let i = 0; i < 20; i++) {
+        const roll = (i / 20) * 100;
+        let g = base;
+        if (roll < pcts[0]) g = base + (Math.random() - 0.5) * 38;
+        else if (roll < pcts[0] + pcts[1]) g = base * p + (Math.random() - 0.5) * 10;
+        else if (roll < pcts[0] + pcts[1] + pcts[2]) g = base * p * p + (Math.random() - 0.5) * 8;
+        else g = base * Math.pow(p, 3) + (Math.random() - 0.5) * 6;
+        guesses.push(clamp(Math.round(g), 0, 100));
+      }
+      const avg = guesses.reduce((a, b) => a + b, 0) / guesses.length;
+      const target = avg * p;
+      m5.avgs.push(avg); m5.targets.push(target); m5.lastTarget = target;
+      const rank = guesses.map(g => Math.abs(g - target)).filter(d => d < Math.abs(myG - target)).length + 1;
+
+      const xAt = v => 28 + (v / 100) * 340;
+      const dots = guesses.slice(1).map((g, i) => `<circle cx="${xAt(g)}" cy="${98 - (i%4)*11}" r="4.5" fill="#1D4ED8" opacity="0.72"/>`).join('');
+      document.getElementById('m5HistSvg').innerHTML = `
+        <svg viewBox="0 0 396 146" xmlns="http://www.w3.org/2000/svg">
+          <rect width="396" height="146" rx="8" fill="#F8FAFC" stroke="#DCE3EA"/>
+          <text x="16" y="19" font-size="11" font-weight="700" fill="#0F2537">Round ${m5.rd}: 21 Guesses &middot; Target = ${target.toFixed(1)}</text>
+          <line x1="28" y1="112" x2="368" y2="112" stroke="#475569" stroke-width="1.5"/>
+          ${dots}
+          <line x1="${xAt(avg)}" y1="28" x2="${xAt(avg)}" y2="114" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="${xAt(target)}" y1="28" x2="${xAt(target)}" y2="114" stroke="#15803D" stroke-width="2.6"/>
+          <polygon points="${xAt(myG)},98 ${xAt(myG)-6},108 ${xAt(myG)},118 ${xAt(myG)+6},108" fill="#B68D40" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="${xAt(50)}" y="132" font-size="9" text-anchor="middle" fill="#475569">L0:50</text>
+          <text x="${xAt(50*p)}" y="132" font-size="9" text-anchor="middle" fill="#475569">L1:${(50*p).toFixed(0)}</text>
+          <text x="${xAt(50*p*p)}" y="132" font-size="9" text-anchor="middle" fill="#475569">L2:${(50*p*p).toFixed(0)}</text>
+          <text x="28" y="132" font-size="9" fill="#B91C1C">NE:0</text>
+        </svg>`;
+
+      // Convergence SVG
+      const cx = i => 36 + (i / 7) * 330;
+      const cy = v => 90 - (v / 100) * 62;
+      const polyT = m5.targets.map((v, i) => `${cx(i).toFixed(1)},${cy(v).toFixed(1)}`).join(' ');
+      document.getElementById('m5ConvSvg').innerHTML = `
+        <svg viewBox="0 0 396 112" xmlns="http://www.w3.org/2000/svg">
+          <rect width="396" height="112" rx="8" fill="#F8FAFC" stroke="#DCE3EA"/>
+          <text x="16" y="18" font-size="10.5" font-weight="700" fill="#0F2537">Target Convergence Across Rounds</text>
+          <line x1="36" y1="90" x2="366" y2="90" stroke="#94A3B8"/>
+          <polyline points="${polyT}" fill="none" stroke="#15803D" stroke-width="2.5"/>
+        </svg>`;
+
+      document.getElementById('m5ResultBox').innerHTML = `<strong>Round ${m5.rd} Result:</strong> Your guess <strong>${myG}</strong> ranked <strong>#${rank} / 21</strong> (Avg: ${avg.toFixed(1)}, Target: ${target.toFixed(1)}). <div style="margin-top:8px;"><button type="button" class="btn btn-navy btn-sm" onclick="printOutcome('m5')">Print Outcome Summary</button></div>`;
+      m5.rd++;
+      if (m5.rd > 8) document.getElementById('m5SubmitBtn').disabled = true;
+      else document.getElementById('m5RdNum').textContent = m5.rd;
+    }
+
+    /* ================================================================
+       MODULE 6: HONEST CURRICULUM MAPPING DATA & RENDERER
+       ================================================================ */
+    const CURR_DATA = {
+      igcse: {
+        name: 'IGCSE / O Level Business (0450 / 7115)',
+        readiness: 68,
+        headline: 'Best used selectively: Modules 1 & 4 are directly assessed core concepts; skip formal game-theory math.',
+        cells: [
+          ['direct', 'Direct Fit', 'Competitive/penetration pricing, profit vs. share, costs'],
+          ['applied', 'Applied Extension', 'Location & differentiation intuition; skip Hotelling/MCC math'],
+          ['outside', 'Outside Syllabus', 'Optional gifted/club extension only'],
+          ['direct', 'Direct Fit', 'Objectives: survival vs. profit vs. market share; price wars'],
+          ['outside', 'Outside Syllabus', 'Enrichment / critical thinking only']
+        ],
+        mapped: ['Competitive & penetration pricing strategies', 'Revenue, cost, profit & market share trade-offs', 'Business objectives (survival vs. profit maximization)', 'Location factors & product differentiation intuition'],
+        avoid: 'Do NOT require students to compute Nash Equilibrium formulas, Hotelling indifference boundaries, Cournot/Stackelberg reaction curves, or discount factor thresholds.',
+        lesson: ['0–10 min: Warm up with Module 1 at default settings; ask pairs to predict the outcome before clicking.', '10–25 min: Play 10 rounds in Module 4 vs. Tit-for-Tat and Predator; compare profit vs. market share.', '25–35 min: Briefly show Module 2 street presets to illustrate location & differentiation.', '35–45 min: Written exit ticket using exam-style prompts below.'],
+        prompts: [
+          'Define competitive pricing and explain one disadvantage of starting a price war against a larger rival.',
+          'A small retailer wants higher market share. Evaluate whether cutting prices from $100 to $60 is the best objective.',
+          'Using the 8-mile boulevard example, explain two factors a business should consider when choosing a location.'
+        ]
+      },
+      alevel: {
+        name: 'Cambridge AS & A Level Business (9609)',
+        readiness: 88,
+        headline: 'Strong strategic alignment across Pricing, Differentiation, and Competitive Rivalry.',
+        cells: [
+          ['direct', 'Direct Fit', 'Pricing strategies, elasticity intuition, contribution/margins'],
+          ['direct', 'Direct Fit', 'USP/differentiation, location, pricing power; MCC extension'],
+          ['applied', 'Applied Extension', 'Capacity as commitment & first-mover advantage (math = Econ)'],
+          ['direct', 'Direct Fit', 'Strategic choice, rivalry, short-termism vs. long-term risk'],
+          ['stretch', 'Stretch / Econ', 'Behavioural expectations; not in Business 9609 exams']
+        ],
+        mapped: ['Pricing strategies & price elasticity of demand intuition', 'Contribution & profit margin compression under discounting', 'USP, differentiation, and location decisions', 'Strategic choice, competitive rivalry, and corporate objectives'],
+        avoid: 'Keep Cournot/Stackelberg reaction-curve algebra optional — formal oligopoly math belongs in A Level Economics rather than Business 9609.',
+        lesson: ['0–10 min: Explore Module 1 sensitivity slider to connect elasticity to pricing power.', '10–25 min: Test Module 2 MCC Price-Match Paradox & evaluate consumer vs. firm effects.', '25–38 min: Run Module 4 vs. Mystery Boardroom AI to debate risk & strategic choice.', '38–45 min: Structured evaluation paragraph using the prompts below.'],
+        prompts: [
+          'Evaluate whether a price-matching guarantee (MCC) benefits a business more than it benefits consumers.',
+          'Analyse how price elasticity of demand influences a firm’s vulnerability to a rival’s aggressive price cut.',
+          'Discuss the strategic risks of prioritizing short-term market share over long-term profit margins.'
+        ]
+      },
+      ibdp: {
+        name: 'IBDP Business Management (SL & HL)',
+        readiness: 86,
+        headline: 'Rich experiential bridge for Marketing 4Ps, Finance, Business Ethics, and HL Strategic Choice.',
+        cells: [
+          ['direct', 'Direct Fit', '4Ps pricing, profit/revenue/break-even, competition'],
+          ['applied', 'Applied Extension', 'Positioning intuition, differentiation; MCC as HL extension'],
+          ['applied', 'Applied Extension', 'Toolkit decision-making & first-mover capital commitment'],
+          ['direct', 'Direct Fit', 'Ethics of predatory pricing, sustainability, collusion law'],
+          ['stretch', 'Stretch / Econ', 'TOK link: common knowledge & rationality (not BM exam)']
+        ],
+        mapped: ['Marketing Mix (4Ps pricing) & competitive positioning', 'Finance: revenue, cost, profit & margin trade-offs', 'Decision-making toolkit & sequential strategic choices', 'Business ethics: predatory pricing & antitrust/collusion law (strong IA/EE framing)'],
+        avoid: 'Formal reaction-curve equations belong in IBDP Economics HL; keep Module 3 qualitative for Business Management students.',
+        lesson: ['0–10 min: Run Module 1 to link Marketing pricing with Finance profit outcomes.', '10–22 min: Debate Module 2 positioning & convenience on the 8-mile boulevard.', '22–36 min: Play Module 4 & highlight the Ethics & Antitrust Note box.', '36–45 min: Discuss TOK knowledge question from Module 5 as a plenary.'],
+        prompts: [
+          'Discuss the ethical implications of predatory pricing in an industry dominated by two large firms.',
+          'Evaluate the effectiveness of product differentiation compared to price cutting for achieving sustainable profitability.',
+          'To what extent can rational decision-making models predict competitor behavior in a real-world price war?'
+        ]
+      },
+      ushs: {
+        name: 'American HS Business (Intro / Marketing / Entrepreneurship + AP Micro bridge)',
+        readiness: 84,
+        headline: 'Versatile across CTE/Intro Business and a direct Prisoner’s Dilemma bridge for AP Microeconomics.',
+        cells: [
+          ['direct', 'Direct Fit', 'Competitive pricing, profit = TR − TC; AP Micro PD match'],
+          ['applied', 'Applied Extension', 'Differentiation & location convenience; MCC retail strategy'],
+          ['stretch', 'Stretch / Econ', 'First-mover moat; reaction curves = AP Micro/DECA stretch'],
+          ['direct', 'Direct Fit', 'Price wars, ethics & antitrust; repeated game bridge'],
+          ['stretch', 'Stretch / Econ', 'Honors Econ / DECA / investing club behavioural demo']
+        ],
+        mapped: ['Pricing strategy & profit = TR − TC fundamentals', 'Retail differentiation, convenience & price-match guarantees', 'Prisoner’s Dilemma & Nash Equilibrium (AP Micro bridge)', 'Competition ethics, antitrust laws & strategic thinking'],
+        avoid: 'Reserve Cournot/Stackelberg math and the Beauty Contest for AP Micro, Honors Econ, or DECA/business club workshops.',
+        lesson: ['0–10 min: Module 1 payoff matrix — find Best Responses and Nash Equilibrium.', '10–25 min: Module 2 MCC preset — analyze real retail "we match any price" signs.', '25–38 min: Module 4 Mystery AI challenge + antitrust discussion.', '38–45 min: Quick team pitch using prompts below.'],
+        prompts: [
+          'Explain why a business offering a price-match guarantee might actually reduce price competition.',
+          'Compare lawful tacit price leadership with an illegal price-fixing cartel under US antitrust law.',
+          'Using the Prisoner’s Dilemma matrix, explain why both firms end up worse off during a price war.'
+        ]
+      },
+      btec: {
+        name: 'Pearson BTEC Business (Level 2 First / Level 3 National)',
+        readiness: 72,
+        headline: 'Strong applied evidence for coursework evaluation (Pass/Merit/Distinction); skip abstract math.',
+        cells: [
+          ['direct', 'Direct Fit', 'Campaign pricing trade-offs & break-even/margin impact'],
+          ['applied', 'Applied Extension', 'Positioning, USP, location convenience for Merit/Distinction'],
+          ['outside', 'Outside Syllabus', 'Optional L3 stretch only — avoid reaction-curve math'],
+          ['applied', 'Applied Extension', 'Rivalry, objectives, legal ethics & strategy justification'],
+          ['outside', 'Outside Syllabus', 'Optional workshop icebreaker only']
+        ],
+        mapped: ['Marketing campaign pricing choices & margin impacts', 'Competing against rivals: USP, positioning & location', 'Business objectives & stakeholder consequences of price cuts', 'Legal/ethical awareness for Merit/Distinction justifications'],
+        avoid: 'Do NOT use reaction curves, indifference equations, or Beauty Contest recursion in BTEC assessment briefs.',
+        lesson: ['0–10 min: Demo Module 1 to show why higher sales volume does not always mean higher profit.', '10–25 min: Apply Module 2 location & differentiation ideas to a local high-street business.', '25–40 min: Run Module 4 to gather evidence for a Merit/Distinction pricing justification.', '40–45 min: Assign one prompt for coursework drafting.'],
+        prompts: [
+          'Assess how a local business’s location and USP help it defend prices against a cheaper competitor.',
+          'Justify a recommended pricing strategy for a new marketing campaign using profit and market-share evidence.',
+          'Explain the potential legal and reputational risks of aggressive discounting to drive rivals out of the market.'
+        ]
+      }
+    };
+    const MOD_NAMES = ['1. Static Pricing Trap', '2. Hotelling 8-Mile & MCC', '3. Cournot / Stackelberg', '4. Repeated Price War AI', '5. p-Beauty Contest'];
+    const FIT_CLS = { direct: 'fit-direct', applied: 'fit-applied', stretch: 'fit-stretch', outside: 'fit-outside' };
+
+    function filterCurriculum(key, btn) {
+      document.querySelectorAll('#currFilterPills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const keys = key === 'all' ? Object.keys(CURR_DATA) : [key];
+
+      let html = `<table class="data-table"><thead><tr><th>Module</th>${keys.map(k => `<th>${CURR_DATA[k].name.split('(')[0].trim()}</th>`).join('')}</tr></thead><tbody>`;
+      for (let m = 0; m < 5; m++) {
+        html += `<tr><td><strong>${MOD_NAMES[m]}</strong></td>`;
+        keys.forEach(k => {
+          const [cls, badge, note] = CURR_DATA[k].cells[m];
+          html += `<td><span class="fit-pill ${FIT_CLS[cls]}" style="display:inline-block; margin-bottom:4px;">${badge}</span><div style="font-size:11.5px; color:var(--slate);">${note}</div></td>`;
+        });
+        html += `</tr>`;
+      }
+      document.getElementById('currMatrixWrap').innerHTML = html + `</tbody></table>`;
+
+      const detailKey = key === 'all' ? 'alevel' : key;
+      const d = CURR_DATA[detailKey];
+      document.getElementById('currDetailPanel').innerHTML = `
+        <div class="card" style="background:var(--bg); margin-bottom:0;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:19px;">${d.name}</h3>
+              <p style="font-size:13px; color:var(--slate); margin-top:3px;">${d.headline}</p>
+            </div>
+            <div style="min-width:190px;">
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--navy);"><span>Classroom Readiness</span><span class="tabular">${d.readiness}%</span></div>
+              <div class="readiness-bar"><div class="readiness-fill" style="width:${d.readiness}%"></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="card" style="margin-bottom:0;">
+              <h4 style="margin:0 0 8px; font-size:13px; color:var(--emerald); text-transform:uppercase; letter-spacing:0.04em;">Direct Concepts Mapped</h4>
+              <ul style="margin:0; padding-left:18px; font-size:12.5px;">${d.mapped.map(x => `<li style="margin-bottom:4px;">${x}</li>`).join('')}</ul>
+            </div>
+            <div class="card" style="margin-bottom:0; border-left:4px solid var(--crimson); background:var(--crimson-soft);">
+              <h4 style="margin:0 0 6px; font-size:13px; color:var(--crimson); text-transform:uppercase; letter-spacing:0.04em;">What NOT to Over-Teach</h4>
+              <p style="font-size:12.5px; color:#7F1D1D;">${d.avoid}</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <h4 style="margin:0 0 8px; font-size:13px; color:var(--navy); text-transform:uppercase; letter-spacing:0.04em;">Suggested 45-Minute Lesson Plan</h4>
+            <ol style="margin:0; padding-left:18px; font-size:12.5px;">${d.lesson.map(x => `<li style="margin-bottom:4px;">${x}</li>`).join('')}</ol>
+          </div>
+
+          <div>
+            <h4 style="margin:0 0 8px; font-size:13px; color:var(--navy); text-transform:uppercase; letter-spacing:0.04em;">3 Ready-to-Use Classroom / Exam-Style Prompts</h4>
+            ${d.prompts.map((p, i) => `
+              <div class="prompt-item">
+                <span style="font-size:12.5px;"><strong>${i+1}.</strong> ${p}</span>
+                <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;" onclick="copyPrompt(this, '${p.replace(/'/g, "\\'")}')">Copy</button>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function copyPrompt(btn, text) {
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.style.borderColor = 'var(--emerald)';
+        btn.style.color = 'var(--emerald)';
+        setTimeout(() => { btn.textContent = orig; btn.style.borderColor = ''; btn.style.color = ''; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    /* ================================================================
+       BRANDED SINGLE-OUTCOME PRINT GENERATOR
+       ================================================================ */
+    function buildOutcomeSheetHTML(modKey) {
+      const now = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+      let title = 'Strategic Outcome Summary';
+      let body = '';
+
+      if (modKey === 'm1') {
+        title = 'Module 1 &middot; Static Pricing Trap Outcome';
+        body = `
+          <div class="pos-box">
+            <strong>Parameters:</strong> Unit Cost ${document.getElementById('m1CostVal').textContent} &middot;
+            Switching Sensitivity ${document.getElementById('m1ElastVal').textContent} &middot;
+            Base Market Size ${document.getElementById('m1SizeVal').textContent} units
+          </div>
+          <div class="pos-svg">${document.getElementById('m1BarChart').innerHTML}</div>
+          <div class="pos-box">${document.getElementById('m1InsightBox').innerHTML}</div>`;
+      } else if (modKey === 'm2') {
+        title = 'Module 2 &middot; Hotelling 8-Mile Snapshot';
+        body = `
+          <div class="pos-box">
+            <strong>A:</strong> ${document.getElementById('m2XaVal').textContent}, ${document.getElementById('m2PaVal').textContent} (Profit ${document.getElementById('m2PiA').textContent}) &middot;
+            <strong>B:</strong> ${document.getElementById('m2XbVal').textContent}, ${document.getElementById('m2PbVal').textContent} (Profit ${document.getElementById('m2PiB').textContent}) &middot;
+            <strong>x*:</strong> ${document.getElementById('m2Bound').textContent}
+          </div>
+          <div class="pos-svg">${document.getElementById('m2StreetSvg').innerHTML}</div>
+          <div class="pos-box">${document.getElementById('m2UndercutBox').innerHTML}</div>`;
+      } else if (modKey === 'm3') {
+        title = 'Module 3 &middot; Cournot / Stackelberg Snapshot';
+        body = `
+          <div class="pos-box">
+            <strong>Parameters:</strong> Intercept (a) ${document.getElementById('m3AVal').textContent} &middot;
+            Slope (b) ${document.getElementById('m3BVal').textContent} &middot;
+            c<sub>A</sub> ${document.getElementById('m3CaVal').textContent} &middot;
+            c<sub>B</sub> ${document.getElementById('m3CbVal').textContent}
+          </div>
+          <div class="pos-svg">${document.getElementById('m3ReactionSvg').innerHTML}</div>
+          <div class="pos-table-wrap">${document.getElementById('m3CompTable').innerHTML}</div>
+          <div class="pos-box">${document.getElementById('m3DeltaNote').innerHTML}</div>`;
+      } else if (modKey === 'm4') {
+        const stratSel = document.getElementById('m4Strategy');
+        const horSel = document.getElementById('m4Horizon');
+        const mccOn = document.getElementById('m4Mcc').checked;
+        const rds = m4.hist.length;
+        const rows = rds ? m4.hist.map(h => `
+          <tr>
+            <td>${h.rd}</td>
+            <td>${M4_NAME[h.myMove]}${h.myMove !== h.myEff ? ' (MCC)' : ''}</td>
+            <td>${M4_NAME[h.ai]}</td>
+            <td>${h.piA}</td><td>${h.piB}</td><td><strong>${h.cumA}</strong></td><td>${h.cumB}</td>
+          </tr>`).join('') : '<tr><td colspan="7">No rounds played yet.</td></tr>';
+        const debriefEl = document.getElementById('m4DebriefBox');
+        const debrief = (m4.over && debriefEl.innerHTML)
+          ? debriefEl.innerHTML
+          : (rds ? `Match in progress (${rds} round${rds === 1 ? '' : 's'} played). Current Profit: <strong>${fmt$(m4.cumA)}</strong> (You) vs. <strong>${fmt$(m4.cumB)}</strong> (AI).` : 'Play rounds in Module 4 to generate a match debrief.');
+        title = 'Module 4 &middot; Repeated Price War Debrief';
+        body = `
+          <div class="pos-box">
+            <strong>Opponent:</strong> ${stratSel.options[stratSel.selectedIndex].text} &middot;
+            <strong>Horizon:</strong> ${horSel.options[horSel.selectedIndex].text} &middot;
+            <strong>&delta;:</strong> ${document.getElementById('m4DeltaVal').textContent} &middot;
+            <strong>MCC Shield:</strong> ${mccOn ? 'On' : 'Off'}<br>
+            <div style="margin-top:6px;">${debrief}</div>
+          </div>
+          <div class="pos-svg">${document.getElementById('m4ChartSvg').innerHTML}</div>
+          <table class="pos-table">
+            <thead><tr><th>Rd</th><th>You</th><th>AI</th><th>&pi; You</th><th>&pi; AI</th><th>Cum You</th><th>Cum AI</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      } else if (modKey === 'm5') {
+        title = 'Module 5 &middot; p-Beauty Contest Outcome';
+        const histSvg = document.getElementById('m5HistSvg').innerHTML;
+        const convSvg = document.getElementById('m5ConvSvg').innerHTML;
+        body = `
+          <div class="pos-box">
+            <strong>Multiplier (p):</strong> ${document.getElementById('m5P').value} &middot;
+            <strong>Cohort Mix:</strong> L0 ${document.getElementById('m5L0Val').textContent},
+            L1 ${document.getElementById('m5L1Val').textContent},
+            L2 ${document.getElementById('m5L2Val').textContent},
+            L3 ${document.getElementById('m5L3Val').textContent}<br>
+            <div style="margin-top:6px;">${document.getElementById('m5ResultBox').innerHTML}</div>
+          </div>
+          ${histSvg ? `<div class="pos-svg">${histSvg}</div>` : ''}
+          ${convSvg ? `<div class="pos-svg">${convSvg}</div>` : ''}`;
+      } else {
+        title = 'Curriculum Map &middot; Summary Reference';
+        body = `
+          <div class="pos-box">
+            <strong>Price War Arena: Strategic Pricing &amp; Oligopoly Lab (BUS-SIM-02)</strong><br>
+            Interactive 5-module oligopoly lab aligned across IGCSE, A Level, IBDP, US High School Economics, and BTEC Business.
+            To print a personalized outcome sheet, open Modules 1&ndash;5 and select <strong>Print Outcome</strong> (or press Ctrl+P / Cmd+P on an active module).
+          </div>
+          <div class="pos-box">
+            <strong>Modules Included:</strong><br>
+            1. Static Pricing Trap (Prisoner&rsquo;s Dilemma &amp; elasticity)<br>
+            2. Hotelling 8-Mile Spatial Competition<br>
+            3. Cournot / Stackelberg First-Mover Commitment Lab<br>
+            4. Repeated Price War Arena (Adaptive AI &amp; Folk Theorem)<br>
+            5. Keynesian <em>p</em>-Beauty Contest (Level-<em>k</em> Reasoning)
+          </div>`;
+      }
+
+      return `
+        <div class="pos-head">
+          <div class="pos-brand">
+            <div class="pos-mu">MU</div>
+            <div>
+              <h1 class="pos-title">${title}</h1>
+              <p class="pos-sub">Price War Arena: Strategic Pricing &amp; Oligopoly Lab (BUS-SIM-02)</p>
+            </div>
+          </div>
+          <div class="pos-meta">
+            <strong>Muhammad Umair Iqbal</strong><br>
+            c-suitetraining.com<br>
+            ${now}
+          </div>
+        </div>
+        ${body}
+        <div class="pos-foot">
+          <span>Prepared by Muhammad Umair Iqbal &middot; Educator Portfolio</span>
+          <span>Live simulation: c-suitetraining.com</span>
+        </div>`;
+    }
+
+    function printOutcome(modKey) {
+      const sheet = document.getElementById('printOutcomeSheet');
+      sheet.innerHTML = buildOutcomeSheetHTML(modKey);
+      sheet.dataset.manual = '1';
+      const clearManual = () => { delete sheet.dataset.manual; };
+      window.addEventListener('afterprint', clearManual, { once: true });
+      window.print();
+      setTimeout(clearManual, 1500);
+    }
+
+    // Intercept manual Ctrl+P / Cmd+P so visitors never print 13 pages of raw UI
+    window.addEventListener('beforeprint', function () {
+      const sheet = document.getElementById('printOutcomeSheet');
+      if (sheet && !sheet.dataset.manual) {
+        const active = document.querySelector('.tab-panel.active');
+        const map = { 'tab-1': 'm1', 'tab-2': 'm2', 'tab-3': 'm3', 'tab-4': 'm4', 'tab-5': 'm5', 'tab-6': 'm6' };
+        sheet.innerHTML = buildOutcomeSheetHTML(map[active ? active.id : 'tab-1'] || 'm1');
+      }
+    });
+
+    /* ================================================================
+       INITIALIZE ALL MODULES
+       ================================================================ */
+    renderM1();
+    renderM2();
+    renderM3();
+    resetM4();
+    normM5Cohort();
+    filterCurriculum('all', document.querySelector('#currFilterPills .pill[data-curr="all"]'));
+  </script>
+  <div id="printOutcomeSheet" aria-hidden="true"></div>
+</body>
+</html>
